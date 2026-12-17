@@ -16,12 +16,13 @@ type Quote = {
 }
 
 export default function ClientQuote({
-  missionId, revision = 0, estimate, estimating, reason, preferredArtisan,
+  missionId, revision = 0, estimate, indicative = false, estimating, reason, preferredArtisan,
 }: {
   missionId?: string
   preferredArtisan?: string | null
   revision?: number
   estimate?: number
+  indicative?: boolean
   estimating?: boolean
   reason?: string | null
 }) {
@@ -78,7 +79,7 @@ export default function ClientQuote({
       <h1 className="diagnostic-price-amount" aria-live="polite">
         {amount ? <>{amount.toLocaleString('fr-FR')} <span>FCFA</span></> : calculating ? 'Calcul du prix…' : 'Prix à confirmer'}
       </h1>
-      {amount ? <p>{quote?.checkout?.status === 'paid' ? 'Montant payé sur Jèko' : 'Estimation de votre intervention'}</p> : !calculating && reason && <p>{reason}</p>}
+      {amount ? <p>{quote?.checkout?.status === 'paid' ? 'Montant payé sur Jèko' : indicative && !quote?.total ? 'Estimation indicative AfriOne · devis à confirmer avant paiement' : 'Estimation de votre intervention'}</p> : !calculating && reason && <p>{reason}</p>}
       {!!quote?.materials_total && (
         <details>
           <summary>Détail du prix</summary>
