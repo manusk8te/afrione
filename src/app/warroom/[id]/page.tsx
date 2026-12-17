@@ -1832,6 +1832,16 @@ export default function WarRoomPage() {
 
       <div className="afrione-conversation-thread" aria-label="Messages de la mission">
         <div style={{maxWidth:'672px',margin:'0 auto',display:'flex',flexDirection:'column',gap:'10px'}}>
+          {!loading && standardDiscussion && !isCancelled && (
+            <div className="wr-task-context">
+              <div>
+                <strong>{mission?.category || 'Intervention'}</strong>
+                {mission?.quartier && <span> · {mission.quartier}</span>}
+                <p>{diagData?.ai_summary || 'Précisez les travaux dans la discussion, puis confirmez le périmètre et le devis avec le prestataire.'}</p>
+              </div>
+              <button type="button" onClick={() => setShowMissionDetails(true)}>Voir le suivi</button>
+            </div>
+          )}
           {loading ? (
             <div style={{textAlign:'center',padding:'40px'}}>
               <div style={{width:'32px',height:'32px',border:'3px solid rgba(232,93,38,0.2)',borderTop:'3px solid #E85D26',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto'}} />
