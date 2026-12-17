@@ -15,10 +15,10 @@ import { supabase } from '@/lib/supabase'
 
 /* ─── BlurText ────────────────────────────────────────────────────────────── */
 function BlurText({ text, className, style }: { text: string; className?: string; style?: React.CSSProperties }) {
-  const ref    = useRef<HTMLDivElement>(null)
+  const ref    = useRef<HTMLHeadingElement>(null)
   const inView = useInView(ref, { once: true, margin: '-10% 0px' })
   return (
-    <div ref={ref} className={className} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', rowGap: '0.1em', ...style }}>
+    <h1 ref={ref} className={className} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', rowGap: '0.1em', ...style }}>
       {text.split(' ').map((word, i) => (
         <motion.span
           key={i}
@@ -30,7 +30,7 @@ function BlurText({ text, className, style }: { text: string; className?: string
           {word}
         </motion.span>
       ))}
-    </div>
+    </h1>
   )
 }
 
@@ -160,19 +160,20 @@ export default function HomePage() {
 
               {/* Badge */}
               <motion.div variants={fadeUp}>
-                <div style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 20px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', marginBottom: '40px' }}>
+                <div className="home-hero-badge" style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 20px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', marginBottom: '40px' }}>
                   <span style={{ ...mono, fontSize: '11px', color: 'rgba(255,255,255,0.9)', letterSpacing: '0.1em' }}>PLATEFORME #1 · ABIDJAN</span>
                 </div>
               </motion.div>
 
               {/* Headline */}
               <BlurText
+                className="home-hero-title"
                 text="Trouvez le bon artisan au bon prix"
                 style={{ fontSize: 'clamp(44px, 7.5vw, 92px)', lineHeight: 0.88, letterSpacing: '-0.04em', marginBottom: '28px', maxWidth: '16ch', ...syne, fontWeight: 700, color: 'white' }}
               />
 
               {/* Subtitle */}
-              <motion.p variants={fadeUp}
+              <motion.p variants={fadeUp} className="home-hero-subtitle"
                 style={{ ...body, fontSize: '16px', maxWidth: '52ch', color: 'rgba(255,255,255,0.82)', marginBottom: '40px', lineHeight: 1.65 }}>
                 Artisans vérifiés KYC, prix transparents, paiement sécurisé via Jèko.
                 Votre chantier, géré de bout en bout à Abidjan.
@@ -191,10 +192,10 @@ export default function HomePage() {
           </div>
 
           {/* Bottom strip — trust + service chips */}
-          <div className="pb-8 px-4" style={{ borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: '24px' }}>
+          <div className="home-hero-bottom pb-8 px-4" style={{ borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: '24px' }}>
             <motion.div variants={stagger} initial="hidden" animate="show">
 
-              <motion.div variants={fadeIn} className="flex flex-wrap gap-5 justify-center mb-6">
+              <motion.div variants={fadeIn} className="home-hero-trust flex flex-wrap gap-5 justify-center mb-6">
                 {[
                   { Icon: Shield,      text: 'Artisans vérifiés KYC' },
                   { Icon: Zap,         text: 'Réponse en 30 min'     },
@@ -207,7 +208,7 @@ export default function HomePage() {
                 ))}
               </motion.div>
 
-              <motion.div variants={fadeIn}>
+              <motion.div variants={fadeIn} className="home-hero-trades">
                 <p style={{ ...mono, fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '12px' }}>
                   Accès direct
                 </p>
@@ -226,7 +227,7 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━ CAPABILITIES / SERVICES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section style={{ background: W2, padding: '0 0 96px', position: 'relative', overflow: 'hidden' }}>
+      <section className="home-services-detail" style={{ background: W2, padding: '0 0 96px', position: 'relative', overflow: 'hidden' }}>
         <div className="page-container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
 
