@@ -10,7 +10,7 @@ const transaction = z.object({
   paymentMethod: z.string(),
   amount: z.object({ amount: z.number().int(), currency: z.string() }).optional(),
   storeId: z.string().uuid(),
-  transactionDetails: z.object({ id: z.string().min(1), reference: z.string().nullish(), paymentLinkId: z.string().uuid().nullish() }),
+  transactionDetails: z.object({ id: z.string().min(1), reference: z.string().nullish(), paymentLinkId: z.string().min(1).nullish() }),
 })
 
 export async function POST(req: Request) {
@@ -23,17 +23,17 @@ export async function POST(req: Request) {
     return new Response(null, { status: 401 })
   }
 
-  if (req.headers.get('jeko-event') !== 'TRANSACTION_COMPLETED') return new Response(null, { status: 204 })
+  if (req.headers.get('jeko-event') !== 'TRANSACTION_COMPLETED') return new Response(null, { status: 200 })
   const parsed = transaction.safeParse(await new Response(raw).json().catch(() => null))
-  if (!parsed.success) return new Response(null, { status: 204 })
+  if (!parsed.success) return new Response(null, { status: 400 })
   const { transactionDetails, storeId } = parsed.data
   if (transactionDetails.paymentLinkId) {
-    if (parsed.data.status !== 'success') return new Response(null, { status: 204 })
+    if (parsed.data.status !== 'success') return new Response(null, { status: 200 })
     const { data: checkout, error } = await supabaseAdmin.from('jeko_checkouts')
       .select('id,store_id,amount,mission_id,urgent_before_matching').eq('payment_link_id', transactionDetails.paymentLinkId).maybeSingle()
     if (error) return new Response(null, { status: 503 })
     if (!checkout || checkout.store_id !== storeId || parsed.data.amount?.currency !== 'XOF' ||
-        parsed.data.amount.amount !== checkout.amount * 100) return new Response(null, { status: 204 })
+        parsed.data.amount.amount !== checkout.amount * 100) return new Response(null, { status: 200 })
 
     const { data: status, error: confirmError } = await supabaseAdmin.rpc('confirm_jeko_checkout', {
       checkout_id: checkout.id, provider_id: transactionDetails.paymentLinkId,
@@ -50,16 +50,16 @@ export async function POST(req: Request) {
         return new Response(null, { status: 503 })
       }
     }
-    return new Response(null, { status: 204 })
+    return new Response(null, { status: 200 })
   }
 
-  if (parsed.data.paymentMethod !== 'wave' || !z.string().uuid().safeParse(transactionDetails.reference).success) {
-    return new Response(null, { status: 204 })
+  if (!z.string().uuid().safeParse(transactionDetails.reference).success) {
+    return new Response(null, { status: 200 })
   }
   const { data: checkout, error } = await supabaseAdmin.from('jeko_checkouts')
     .select('id,store_id,amount,status,request_id').eq('id', transactionDetails.reference).maybeSingle()
   if (error) return new Response(null, { status: 503 })
-  if (!checkout || checkout.store_id !== storeId) return new Response(null, { status: 204 })
+  if (!checkout || checkout.store_id !== storeId) return new Response(null, { status: 200 })
 
   try {
     const response = await jekoRequest(`/payment_requests/${encodeURIComponent(transactionDetails.id)}`, settings)
@@ -73,7 +73,7 @@ export async function POST(req: Request) {
     } else if (status !== 'paid' && status !== 'review') {
       return new Response(null, { status: 503 })
     }
-    return new Response(null, { status: 204 })
+    return new Response(null, { status: 200 })
   } catch {
     return new Response(null, { status: 503 })
   }
