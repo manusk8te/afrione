@@ -27,7 +27,7 @@ type Payment = { id: string; storeId: string; reference: string; paymentMethod: 
 
 export async function reconcileJekoPayment(checkout: Checkout, payment: Payment) {
   if (!payment.id || payment.storeId !== checkout.store_id || payment.reference !== checkout.id ||
-      payment.paymentMethod !== 'wave' || (checkout.request_id && checkout.request_id !== payment.id)) {
+      (checkout.request_id && checkout.request_id !== payment.id)) {
     throw new Error('Référence de paiement Jèko incohérente')
   }
 
