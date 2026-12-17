@@ -101,7 +101,7 @@ export async function GET(req: NextRequest) {
   if (!access.ok) return access.res
   if (access.viewer.mission.client_id !== access.viewer.userId) return reply('Accès réservé au client.', 403)
   const { data: checkout, error } = await supabaseAdmin.from('jeko_checkouts')
-    .select('id,store_id,amount,status,request_id,redirect_url,urgent_before_matching,created_at').eq('id', id).eq('mission_id', mission).maybeSingle()
+    .select('id,store_id,amount,status,request_id,redirect_url,urgent_before_matching').eq('id', id).eq('mission_id', mission).maybeSingle()
   if (error) return reply('Suivi du paiement indisponible.', 503)
   if (!checkout) return reply('Paiement introuvable.', 404)
 
@@ -117,7 +117,5 @@ export async function GET(req: NextRequest) {
       return reply('La confirmation du paiement est momentanément indisponible.', 503)
     }
   }
-  const displayStatus = status === 'creating' && Date.now() - new Date(checkout.created_at).getTime() > 90_000
-    ? 'stalled' : status
-  return NextResponse.json({ status: displayStatus, amount: checkout.amount, urgent: checkout.urgent_before_matching, url: status === 'pending' ? checkout.redirect_url : null }, { headers: { 'Cache-Control': 'no-store' } })
+  return NextResponse.json({ status, amount: checkout.amount, urgent: checkout.urgent_before_matching, url: status === 'pending' ? checkout.redirect_url : null }, { headers: { 'Cache-Control': 'no-store' } })
 }
