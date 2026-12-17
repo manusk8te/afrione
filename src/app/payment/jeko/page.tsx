@@ -35,6 +35,7 @@ function CheckoutStatus() {
 
     let active = true
     let timer: ReturnType<typeof setTimeout>
+    const startedAt = Date.now()
     const query = new URLSearchParams({ mission, checkout })
     async function refresh() {
       try {
@@ -42,6 +43,7 @@ function CheckoutStatus() {
         const result = await response.json()
         if (!active) return
         if (!response.ok) throw new Error(result.error)
+        if (result.status === 'creating' && Date.now() - startedAt > 30_000) result.status = 'stalled'
         if (autoOpen && result.status === 'pending' && result.url) {
           window.history.replaceState(null, '', `/payment/jeko?${query}`)
           window.location.assign(result.url)
