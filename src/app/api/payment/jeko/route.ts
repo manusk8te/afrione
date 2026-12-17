@@ -53,8 +53,16 @@ export async function POST(req: NextRequest) {
       allowMultiplePayments: false,
     })
     if (!response.ok) {
+      const providerError = await response.json().catch(() => null)
+      console.error('Jèko payment link creation failed', {
+        checkoutId: checkout.id,
+        status: response.status,
+        errorId: typeof providerError?.id === 'string' ? providerError.id.slice(0, 80) : null,
+      })
       if ([400, 401, 403, 404, 422].includes(response.status)) {
-        await supabaseAdmin.from('jeko_checkouts').update({ status: 'error' }).eq('id', checkout.id).eq('status', 'creating')
+        const { error: statusError } = await supabaseAdmin.from('jeko_checkouts')
+          .update({ status: 'error' }).eq('id', checkout.id).eq('status', 'creating')
+        if (statusError) console.error('Jèko checkout status update failed', { checkoutId: checkout.id, code: statusError.code })
       }
       return reply('Impossible d’ouvrir le paiement Jèko. Réessayez ou consultez le suivi.', 502)
     }
@@ -73,7 +81,11 @@ export async function POST(req: NextRequest) {
       .eq('id', checkout.id).eq('status', 'creating')
     if (saveError) throw saveError
     return NextResponse.json({ url: `${returnPath}&open=1` })
-  } catch {
+  } catch (cause) {
+    console.error('Jèko payment link creation could not finish', {
+      checkoutId: checkout.id,
+      reason: cause instanceof Error ? cause.name : 'unknown',
+    })
     return reply('Création du paiement à vérifier. Revenez au suivi de la mission.', 502)
   }
 }
@@ -89,7 +101,7 @@ export async function GET(req: NextRequest) {
   if (!access.ok) return access.res
   if (access.viewer.mission.client_id !== access.viewer.userId) return reply('Accès réservé au client.', 403)
   const { data: checkout, error } = await supabaseAdmin.from('jeko_checkouts')
-    .select('id,store_id,amount,status,request_id,redirect_url,urgent_before_matching').eq('id', id).eq('mission_id', mission).maybeSingle()
+    .select('id,store_id,amount,status,request_id,redirect_url,urgent_before_matching,created_at').eq('id', id).eq('mission_id', mission).maybeSingle()
   if (error) return reply('Suivi du paiement indisponible.', 503)
   if (!checkout) return reply('Paiement introuvable.', 404)
 
@@ -105,5 +117,7 @@ export async function GET(req: NextRequest) {
       return reply('La confirmation du paiement est momentanément indisponible.', 503)
     }
   }
-  return NextResponse.json({ status, amount: checkout.amount, urgent: checkout.urgent_before_matching, url: status === 'pending' ? checkout.redirect_url : null }, { headers: { 'Cache-Control': 'no-store' } })
+  const displayStatus = status === 'creating' && Date.now() - new Date(checkout.created_at).getTime() > 90_000
+    ? 'stalled' : status
+  return NextResponse.json({ status: displayStatus, amount: checkout.amount, urgent: checkout.urgent_before_matching, url: status === 'pending' ? checkout.redirect_url : null }, { headers: { 'Cache-Control': 'no-store' } })
 }
