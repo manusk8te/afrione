@@ -60,9 +60,6 @@ function pricingBlockReason(diagnostic: DiagResult) {
   if (diagnostic.mission_status && !['diagnostic', 'matching', 'negotiation'].includes(diagnostic.mission_status)) {
     return 'Cette mission ne peut plus être recalculée.'
   }
-  if (diagnostic.diagnostic_status === 'urgent') {
-    return 'Cette demande relève du parcours urgence.'
-  }
   return null
 }
 
@@ -193,6 +190,8 @@ export default function DiagnosticPage() {
         if (saved.saved_service_total > 0) {
           const total = saved.saved_service_total
           setPricing({ estimate: total, interval: { low: total, high: total }, decomp: { labor: null, materials: null, transport: null, premium: null }, artisan_percoit: null, applied_estimator: 'context_v4', price_context: saved.price_context ?? null })
+        } else if (!pricingBlockReason(saved)) {
+          void fetchPricing(saved)
         }
         if (!params.has('mission')) {
           params.set('mission', id)
@@ -310,7 +309,44 @@ export default function DiagnosticPage() {
     }
     setPricing(null)
     setPricingLoading(true)
+    const showIndicativePrice = async () => {
+      const response = await clientApi('/api/pricing', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          category: diagResult.category,
+          urgency: diagResult.urgency,
+          duration_estimate: diagResult.duration_estimate,
+          quartier: quartier || 'Cocody',
+          items_needed: diagResult.items_needed,
+        }),
+      })
+      if (!response.ok) throw new Error('Estimation indisponible')
+      const fallback = await response.json()
+      if (!Number.isFinite(fallback.estimate) || fallback.estimate <= 0) throw new Error('Estimation invalide')
+      const d = fallback.decomposition || {}
+      const indicative: PricingData = {
+        estimate: fallback.estimate,
+        interval: fallback.interval,
+        decomp: {
+          labor: d.labor?.median ?? null,
+          materials: d.materials?.median ?? null,
+          transport: d.transport?.median ?? null,
+          premium: d.premium?.median ?? null,
+        },
+        artisan_percoit: fallback.artisan_share ?? null,
+        applied_estimator: 'monte_carlo_indicatif',
+      }
+      setPricing(indicative)
+      setBasePricing(indicative)
+      setPricingError(null)
+      try { sessionStorage.setItem(cacheKey, JSON.stringify(indicative)) } catch {}
+    }
     try {
+      if (diagResult.diagnostic_status === 'urgent') {
+        await showIndicativePrice()
+        return
+      }
       const itemNames = (diagResult.items_needed || []).map((i: any) => typeof i === 'string' ? i : i.name).filter(Boolean)
       const pricingRes = await clientApi('/api/pricing-agent', {
           method: 'POST',
@@ -348,14 +384,13 @@ export default function DiagnosticPage() {
         setBasePricing(newPricing)
         try { sessionStorage.setItem(cacheKey, JSON.stringify(newPricing)) } catch {}
 
-      } else {
-        const failure = await pricingRes.json().catch(() => null)
-        setPricingError(failure?.status === 'informations_requises' ? failure.error : 'Le prix n’a pas pu être calculé. Demandez un prix ou réessayez.')
-      }
+      } else throw new Error('Calcul agent indisponible')
     } catch {
-      setPricingError('Le prix n’a pas pu être calculé. Demandez un prix ou réessayez.')
+      try { await showIndicativePrice() }
+      catch { setPricingError('Le prix n’a pas pu être calculé. Demandez un prix ou réessayez.') }
+    } finally {
+      setPricingLoading(false)
     }
-    setPricingLoading(false)
   }
 
   // ── Génère le résumé final ──
@@ -712,6 +747,7 @@ export default function DiagnosticPage() {
               preferredArtisan={preferredArtisan}
               revision={quoteRevision + (pricing?.estimate ?? 0)}
               estimate={pricing?.estimate}
+              indicative={pricing?.applied_estimator === 'monte_carlo_indicatif'}
               estimating={pricingLoading}
               reason={pricingUnavailableReason}
             />
