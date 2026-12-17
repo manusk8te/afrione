@@ -10,7 +10,7 @@ const transaction = z.object({
   paymentMethod: z.string(),
   amount: z.object({ amount: z.number().int(), currency: z.string() }).optional(),
   storeId: z.string().uuid(),
-  transactionDetails: z.object({ id: z.string().min(1), reference: z.string().nullish(), paymentLinkId: z.string().min(1).nullish() }),
+  transactionDetails: z.object({ id: z.string().min(1).nullish(), reference: z.string().nullish(), paymentLinkId: z.string().min(1).nullish() }),
 })
 
 export async function POST(req: Request) {
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
     return new Response(null, { status: 200 })
   }
 
-  if (!z.string().uuid().safeParse(transactionDetails.reference).success) {
+  if (!transactionDetails.id || !z.string().uuid().safeParse(transactionDetails.reference).success) {
     return new Response(null, { status: 200 })
   }
   const { data: checkout, error } = await supabaseAdmin.from('jeko_checkouts')
