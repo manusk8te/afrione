@@ -26,6 +26,7 @@ export default function DashboardPage() {
   const router = useRouter()
   const isMobile = useIsMobile()
   const [tab, setTab] = useState<'missions' | 'profil'>('missions')
+  const [missionView, setMissionView] = useState<'active' | 'history'>('active')
   const [user, setUser] = useState<any>(null)
   const [missions, setMissions] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
@@ -86,6 +87,8 @@ export default function DashboardPage() {
 
   const userName = profileName || user?.user_metadata?.name || user?.email?.split('@')[0] || 'Utilisateur'
   const completed = missions.filter(m => m.status === 'completed')
+  const activeMissions = missions.filter(m => !['completed', 'cancelled'].includes(m.status))
+  const historyMissions = missions.filter(m => ['completed', 'cancelled'].includes(m.status))
   const totalSpent = completed.reduce((s: number, m: any) => s + (m.total_price || 0), 0)
 
   const statusConfig: Record<string, { label: string; color: string }> = {
@@ -114,9 +117,9 @@ export default function DashboardPage() {
       <Navbar />
 
       {/* ── Hero orange ── */}
-      <section className="afrione-gradient" style={{ position: 'relative', overflow: 'hidden', minHeight: '200px', display: 'flex', alignItems: 'center' }}>
+      <section className="afrione-gradient" style={{ position: 'relative', overflow: 'hidden', minHeight: isMobile ? '160px' : '200px', display: 'flex', alignItems: 'center' }}>
         {/* Floating white squares */}
-        <div className="page-container" style={{ position: 'relative', zIndex: 10, padding: '32px', maxWidth: '896px', width: '100%' }}>
+        <div className="page-container" style={{ position: 'relative', zIndex: 10, padding: isMobile ? '76px 16px 20px' : '32px', maxWidth: '896px', width: '100%' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
             <div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.28)', borderRadius: '20px', padding: '5px 14px', marginBottom: '14px' }}>
@@ -226,6 +229,15 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
+                {isMobile && missions.length > 0 && (
+                  <div role="group" aria-label="Afficher les missions" style={{ display: 'flex', gap: '8px', marginBottom: '16px' }}>
+                    {([['active', 'En cours', activeMissions.length], ['history', 'Historique', historyMissions.length]] as const).map(([view, label, count]) => (
+                      <button type="button" key={view} aria-pressed={missionView === view} onClick={() => setMissionView(view)} style={{ flex: 1, minHeight: '44px', borderRadius: '10px', border: '1px solid var(--ui-border)', background: missionView === view ? '#E85D26' : '#FFFFFF', color: missionView === view ? '#FFFFFF' : 'var(--ui-ink)', fontWeight: 700, fontSize: '13px' }}>
+                        {label} ({count})
+                      </button>
+                    ))}
+                  </div>
+                )}
                 {missions.length === 0 ? (
                   <div style={{padding:'4px 0 8px'}}>
                     <Journey
@@ -242,7 +254,8 @@ export default function DashboardPage() {
                   </div>
                 ) : (
                   <div style={{display:'flex',flexDirection:'column',gap:'12px'}}>
-                    {missions.map((m: any) => {
+                    {isMobile && missionView === 'active' && activeMissions.length === 0 && <p style={{ color: 'var(--ui-muted)', padding: '12px 0' }}>Aucune mission en cours.</p>}
+                    {(isMobile ? missionView === 'active' ? activeMissions : historyMissions : missions).map((m: any) => {
                       const isActive = ['negotiation','en_cours','payment','matching','en_route','scheduled'].includes(m.status)
                       const sc = statusConfig[m.status]
                       return (

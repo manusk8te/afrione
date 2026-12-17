@@ -475,7 +475,8 @@ export default function DiagnosticPage() {
 
             {/* Description */}
             <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1.5px solid var(--ui-border)', overflow: 'hidden', boxShadow: NEU_SHADOW }}>
-              <textarea className="afrione-field"
+              <label htmlFor="diagnostic-description" className="diagnostic-field-label">Quel est votre besoin ?</label>
+              <textarea id="diagnostic-description" className="afrione-field"
                 value={text}
                 onChange={e => setText(e.target.value)}
                 placeholder="Décrivez votre problème : lieu précis, symptômes, depuis quand..."
@@ -483,7 +484,7 @@ export default function DiagnosticPage() {
                 maxLength={1000}
               />
               <div style={{ padding: '0 20px 12px', display: 'flex', justifyContent: 'flex-end', borderTop: '1px solid var(--ui-border)' }}>
-                <span style={{ fontSize: '11px', color: '#8B95A5', fontFamily: 'var(--font-body)' }}>{text.length}/1000</span>
+                <span style={{ fontSize: '13px', color: 'var(--ui-muted)', fontFamily: 'var(--font-body)' }}>{text.length}/1000 caractères</span>
               </div>
             </div>
 
@@ -513,8 +514,8 @@ export default function DiagnosticPage() {
                   {photos.map((url, i) => (
                     <div key={i} style={{ position: 'relative', aspectRatio: '1', borderRadius: '10px', overflow: 'hidden', background: 'var(--ui-canvas)' }}>
                       <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      <button className="afrione-action afrione-action--icon" onClick={() => setPhotos(p => p.filter((_, j) => j !== i))} style={{ position: 'absolute', top: '3px', right: '3px', width: '20px', height: '20px', background: 'rgba(61,72,82,0.7)', border: 'none', borderRadius: '50%', cursor: 'pointer', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <X size={10} />
+                      <button type="button" aria-label={`Supprimer la photo ${i + 1}`} className="afrione-action afrione-action--icon diagnostic-photo-remove" onClick={() => setPhotos(p => p.filter((_, j) => j !== i))}>
+                        <X size={18} aria-hidden="true" />
                       </button>
                     </div>
                   ))}

@@ -138,7 +138,7 @@ function ModeSelectContent() {
           {/* ── Mode URGENT ────────────────────────────────────────────────── */}
           <button className="afrione-action"
             onClick={() => chooseMode('urgent')}
-            disabled={!!loading||!price}
+            disabled={!!loading||!price||!workflow?.jeko_checkout_enabled}
             style={{
               width: '100%', textAlign: 'left', border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
               background: 'white', borderRadius: '24px', padding: '28px',
@@ -187,7 +187,7 @@ function ModeSelectContent() {
                     <div style={{ ...mono, fontSize: '10px', color: '#8B95A5', marginTop: '2px' }}>Montant à payer</div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'linear-gradient(135deg, #E85D26, #ff7043)', borderRadius: '12px', padding: '10px 16px' }}>
-                    <span style={{ ...syne, fontWeight: 700, fontSize: '14px', color: 'white' }}>Payer avec Jèko</span>
+                    <span style={{ ...syne, fontWeight: 700, fontSize: '14px', color: 'white' }}>{workflow?.jeko_checkout_enabled ? 'Payer avec Jèko' : 'Paiement en cours d’activation'}</span>
                     <ArrowRight size={16} color="white" />
                   </div>
                 </div>

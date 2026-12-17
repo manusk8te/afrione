@@ -10,6 +10,7 @@ import { ArrowLeft, Star, CheckCircle, MapPin, Clock, Shield, Phone, MessageCirc
 import { supabase } from '@/lib/supabase'
 import toast from 'react-hot-toast'
 import { useIsMobile } from '@/hooks/useIsMobile'
+import * as Dialog from '@radix-ui/react-dialog'
 
 type Photo = { url: string; category: string; date: string | null; notes?: string }
 
@@ -31,6 +32,7 @@ export default function ArtisanProfilePage() {
   const [testMissionId, setTestMissionId] = useState<string | null>(null)
   const [existingMission, setExistingMission] = useState<any>(null)
   const [reserving, setReserving] = useState(false)
+  const [showBookingReview, setShowBookingReview] = useState(false)
   const [lightbox, setLightbox] = useState<{ photos: Photo[]; index: number } | null>(null)
   const router = useRouter()
 
@@ -150,6 +152,7 @@ export default function ArtisanProfilePage() {
   const avatarUrl = user?.avatar_url || (artisan.is_test ? artisan.portfolio?.[0] : undefined)
   const rating = artisan.rating_avg || 0
   const stars = Math.round(rating)
+  const hasCompletedMissions = (artisan.mission_count || missions.length) > 0
 
   // Toutes les photos : missions (avant/après) + portfolio manuel
   const missionPhotos: Photo[] = missions.flatMap((m: any) =>
@@ -170,6 +173,26 @@ export default function ArtisanProfilePage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--ui-canvas)' }}>
       <Navbar />
+
+      <Dialog.Root open={showBookingReview} onOpenChange={open => {
+        if (!existingMission) setShowBookingReview(open)
+      }}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="booking-review-overlay" />
+          <Dialog.Content className="booking-review-dialog" aria-describedby="booking-review-description" onCloseAutoFocus={event => {
+            event.preventDefault()
+            window.setTimeout(() => document.getElementById('contact-artisan-trigger')?.focus({ preventScroll: true }), 100)
+          }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '12px' }}>
+              <Dialog.Title id="booking-review-title" style={{ fontSize: '22px', fontWeight: 700, color: 'var(--ui-ink)' }}>Contacter {name}</Dialog.Title>
+              <Dialog.Close className="booking-review-close" aria-label="Fermer"><X size={22} /></Dialog.Close>
+            </div>
+            <p style={{ margin: '12px 0', color: 'var(--ui-muted)', lineHeight: 1.5 }}>{artisan.metier} · {user?.quartier || 'Abidjan'}</p>
+            <Dialog.Description id="booking-review-description" style={{ margin: '0 0 20px', color: 'var(--ui-ink)', lineHeight: 1.5 }}>Une demande sera créée et la conversation s’ouvrira. Vous pourrez préciser les travaux avec l’artisan avant de confirmer le devis.</Dialog.Description>
+            {!artisan.is_test && <Link href={`/diagnostic?artisan=${id}`} style={{ display: 'block', marginBottom: '12px', textAlign: 'center', padding: '13px', border: '1px solid var(--ui-border)', borderRadius: '12px', color: 'var(--ui-ink)', textDecoration: 'none', fontWeight: 600 }}>Décrire mon besoin avec l’IA</Link>}
+            <button type="button" onClick={() => { setShowBookingReview(false); void handleReserver() }} disabled={reserving} className="btn-primary" style={{ width: '100%', padding: '14px', borderRadius: '12px', fontWeight: 700, cursor: 'pointer' }}>Confirmer et ouvrir la discussion</button>
+          </Dialog.Content>
+        </Dialog.Portal>
 
       {/* Lightbox */}
       {lightbox && (
@@ -309,7 +332,7 @@ export default function ArtisanProfilePage() {
               {[
                 { value: artisan.mission_count || missions.length, label: 'Missions' },
                 { value: `${artisan.years_experience || 0}ans`, label: 'Expérience' },
-                { value: `${artisan.success_rate || 0}%`, label: 'Satisfaction' },
+                { value: hasCompletedMissions ? `${artisan.success_rate || 0}%` : '—', label: 'Satisfaction' },
                 { value: `${artisan.response_time_min || 30}min`, label: 'Réponse' },
               ].map(s => (
                 <div key={s.label} style={{
@@ -541,7 +564,7 @@ export default function ArtisanProfilePage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
                   {[
                     { icon: Clock, text: `Réponse en ${artisan.response_time_min || 30} min` },
-                    { icon: ThumbsUp, text: `${artisan.success_rate || 0}% de satisfaction` },
+                    { icon: ThumbsUp, text: hasCompletedMissions ? `${artisan.success_rate || 0}% de satisfaction` : 'Aucune mission évaluée' },
                     { icon: Shield, text: 'Paiement sécurisé via Jèko' },
                   ].map(item => (
                     <div key={item.text} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--ui-muted)' }}>
@@ -550,7 +573,7 @@ export default function ArtisanProfilePage() {
                   ))}
                 </div>
                 {!(currentUserId && currentUserId === artisan.user_id) && <>
-                {(!artisan.is_test || (testMissionId && artisan.is_available)) && <button onClick={handleReserver} disabled={reserving} className={(reserving ? '' : 'btn-primary') + ' afrione-action'} style={{
+                {(!artisan.is_test || (testMissionId && artisan.is_available)) && <Dialog.Trigger asChild><button id="contact-artisan-trigger" onClick={() => { if (existingMission) router.push(`/warroom/${existingMission.id}`) }} disabled={reserving} className={(reserving ? '' : 'btn-primary') + ' afrione-action'} style={{
                   width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                   padding: '14px', background: reserving ? 'var(--ui-border)' : undefined, color: reserving ? 'var(--ui-muted)' : 'white',
                   border: 'none', borderRadius: '12px', fontSize: '15px', fontWeight: 700, cursor: 'pointer', marginBottom: '12px'
@@ -559,9 +582,9 @@ export default function ArtisanProfilePage() {
                     ? <><div style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.3)', borderTop: '2px solid white', borderRadius: '50%', animation: 'spin 1s linear infinite' }} /> En cours...</>
                     : existingMission
                     ? <><MessageCircle size={16} /> Continuer la conversation</>
-                    : <><Zap size={16} /> Réserver cet artisan</>
+                    : <><Zap size={16} /> Contacter cet artisan</>
                   }
-                </button>}
+                </button></Dialog.Trigger>}
                 {!artisan.is_test && !existingMission && (
                   <Link href={`/diagnostic?artisan=${id}`} className="btn-outline" style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '13px' }}>
                     Faire un diagnostic d'abord <ChevronRight size={14} />
@@ -569,7 +592,7 @@ export default function ArtisanProfilePage() {
                 )}
                 {!artisan.is_test && (
                 <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1.5px solid var(--ui-border)', display: 'flex', gap: '8px' }}>
-                  <button onClick={() => existingMission ? router.push(`/warroom/${existingMission.id}`) : handleReserver()}
+                  <button onClick={() => existingMission ? router.push(`/warroom/${existingMission.id}`) : setShowBookingReview(true)}
                     className={(existingMission ? 'afrione-gradient-text' : '') + ' afrione-action'}
                     style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', fontSize: '12px', color: existingMission ? undefined : 'var(--ui-muted)', background: 'var(--ui-canvas)', border: '1.5px solid var(--ui-border)', cursor: 'pointer', padding: '8px', borderRadius: '8px', fontWeight: existingMission ? 600 : 400, boxShadow: NEU_SMALL }}>
                     <MessageCircle size={14} /> {existingMission ? 'Ouvrir le chat' : 'Message'}
@@ -582,6 +605,7 @@ export default function ArtisanProfilePage() {
           </div>
         </div>
       </div>
+      </Dialog.Root>
     </div>
   )
 }

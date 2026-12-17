@@ -90,7 +90,7 @@ function CheckoutStatus() {
         {(state === 'pending' || state === 'creating' || state === 'paid' || state === 'review') && (
           <p className="pay-note">
             <ShieldCheck size={18} aria-hidden="true" />
-            <span>Votre argent reste bloqué en séquestre. L’artisan n’est payé que lorsque vous validez le travail.</span>
+            <span>Le paiement est traité par Jèko. Son statut sera confirmé dans votre mission après notification sécurisée.</span>
           </p>
         )}
 

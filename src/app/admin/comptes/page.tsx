@@ -39,14 +39,6 @@ type DispatchResult = {
   targets: { name: string; email: string; metier: string }[]
 }
 
-// Bascule mono-navigateur : après le broadcast, se connecter directement
-// sur un artisan test pour recevoir la mission sans second navigateur.
-const ARTISAN_SWITCH = [
-  { label: 'Plombier',    emoji: <UiWrench className="ui-glyph" aria-hidden="true" />, email: 'test.plombier@afrione.ci' },
-  { label: 'Électricien', emoji: <UiZap className="ui-glyph" aria-hidden="true" />, email: 'test.elec@afrione.ci' },
-  { label: 'Peintre',     emoji: <UiPaintbrush className="ui-glyph" aria-hidden="true" />, email: 'test.peintre@afrione.ci' },
-] as const
-
 export default function AdminComptesPage() {
   const router = useRouter()
   const [statuses, setStatuses]   = useState<AccountStatus[]>([])
@@ -84,7 +76,6 @@ export default function AdminComptesPage() {
   // Bascule de session vers un compte test (déconnecte l'admin courant)
   const switchTo = async (acct: typeof TEST_ACCOUNTS[number]) => {
     setSwitching(acct.email)
-    await supabase.auth.signOut()
     const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: TEST_PASSWORD })
     if (error) {
       toast.error(`Connexion échouée : ${error.message} — lancez "npm run seed:auth"`)
@@ -210,8 +201,8 @@ export default function AdminComptesPage() {
 
           <p style={{ fontSize: '11px', color: '#8B95A5', marginTop: '12px', lineHeight: 1.6 }}>
              « Se connecter » remplace votre session admin par le compte test dans cet onglet.
-            Flux mono-navigateur : lancez la mission ci-dessous, puis basculez sur un artisan — vous avez
-            120&nbsp;s pour accepter, le dashboard artisan charge l'urgence dès son ouverture.
+            Lancez la mission ci-dessous, puis connectez-vous à l'artisan réellement notifié.
+            Les comptes générés par le script de test disposent de leurs propres identifiants.
           </p>
         </div>
 
@@ -278,24 +269,9 @@ export default function AdminComptesPage() {
               {result.ok && (
                 <div style={{ marginBottom: '10px' }}>
                   <div style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.08em', marginBottom: '6px' }}>
-                    RECEVOIR LA MISSION SUR… (bascule de session, {result.timeout_seconds ?? 120}s pour accepter)
+                    ARTISANS NOTIFIÉS · {result.timeout_seconds ?? 120}s pour accepter
                   </div>
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                    {ARTISAN_SWITCH.map(a => (
-                      <button className="afrione-action" key={a.email}
-                        onClick={async () => {
-                          setSwitching(a.email)
-                          await supabase.auth.signOut()
-                          const { error } = await supabase.auth.signInWithPassword({ email: a.email, password: TEST_PASSWORD })
-                          if (error) { toast.error(`Connexion échouée : ${error.message}`); setSwitching(null); return }
-                          window.location.href = '/artisan-space/dashboard'
-                        }}
-                        disabled={!!switching}
-                        style={{ padding: '9px 14px', background: '#E85D26', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 700, fontSize: '12px', cursor: 'pointer', opacity: switching === a.email ? 0.6 : 1 }}>
-                        {a.emoji} {switching === a.email ? 'Bascule…' : `${a.label} →`}
-                      </button>
-                    ))}
-                  </div>
+                  <p style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>Utilisez les identifiants conservés lors de la création du lot de test pour ouvrir l'espace artisan.</p>
                 </div>
               )}
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>

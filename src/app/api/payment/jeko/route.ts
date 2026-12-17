@@ -42,9 +42,7 @@ export async function POST(req: NextRequest) {
   }
 
   const returnPath = `/payment/jeko?mission=${mission_id}&checkout=${checkout.id}`
-  if (!checkout.created) {
-    return NextResponse.json({ url: returnPath })
-  }
+  if (!checkout.created) return NextResponse.json({ url: returnPath })
 
   try {
     const response = await jekoRequest('/payment_links', settings, {
@@ -64,7 +62,8 @@ export async function POST(req: NextRequest) {
     const payment = await response.json()
     const redirect = new URL(payment.link)
     if (redirect.origin !== 'https://pay.jeko.africa' || !z.string().uuid().safeParse(payment.id).success ||
-        redirect.pathname !== `/pl/${payment.id}` || payment.storeId !== checkout.store_id ||
+        !/^\/pay_request\/pl\/[a-f\d-]{36}$/i.test(redirect.pathname) || redirect.search || redirect.hash ||
+        payment.storeId !== checkout.store_id ||
         payment.amount?.amount !== checkout.amount * 100 || payment.amount?.currency !== 'XOF' ||
         payment.allowMultiplePayments !== false || payment.canReceivePayments !== true) {
       throw new Error('Réponse Jèko invalide')
