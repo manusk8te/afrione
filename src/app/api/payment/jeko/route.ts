@@ -60,13 +60,14 @@ export async function POST(req: NextRequest) {
         status: response.status,
         errorId: providerErrorId,
       })
-      if ([400, 401, 403, 404, 422].includes(response.status) || providerErrorId === 'partner_api_disabled') {
+      if ([400, 401, 403, 404, 422].includes(response.status) ||
+          providerErrorId === 'partner_api_disabled' || providerErrorId === 'business_not_enabled_for_api_access') {
         const { error: statusError } = await supabaseAdmin.from('jeko_checkouts')
           .update({ status: 'error' }).eq('id', checkout.id).eq('status', 'creating')
         if (statusError) console.error('Jèko checkout status update failed', { checkoutId: checkout.id, code: statusError.code })
       }
       if (providerErrorId === 'partner_api_disabled' || providerErrorId === 'business_not_enabled_for_api_access') {
-        return reply('Le paiement Jèko attend l’activation de l’accès API du compte AfriOne. Aucun paiement n’a été lancé.', 503)
+        return reply('Jèko refuse actuellement l’accès API du magasin AfriOne. Aucun lien de paiement n’a été créé.', 503)
       }
       return reply('Impossible d’ouvrir le paiement Jèko. Réessayez ou consultez le suivi.', 502)
     }
