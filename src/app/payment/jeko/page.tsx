@@ -7,15 +7,16 @@ import { AlertTriangle, CheckCircle2, Loader2, ShieldCheck } from 'lucide-react'
 import Brand from '@/components/brand/Brand'
 import { clientApi } from '@/lib/client-api'
 
-type State = 'loading' | 'creating' | 'pending' | 'paid' | 'review' | 'error'
+type State = 'loading' | 'creating' | 'stalled' | 'pending' | 'paid' | 'review' | 'error'
 
 const COPY: Record<State, { title: string; text: string }> = {
   loading: { title: 'Vérification du paiement', text: 'Un instant, nous retrouvons votre paiement.' },
   creating: { title: 'Préparation du paiement', text: 'Nous préparons votre demande de paiement Jèko.' },
+  stalled: { title: 'Paiement indisponible', text: 'Le lien Jèko n’a pas pu être confirmé. Aucun paiement ne peut être lancé depuis cette page. Nous vérifions cette demande avant un nouvel essai.' },
   pending: { title: 'Paiement en attente', text: 'Dès que Jèko confirme votre paiement, cette page se met à jour toute seule.' },
   paid: { title: 'Paiement confirmé', text: 'Merci. Votre paiement est bien reçu et la mission peut avancer.' },
   review: { title: 'Paiement reçu', text: 'AfriOne vérifie le devis avant de poursuivre. Vous serez prévenu dès que c’est fait.' },
-  error: { title: 'Le paiement n’a pas abouti', text: 'Aucun montant n’a été débité. Retournez à la mission pour réessayer.' },
+  error: { title: 'Le paiement n’a pas abouti', text: 'Vérifiez le statut de la mission avant de réessayer.' },
 }
 
 function CheckoutStatus() {
@@ -67,7 +68,7 @@ function CheckoutStatus() {
 
   const state: State = error ? 'error' : payment ? ((payment.status in COPY ? payment.status : 'pending') as State) : 'loading'
   const copy = COPY[state]
-  const tone = state === 'paid' || state === 'review' ? 'ok' : state === 'error' ? 'error' : undefined
+  const tone = state === 'paid' || state === 'review' ? 'ok' : state === 'error' || state === 'stalled' ? 'error' : undefined
   const busy = state === 'loading' || state === 'creating' || state === 'pending'
   const back = mission ? `/warroom/${encodeURIComponent(mission)}` : '/dashboard'
 
@@ -99,7 +100,7 @@ function CheckoutStatus() {
             <a className="pay-btn pay-btn--primary" href={payment.url}>Ouvrir le paiement Jèko</a>
           )}
           <Link className={`pay-btn ${state === 'pending' && payment?.url ? 'pay-btn--ghost' : 'pay-btn--primary'}`} href={back}>
-            {state === 'error' ? 'Retour à la mission pour réessayer' : 'Retour à la mission'}
+            {state === 'error' || state === 'stalled' ? 'Retour au suivi de la mission' : 'Retour à la mission'}
           </Link>
         </div>
       </section>
