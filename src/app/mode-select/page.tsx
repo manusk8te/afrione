@@ -95,7 +95,7 @@ function ModeSelectContent() {
       <PageHeader underNav width="form" title="Comment voulez-vous procéder ?" subtitle={[category, displayPrice].filter(Boolean).join(', ')} />
       <div style={{ maxWidth: '704px', margin: '0 auto', padding: '32px 16px 64px' }}>
         {quoteError && <p role="alert">{quoteError}</p>}
-        {quote&&<section style={{padding:16,border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',marginBottom:16}}><p>Prestation : {quote.service_total?.toLocaleString('fr-FR')??'à confirmer'} FCFA · Fournitures supplémentaires confirmées : {quote.materials_total.toLocaleString('fr-FR')} FCFA</p>{quote.needs_quote&&<Link href={`/diagnostic?mission=${missionId}`}>Préciser le devis et les fournitures avant paiement</Link>}</section>}
+        {quote&&<section style={{padding:16,border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',marginBottom:16}}><p>Prestation : {quote.service_total?.toLocaleString('fr-FR')??'à confirmer'} FCFA, fournitures supplémentaires confirmées : {quote.materials_total.toLocaleString('fr-FR')} FCFA</p>{quote.needs_quote&&<Link href={`/diagnostic?mission=${missionId}`}>Préciser le devis et les fournitures avant paiement</Link>}</section>}
 
         {quote && <SuppliesNotice sources={quote.sources} />}
 

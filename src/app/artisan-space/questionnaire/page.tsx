@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, ArrowRight, Check, Plus, Trash2 } from 'lucide-react'
+import { ArrowLeft, Check, Plus, Trash2 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 
 /* Questionnaire artisan : 3 étapes + relecture.
@@ -51,7 +51,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
     <button type="button" onClick={onClick} aria-pressed={on} style={{
       minHeight: 40, padding: '0 14px', borderRadius: 'var(--r-pill)', cursor: 'pointer', fontSize: 14, fontWeight: 600,
       border: `1.5px solid ${on ? '#cf450d' : '#d5cdc5'}`, background: on ? '#cf450d' : '#fff', color: on ? '#fff' : '#1f1a17',
-    }}>{on && <Check size={14} style={{ marginRight: 6, verticalAlign: '-2px' }} />}{children}</button>
+    }}>{on && <Check size={14} aria-hidden="true" style={{ display: 'inline', marginRight: 6, verticalAlign: '-2px' }} />}{children}</button>
   )
 }
 
@@ -154,7 +154,7 @@ export default function ArtisanQuestionnairePage() {
             <li><strong>Vos prix servent à calculer vos devis</strong> une fois le questionnaire validé.</li>
             <li><strong>Vous êtes prévenu</strong> : le tableau de bord se met à jour. Activez les notifications (la cloche) pour recevoir l’alerte.</li>
           </ol>
-          <Link className="journey__btn" href="/artisan-space/dashboard" style={{ marginTop: 20 }}>Retour à mon tableau de bord <ArrowRight size={18} /></Link>
+          <Link className="journey__btn" href="/artisan-space/dashboard" style={{ marginTop: 20 }}>Retour à mon tableau de bord</Link>
         </section>
       </main>
     )
@@ -168,7 +168,7 @@ export default function ArtisanQuestionnairePage() {
           <Link href="/artisan-space/dashboard" aria-label="Retour au tableau de bord" className="warroom-icon-button" style={{ display: 'grid', placeItems: 'center', width: 40, height: 40, borderRadius: 'var(--r-pill)', border: '1px solid rgba(110,72,44,0.16)', color: 'var(--ui-ink)' }}><ArrowLeft size={18} /></Link>
           <div>
             <h1 style={{ margin: 0, fontFamily: 'var(--font-display)', fontSize: 18, color: 'var(--ui-ink)' }}>Questionnaire artisan</h1>
-            <p style={{ margin: 0, fontSize: 13, color: 'var(--ui-muted)' }}>Étape {step} sur {STEPS.length} · {STEPS[step - 1].title}</p>
+            <p style={{ margin: 0, fontSize: 13, color: 'var(--ui-muted)' }}>Étape {step} sur {STEPS.length}, {STEPS[step - 1].title}</p>
           </div>
         </div>
         <div style={{ maxWidth: 680, margin: '0 auto', padding: '0 16px 10px', display: 'grid', gridTemplateColumns: `repeat(${STEPS.length},1fr)`, gap: 4 }} aria-hidden="true">
@@ -269,7 +269,7 @@ export default function ArtisanQuestionnairePage() {
         {step === 4 && (
           <section className="acard" style={{ padding: 20, display: 'grid', gap: 14 }}>
             {[
-              { t: 'Activité', s: 1, v: `${transport} · ${zones.join(', ')}`, w: `${interventions.length} intervention${interventions.length > 1 ? 's' : ''} : ${interventions.join(', ')}` },
+              { t: 'Activité', s: 1, v: `${transport}, ${zones.join(', ')}`, w: `${interventions.length} intervention${interventions.length > 1 ? 's' : ''} : ${interventions.join(', ')}` },
               { t: 'Prix', s: 2, v: `${hourly.toLocaleString('fr-FR')} FCFA/h`, w: `${dailyHours} h par jour, ${Number(dailyEarnings).toLocaleString('fr-FR')} FCFA par jour` },
               { t: 'Matériel', s: 3, v: hasTools ? 'Outillage personnel' : 'Sans outillage personnel', w: startedMaterials.length ? `${startedMaterials.length} matériau${startedMaterials.length > 1 ? 'x' : ''} renseigné${startedMaterials.length > 1 ? 's' : ''}` : 'Aucun matériau renseigné' },
             ].map(r => (
@@ -289,10 +289,10 @@ export default function ArtisanQuestionnairePage() {
 
       <footer style={{ position: 'fixed', left: 0, right: 0, bottom: 0, background: 'rgba(255,255,255,0.96)', borderTop: '1px solid rgba(110,72,44,0.12)', backdropFilter: 'blur(12px)', padding: '12px 16px max(12px, env(safe-area-inset-bottom))' }}>
         <div style={{ maxWidth: 680, margin: '0 auto', display: 'flex', gap: 10 }}>
-          {step > 1 && <button type="button" onClick={() => setStep(s => s - 1)} style={{ minHeight: 50, padding: '0 20px', borderRadius: 'var(--r-pill)', border: '1.5px solid #d5cdc5', background: '#fff', color: 'var(--ui-ink)', fontWeight: 700, fontSize: 15, cursor: 'pointer' }}>Retour</button>}
+          {step > 1 && <button type="button" onClick={() => setStep(s => s - 1)} style={{ minHeight: 50, padding: '0 20px', borderRadius: 'var(--r-control)', border: '1.5px solid #d5cdc5', background: '#fff', color: 'var(--ui-ink)', fontWeight: 700, fontSize: 15, cursor: 'pointer' }}>Retour</button>}
           {step < STEPS.length ? (
             <button type="button" disabled={!canNext} onClick={() => setStep(s => s + 1)} className="journey__btn" style={{ marginTop: 0, flex: 1, border: 0, cursor: canNext ? 'pointer' : 'not-allowed', opacity: canNext ? 1 : 0.45 }}>
-              Continuer <ArrowRight size={18} />
+              Continuer
             </button>
           ) : (
             <button type="button" disabled={submitting} onClick={submit} className="journey__btn" style={{ marginTop: 0, flex: 1, border: 0, cursor: 'pointer', opacity: submitting ? 0.6 : 1 }}>

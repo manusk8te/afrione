@@ -30,6 +30,6 @@ export default function MissionWorkflow({missionId,role,onMission}:{missionId:st
  {m.status==='disputed'&&<p>Aucune validation automatique pendant le litige. Une décision administrative motivée est nécessaire.</p>}
  {m.status==='completed'&&<p>La mission est validée. Le statut d’un versement réel doit être confirmé séparément par le prestataire de paiement.</p>}
  {['scheduled','en_route','en_cours','pending_validation'].includes(m.status)&&<p><Link href={`/suivi/${missionId}`}>Ouvrir le suivi et les preuves de travaux</Link></p>}
- <details style={{marginTop:12}}><summary>Historique des étapes</summary>{data.events?.map((e:any)=><p key={e.id} style={{fontSize:12,marginTop:8}}>{new Date(e.created_at).toLocaleString('fr')} · {e.previous_status!==e.next_status?`${labels[e.previous_status]||e.previous_status} → ${labels[e.next_status]||e.next_status}`:e.action.replaceAll('_',' ')}</p>)}</details></>}
+ <details style={{marginTop:12}}><summary>Historique des étapes</summary>{data.events?.map((e:any)=><p key={e.id} style={{fontSize:12,marginTop:8}}>{new Date(e.created_at).toLocaleString('fr')}, {e.previous_status!==e.next_status?`${labels[e.previous_status]||e.previous_status} → ${labels[e.next_status]||e.next_status}`:e.action.replaceAll('_',' ')}</p>)}</details></>}
  </section>
 }

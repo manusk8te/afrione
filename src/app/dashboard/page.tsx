@@ -129,35 +129,19 @@ export default function DashboardPage() {
 
 
           {/* Stats */}
-          <div className="dashboard-summary">
-            {[
-              { label: 'Missions totales', value: missions.length, icon: <UiClipboardList className="ui-glyph" aria-hidden="true" /> },
-              { label: 'Missions terminées', value: completed.length, icon: <UiCheckCircle className="ui-glyph" aria-hidden="true" /> },
-              { label: 'Total dépensé', value: totalSpent > 0 ? `${totalSpent.toLocaleString()} FCFA` : '0 FCFA', icon: <UiCreditCard className="ui-glyph" aria-hidden="true" /> },
-            ].map(s => (
-              <div key={s.label} className="card dashboard-summary-card">
-                <div className="dashboard-summary-icon">{s.icon}</div>
-                <div className="font-display dashboard-summary-value">{s.value}</div>
-                <div className="dashboard-summary-label">{s.label}</div>
-              </div>
-            ))}
-          </div>
+          <dl className="figures">
+            <div><dt>Missions</dt><dd>{missions.length}</dd></div>
+            <div><dt>Terminées</dt><dd>{completed.length}</dd></div>
+            <div><dt>Total dépensé</dt><dd>{totalSpent.toLocaleString('fr-FR')} FCFA</dd></div>
+          </dl>
 
           {/* Tabs */}
-          <div style={{display:'flex',background:'#FFFFFF',boxShadow:NEU_SHADOW,borderRadius:'var(--r-card)',padding:'4px',marginBottom:'20px',gap:'4px'}}>
+          <div className="tabs" role="group" aria-label="Mon espace">
             {[
               { id: 'missions' as const, label: 'Mes missions' },
               { id: 'profil' as const, label: 'Mon profil' },
             ].map(t => (
-              <button className="afrione-action" key={t.id} onClick={() => setTab(t.id)} style={{
-                flex:1,padding:'10px',borderRadius:'var(--r-control)',border:'none',cursor:'pointer',
-                fontSize:'14px',fontWeight:600,transition:'all 0.2s',
-                background: tab === t.id ? '#cf450d' : 'transparent',
-                color: tab === t.id ? '#FFFFFF' : 'var(--ui-muted)',
-                boxShadow: tab === t.id ? '0 4px 12px rgba(232,93,38,0.3)' : 'none',
-              }}>
-                {t.label}
-              </button>
+              <button type="button" key={t.id} aria-pressed={tab === t.id} onClick={() => setTab(t.id)}>{t.label}</button>
             ))}
           </div>
 
@@ -167,10 +151,7 @@ export default function DashboardPage() {
               {/* Agenda */}
               {scheduledMissions.length > 0 && (
                 <div style={{marginBottom:'24px'}}>
-                  <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'12px'}}>
-                    <Calendar size={16} color="#7a5200" />
-                    <h2 className="font-display" style={{fontSize:'18px',fontWeight:700,color:'var(--ui-ink)'}}>Prochaines interventions</h2>
-                  </div>
+                  <h2 className="h-sub" style={{marginBottom:'12px'}}>Prochaines interventions</h2>
                   <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
                     {scheduledMissions.map((m: any) => {
                       const d = new Date(m.scheduled_at)
@@ -183,7 +164,7 @@ export default function DashboardPage() {
                         : isTomorrow ? `Demain à ${timeStr}`
                         : `${d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} à ${timeStr}`
                       return (
-                        <div key={m.id} style={{background:'#FFFFFF',border:`2px solid ${isToday?'#cf450d':'rgba(201,168,76,0.4)'}`,borderRadius:'var(--r-card)',padding:'16px',display:'flex',alignItems:'center',gap:'16px',boxShadow:NEU_SMALL}}>
+                        <div key={m.id} style={{background:'#FFFFFF',border:`1px solid ${isToday?'var(--accent)':'var(--ui-border)'}`,borderRadius:'var(--r-card)',padding:'16px',display:'flex',alignItems:'center',gap:'16px'}}>
                           <div style={{width:'56px',height:'56px',flexShrink:0,borderRadius:'var(--r-card)',background:isToday?'rgba(232,93,38,0.08)':'rgba(201,168,76,0.08)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center'}}>
                             <span style={{fontSize: '12px',fontWeight:700,color:isToday?'#cf450d':'#7a5200',textTransform: 'none',letterSpacing: '0'}}>{d.toLocaleDateString('fr-FR',{month:'short'})}</span>
                             <span style={{fontSize:'24px',fontWeight:700,color:'var(--ui-ink)',lineHeight:1}}>{d.getDate()}</span>
@@ -193,8 +174,8 @@ export default function DashboardPage() {
                             <div style={{fontSize:'13px',fontWeight:600,color:isToday?'#cf450d':'#7a5200',marginTop:'2px'}}>{dateLabel}</div>
                             {!isToday && diffDays > 0 && <div style={{fontSize:'12px',color:'var(--ui-muted)',marginTop:'2px'}}>Dans {diffDays} jour{diffDays>1?'s':''}</div>}
                           </div>
-                          <Link className="afrione-action" href={`/warroom/${m.id}`} style={{padding:'8px 14px',background: 'var(--accent)',color:'white',borderRadius:'var(--r-control)',fontSize:'12px',fontWeight:600,textDecoration:'none',flexShrink:0,boxShadow:'0 4px 12px rgba(232,93,38,0.3)'}}>
-                            Voir →
+                          <Link className="afrione-action" href={`/warroom/${m.id}`} style={{padding:'8px 14px',background: 'var(--accent)',color:'white',borderRadius:'var(--r-control)',fontSize:'12px',fontWeight:600,textDecoration:'none',flexShrink:0}}>
+                            Voir
                           </Link>
                         </div>
                       )
@@ -205,15 +186,8 @@ export default function DashboardPage() {
 
               <section className="dashboard-missions card">
                 <div className="dashboard-missions-header">
-                  <h2 className="font-display" style={{fontSize:'20px',fontWeight:700,color:'var(--ui-ink)'}}>Mes missions</h2>
-                  <div style={{display:'flex',alignItems:'center',gap:'16px'}}>
-                    <Link href="/diagnostics" style={{fontSize:'14px',fontWeight:600,color: 'var(--accent-ink)',textDecoration:'none'}}>
-                      Mes diagnostics
-                    </Link>
-                    <Link href="/diagnostic" className="afrione-gradient-text" style={{fontSize:'14px',textDecoration:'none',display:'flex',alignItems:'center',gap:'4px'}}>
-                      + Nouvelle <ArrowRight size={14} />
-                    </Link>
-                  </div>
+                  <h2 className="h-sub">Toutes mes missions</h2>
+                  <Link href="/diagnostics" className="link-inline">Voir mes diagnostics</Link>
                 </div>
 
                 {isMobile && missions.length > 0 && (
@@ -263,12 +237,12 @@ export default function DashboardPage() {
                             )}
                             {isActive && m.status !== 'en_route' && (
                               <Link href={`/warroom/${m.id}`} className="btn-primary dashboard-mission-link">
-                                <MessageCircle size={12} /> Chat
+                                Ouvrir la discussion
                               </Link>
                             )}
                             {m.status === 'completed' && (
                               <Link className="afrione-action dashboard-mission-link" href={`/warroom/${m.id}`}>
-                                 Avis
+                                 Donner mon avis
                               </Link>
                             )}
                             {m.status === 'disputed' && (
@@ -296,7 +270,7 @@ export default function DashboardPage() {
                 <div style={{display:'flex',flexDirection:'column',gap:'16px'}}>
                   <div>
                     <label style={{fontSize:'13px',fontWeight:600,color:'var(--ui-muted)',display:'flex',alignItems:'center',gap:'6px',marginBottom:'8px'}}>
-                      <User size={13}/> NOM COMPLET
+                      Nom complet
                     </label>
                     <input type="text" value={profileName} onChange={e => setProfileName(e.target.value)}
                       placeholder="Votre nom complet" className="input afrione-field" />
@@ -304,7 +278,7 @@ export default function DashboardPage() {
 
                   <div>
                     <label style={{fontSize:'13px',fontWeight:600,color:'var(--ui-muted)',display:'flex',alignItems:'center',gap:'6px',marginBottom:'8px'}}>
-                      <Phone size={13}/> TÉLÉPHONE
+                      Téléphone
                     </label>
                     <div style={{display:'flex',alignItems:'center',border:'1.5px solid var(--ui-border)',borderRadius:'var(--r-control)',overflow:'hidden',background:'#FFFFFF'}}>
                       <span style={{padding:'14px 12px',borderRight:'1px solid var(--ui-border)',fontSize:'14px',color:'var(--ui-muted)',flexShrink:0}}> +225</span>
@@ -315,7 +289,7 @@ export default function DashboardPage() {
 
                   <div>
                     <label style={{fontSize:'13px',fontWeight:600,color:'var(--ui-muted)',display:'flex',alignItems:'center',gap:'6px',marginBottom:'8px'}}>
-                      <MapPin size={13}/> QUARTIER
+                      Quartier
                     </label>
                     <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
                       {QUARTIERS.map(q => (
@@ -323,7 +297,7 @@ export default function DashboardPage() {
                           padding:'8px 14px',borderRadius:'var(--r-pill)',fontSize:'13px',fontWeight:500,cursor:'pointer',border:'none',transition:'all 0.15s',
                           background: profileQuartier === q ? '#cf450d' : 'var(--ui-canvas)',
                           color: profileQuartier === q ? '#FFFFFF' : 'var(--ui-muted)',
-                          boxShadow: profileQuartier === q ? '0 4px 12px rgba(232,93,38,0.3)' : NEU_SMALL,
+                          
                         }}>{q}</button>
                       ))}
                     </div>

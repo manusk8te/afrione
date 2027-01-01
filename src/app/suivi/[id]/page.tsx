@@ -406,7 +406,7 @@ export default function MissionLivePage() {
         Ce suivi appartient à une mission dont vous n'êtes ni le client ni l'artisan.
       </p>
       <Link href="/dashboard" className="btn-primary" style={{ padding: '12px 22px', color: 'white', borderRadius: 'var(--r-control)', fontWeight: 700, fontSize: '14px', textDecoration: 'none' }}>
-        Retour à mes missions →
+        Retour à mes missions
       </Link>
     </div>
   )
@@ -457,7 +457,7 @@ export default function MissionLivePage() {
             <div style={{ display: 'flex', gap: '10px' }}>
               <button className="afrione-action" onClick={() => setShowLitige(false)} style={{ flex: 1, padding: '12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', fontWeight: 600, fontSize: '14px', cursor: 'pointer', color: 'var(--ui-muted)', boxShadow: NEU_SM }}>Annuler</button>
               <button className="afrione-action" onClick={submitLitige} disabled={submittingLitige || !litigeText.trim()} style={{ flex: 2, padding: '12px', background: 'var(--danger)', color: 'white', border: 'none', borderRadius: 'var(--r-control)', fontWeight: 700, fontSize: '14px', cursor: 'pointer', opacity: submittingLitige ? 0.6 : 1 }}>
-                {submittingLitige ? 'Envoi…' : 'Ouvrir le litige →'}
+                {submittingLitige ? 'Envoi…' : 'Ouvrir le litige'}
               </button>
             </div>
           </div>
@@ -480,7 +480,7 @@ export default function MissionLivePage() {
             <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{artisanMetier}</div>
           </div>
           <Link className="afrione-action" href={`/warroom/${missionId}`} style={{ display: 'flex', alignItems: 'center', gap: '5px', background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-pill)', padding: '6px 12px', textDecoration: 'none', color: 'var(--ui-ink)', fontSize: '12px', fontWeight: 600, flexShrink: 0, boxShadow: NEU_SM }}>
-            <MessageCircle size={13} /> Chat
+            <MessageCircle size={13} /> Discussion
           </Link>
         </div>
 
@@ -636,7 +636,7 @@ export default function MissionLivePage() {
                   <button className="afrione-action" onClick={() => proofRef.current?.click()} disabled={uploadingProof} style={{ width: '100%', aspectRatio: '16/9', border: '2px dashed var(--ui-border)', borderRadius: 'var(--r-card)', background: 'var(--ui-canvas)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '10px', marginBottom: '12px' }}>
                     {uploadingProof ? <div style={{ width: '28px', height: '28px', border: '3px solid rgba(232,93,38,0.3)', borderTop: '3px solid var(--accent)', borderRadius: '50%', animation: 'spin 1s linear infinite' }} /> : <Camera size={36} color="#6b615a" />}
                     <span style={{ fontSize: '14px', color: 'var(--ui-muted)' }}>Appuyer pour ajouter des photos</span>
-                    <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>Avant / Après · Résultats · Pièces remplacées</span>
+                    <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>Avant / Après, Résultats, Pièces remplacées</span>
                   </button>
                 )}
 
@@ -646,7 +646,7 @@ export default function MissionLivePage() {
                 </div>
 
                 <button className="afrione-action" onClick={saveProof} disabled={!proofAfterUrls.length || uploadingProof} style={{ width: '100%', padding: '14px', background: proofAfterUrls.length ? (proofSaved ? 'rgba(31,107,58,0.1)' : '#1f6b3a') : 'var(--ui-canvas)', color: proofAfterUrls.length ? 'white' : '#6b615a', border: proofSaved ? '1px solid rgba(31,107,58,0.3)' : 'none', borderRadius: 'var(--r-card)', fontWeight: 700, fontSize: '14px', cursor: proofAfterUrls.length ? 'pointer' : 'default', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
-                  {proofSaved ? <><CheckCircle size={16} /> Photos enregistrées ✓</> : <><Camera size={16} /> Enregistrer les photos →</>}
+                  {proofSaved ? <><CheckCircle size={16} /> Photos enregistrées</> : <><Camera size={16} /> Enregistrer les photos</>}
                 </button>
               </div>
             ) : (
@@ -695,7 +695,7 @@ export default function MissionLivePage() {
             <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', overflow: 'hidden', boxShadow: NEU_SM }}>
               {[
                 { label: 'Mission',  value: mission?.category || 'Intervention' },
-                { label: isArtisan ? 'Client' : 'Artisan', value: isArtisan ? clientName : `${artisanName} · ${artisanMetier}` },
+                { label: isArtisan ? 'Client' : 'Artisan', value: isArtisan ? clientName : `${artisanName}, ${artisanMetier}` },
                 { label: 'Quartier', value: quartier },
                 { label: 'Montant',  value: amount > 0 ? `${amount.toLocaleString()} FCFA` : '—' },
               ].map((item, i, arr) => (
@@ -814,13 +814,13 @@ export default function MissionLivePage() {
               </div>
               <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>
                 Confirmez les travaux réalisés
-                {countdown ? ` · Auto-validation dans ${countdown}` : ' · Pas de validation automatique'}
+                {countdown ? `, Auto-validation dans ${countdown}` : ', Pas de validation automatique'}
               </div>
             </div>
             <button className="afrione-action" onClick={validateMission} disabled={validating} style={{ width: '100%', padding: '15px', background: 'var(--ok)', color: 'white', border: 'none', borderRadius: 'var(--r-card)', fontSize: '15px', fontWeight: 700, cursor: validating ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', opacity: validating ? 0.6 : 1 }}>
               {validating
                 ? <><div style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.3)', borderTop: '2px solid white', borderRadius: '50%', animation: 'spin 1s linear infinite' }} /> Validation…</>
-                : <><CheckCircle size={18} /> Valider les travaux →</>
+                : <><CheckCircle size={18} /> Valider les travaux</>
               }
             </button>
             <button className="afrione-action" onClick={() => setShowLitige(true)} style={{ width: '100%', padding: '13px', background: '#FFFFFF', border: '1px solid rgba(180,35,24,0.3)', borderRadius: 'var(--r-card)', color: 'var(--danger)', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
@@ -836,7 +836,7 @@ export default function MissionLivePage() {
               <span style={{ fontWeight: 700, fontSize: '15px', color: 'var(--ok)' }}>Mission validée — statut financier à consulter</span>
             </div>
             <Link href={`/warroom/${missionId}`} className="afrione-gradient-text" style={{ fontSize: '13px', fontWeight: 600, textDecoration: 'none' }}>
-              {role === 'client' ? 'Laisser un avis →' : 'Voir le récapitulatif →'}
+              {role === 'client' ? 'Laisser un avis' : 'Voir le récapitulatif'}
             </Link>
           </div>
         )}

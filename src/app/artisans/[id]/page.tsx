@@ -136,7 +136,7 @@ export default function ArtisanProfilePage() {
     <div style={{ minHeight: '100vh', background: 'var(--ui-canvas)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ textAlign: 'center' }}>
         <p style={{ fontSize: '48px' }}>404</p>
-        <Link href="/artisans" className="afrione-gradient-text">← Retour</Link>
+        <Link href="/artisans" className="afrione-gradient-text">Retour</Link>
       </div>
     </div>
   )
@@ -198,9 +198,9 @@ export default function ArtisanProfilePage() {
               <Dialog.Title id="booking-review-title" style={{ fontSize: '22px', fontWeight: 700, color: 'var(--ui-ink)' }}>Contacter {name}</Dialog.Title>
               <Dialog.Close className="booking-review-close" aria-label="Fermer"><X size={22} /></Dialog.Close>
             </div>
-            <p style={{ margin: '12px 0', color: 'var(--ui-muted)', lineHeight: 1.5 }}>{artisan.metier} · {user?.quartier || 'Abidjan'}</p>
+            <p style={{ margin: '12px 0', color: 'var(--ui-muted)', lineHeight: 1.5 }}>{artisan.metier} à {user?.quartier || 'Abidjan'}</p>
             <Dialog.Description id="booking-review-description" style={{ margin: '0 0 20px', color: 'var(--ui-ink)', lineHeight: 1.5 }}>Une demande sera créée et la conversation s’ouvrira. Vous pourrez préciser les travaux avec l’artisan avant de confirmer le devis.</Dialog.Description>
-            {!artisan.is_test && <Link href={`/diagnostic?artisan=${id}`} style={{ display: 'block', marginBottom: '12px', textAlign: 'center', padding: '13px', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', textDecoration: 'none', fontWeight: 600 }}>Décrire mon besoin avec l’IA</Link>}
+            {!artisan.is_test && <Link href={`/diagnostic?artisan=${id}`} style={{ display: 'block', marginBottom: '12px', textAlign: 'center', padding: '13px', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', textDecoration: 'none', fontWeight: 600 }}>Décrire mon problème avec l’IA</Link>}
             {currentUserId && !artisan.is_test && <div style={{marginBottom:14}}><label htmlFor="booking-quartier" style={{display:"block",fontWeight:700,fontSize:14,marginBottom:7}}>Où aura lieu l’intervention ?</label><select id="booking-quartier" className="afrione-field" style={{width:"100%",minHeight:48,padding:"10px 12px",border:"1px solid var(--ui-border)",borderRadius:'var(--r-control)',background:"white",fontSize:16}} value={bookingQuartier} onChange={e=>setBookingQuartier(e.target.value)} required><option value="">Choisir ma commune</option>{Array.from(new Set([...QUARTIERS,...(savedQuartier?[savedQuartier]:[])])).map(q=><option key={q} value={q}>{q}</option>)}</select></div>}
             <button type="button" onClick={() => void handleReserver()} disabled={reserving || (!!currentUserId && !artisan.is_test && !bookingQuartier.trim())} className="btn-primary" style={{ width: '100%', padding: '14px', borderRadius: 'var(--r-control)', fontWeight: 700, cursor: 'pointer' }}>{reserving ? 'Création de la demande…' : !currentUserId ? 'Se connecter pour continuer' : 'Confirmer et ouvrir la discussion'}</button>
           </Dialog.Content>
@@ -316,7 +316,7 @@ export default function ArtisanProfilePage() {
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '8px' }}>
                   {artisan.kyc_status === 'approved' && (
-                    <span style={{ fontSize: '12px', color: 'var(--ok)', background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.25)', padding: '3px 10px', borderRadius: 'var(--r-pill)' }}>✓ KYC Vérifié</span>
+                    <span style={{ fontSize: '12px', color: 'var(--ok)', background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.25)', padding: '3px 10px', borderRadius: 'var(--r-pill)' }}>Identité vérifiée</span>
                   )}
                   {artisan.is_available && (!artisan.is_test || testMissionId) && (
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: 'var(--ok)', background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.2)', padding: '3px 10px', borderRadius: 'var(--r-pill)' }}>
@@ -324,11 +324,8 @@ export default function ArtisanProfilePage() {
                     </span>
                   )}
                 </div>
-                <div className="font-display" style={{ fontSize: '32px', fontWeight: 700, color: 'var(--ui-ink)', lineHeight: 1.1 }}>{artisan.metier}</div>
-                <div style={{ fontSize: '15px', color: 'var(--ui-muted)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span>{name}</span><span>·</span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}><MapPin size={12} /> {user?.quartier || 'Abidjan'}</span>
-                </div>
+                <h1 className="font-display" style={{ fontSize: 'clamp(26px, 4vw, 36px)', fontWeight: 700, color: 'var(--ui-ink)', lineHeight: 1.1, margin: 0 }}>{name}</h1>
+                <p style={{ fontSize: '16px', color: 'var(--ui-muted)', margin: '6px 0 0' }}>{artisan.metier} à {user?.quartier || 'Abidjan'}</p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '12px' }}>
                   <div style={{ display: 'flex', gap: '2px' }}>
                     {Array.from({ length: 5 }).map((_, i) => (
@@ -340,22 +337,12 @@ export default function ArtisanProfilePage() {
                 </div>
               </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? 'repeat(2,1fr)' : 'repeat(4,1fr)', gap: '12px', borderTop: '1.5px solid var(--ui-border)', paddingTop: '20px', marginTop: '20px' }}>
-              {[
-                { value: artisan.mission_count || missions.length, label: 'Missions' },
-                { value: `${artisan.years_experience || 0}ans`, label: 'Expérience' },
-                { value: hasCompletedMissions ? `${artisan.success_rate || 0}%` : '—', label: 'Satisfaction' },
-                { value: `${artisan.response_time_min ?? '—'}min`, label: 'Réponse' },
-              ].map(s => (
-                <div key={s.label} style={{
-                  textAlign: 'center', padding: '12px', background: 'var(--ui-canvas)', borderRadius: 'var(--r-control)',
-                  border: '1px solid var(--ui-border)',
-                }}>
-                  <div className="font-display" style={{ fontSize: '22px', fontWeight: 700, color: 'var(--ui-ink)' }}>{s.value}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--ui-muted)', fontFamily: 'var(--font-body)' }}>{s.label}</div>
-                </div>
-              ))}
-            </div>
+            <dl className="figures" style={{ borderTop: '1px solid var(--ui-border)', paddingTop: '20px', margin: '20px 0 0' }}>
+              <div><dt>Missions</dt><dd>{artisan.mission_count || missions.length}</dd></div>
+              {artisan.years_experience > 0 && <div><dt>Expérience</dt><dd>{artisan.years_experience} an{artisan.years_experience > 1 ? 's' : ''}</dd></div>}
+              {hasCompletedMissions && <div><dt>Satisfaction</dt><dd>{artisan.success_rate || 0} %</dd></div>}
+              {artisan.response_time_min > 0 && <div><dt>Temps de réponse</dt><dd>{artisan.response_time_min} min</dd></div>}
+            </dl>
           </div>
         </div>
 
@@ -364,7 +351,7 @@ export default function ArtisanProfilePage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
 
               {/* RÉALISATIONS — section mise en avant */}
-              <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', overflow: 'hidden', boxShadow: NEU_SHADOW, border: '1.5px solid var(--ui-border)' }}>
+              <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', overflow: 'hidden', border: '1px solid var(--ui-border)' }}>
                 <div style={{ padding: '20px 24px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1.5px solid var(--ui-border)' }}>
                   <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: 'var(--ui-ink)', margin: 0 }}>
                     Réalisations
@@ -396,7 +383,7 @@ export default function ArtisanProfilePage() {
                             </div>
                           )}
                         </div>
-                        <span style={{ fontSize: '12px', color: 'white', background: 'rgba(31,26,23,0.55)', padding: '4px 10px', borderRadius: 'var(--r-pill)' }}>Voir en grand →</span>
+                        <span style={{ fontSize: '12px', color: 'white', background: 'rgba(31,26,23,0.55)', padding: '4px 10px', borderRadius: 'var(--r-pill)' }}>Voir en grand</span>
                       </div>
                     </div>
 
@@ -435,15 +422,15 @@ export default function ArtisanProfilePage() {
                     )}
                   </div>
                 ) : missions.length > 0 ? (
-                  <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                  <div className="rows">
                     {missions.map((m: any) => (
-                      <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px', background: 'var(--ui-canvas)', borderRadius: 'var(--r-control)', border: '1px solid var(--ui-border)' }}>
+                      <div key={m.id}>
                         <div style={{ width: '40px', height: '40px', background: 'rgba(232,93,38,0.08)', borderRadius: 'var(--r-control)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                           <Briefcase size={18} style={{ color: 'var(--accent)' }} />
                         </div>
                         <div style={{ flex: 1 }}>
                           <div style={{ fontWeight: 600, fontSize: '14px', color: 'var(--ui-ink)' }}>{m.category || m.diagnostics?.[0]?.category_detected || 'Intervention'}</div>
-                          <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{m.quartier || 'Abidjan'} · {m.completed_at ? new Date(m.completed_at).toLocaleDateString('fr-FR') : ''}</div>
+                          <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{m.quartier || 'Abidjan'}{m.completed_at ? `, le ${new Date(m.completed_at).toLocaleDateString('fr-FR')}` : ''}</div>
                         </div>
                         <CheckCircle size={16} style={{ color: 'var(--ok)' }} />
                       </div>
@@ -457,51 +444,48 @@ export default function ArtisanProfilePage() {
                 )}
               </div>
 
+              {(artisan.bio || artisan.specialties?.length > 0 || artisan.quartiers?.length > 0) && <div className="sheet">
               {artisan.bio && (
-                <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '24px', boxShadow: NEU_SHADOW, border: '1.5px solid var(--ui-border)' }}>
-                  <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '12px' }}>À propos</h2>
-                  <p style={{ fontSize: '14px', color: 'var(--ui-muted)', lineHeight: '1.7' }}>{artisan.bio}</p>
+                <section>
+                  <h2>À propos</h2>
+                  <p style={{ fontSize: '16px', color: 'var(--ui-ink)', lineHeight: '1.6' }}>{artisan.bio}</p>
                   {artisan.is_test && <p style={{ marginTop: 8, fontSize: 13, color: 'var(--ui-muted)' }}>Profil de test.</p>}
-                </div>
+                </section>
               )}
 
               {artisan.specialties?.length > 0 && (
-                <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '24px', boxShadow: NEU_SHADOW, border: '1.5px solid var(--ui-border)' }}>
-                  <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '12px' }}>Spécialités</h2>
+                <section>
+                  <h2>Spécialités</h2>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                     {artisan.specialties.map((s: string) => (
                       <span key={s}  style={{color: 'var(--accent-ink)', padding: '6px 14px', background: 'rgba(232,93,38,0.06)', border: '1px solid rgba(232,93,38,0.18)', borderRadius: 'var(--r-pill)', fontSize: '13px', fontWeight: 500 }}>{s}</span>
                     ))}
                   </div>
-                </div>
+                </section>
               )}
 
               {artisan.quartiers?.length > 0 && (
-                <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '24px', boxShadow: NEU_SHADOW, border: '1.5px solid var(--ui-border)' }}>
-                  <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <MapPin size={16} style={{ color: 'var(--accent)' }} /> Zones d'intervention
+                <section>
+                  <h2>
+                    Zones d'intervention
                   </h2>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                     {artisan.quartiers.map((q: string) => (
                       <span key={q} style={{ padding: '6px 14px', background: 'var(--ui-canvas)', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-pill)', fontSize: '13px', color: 'var(--ui-ink)' }}>{q}</span>
                     ))}
                   </div>
-                </div>
+                </section>
               )}
+              </div>}
 
               {/* Avis + Certifs */}
-              <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '24px', boxShadow: NEU_SHADOW, border: '1.5px solid var(--ui-border)' }}>
-                <div style={{ display: 'flex', borderBottom: '1.5px solid var(--ui-border)', marginBottom: '24px' }}>
+              <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '24px', border: '1px solid var(--ui-border)' }}>
+                <div className="tabs" role="group" aria-label="Avis et certifications">
                   {[
                     { id: 'avis' as const, label: `Avis (${reviews.length})` },
                     { id: 'certifs' as const, label: 'Certifications' },
                   ].map(t => (
-                    <button className="afrione-action" key={t.id} onClick={() => setActiveTab(t.id)} style={{
-                      padding: '0 4px', paddingBottom: '12px', marginRight: '24px', fontSize: '14px', fontWeight: 500,
-                      border: 'none', background: 'none', cursor: 'pointer',
-                      borderBottom: activeTab === t.id ? '2px solid var(--accent)' : '2px solid transparent',
-                      color: activeTab === t.id ? 'var(--ui-ink)' : 'var(--ui-muted)',
-                    }}>{t.label}</button>
+                    <button type="button" key={t.id} aria-pressed={activeTab === t.id} onClick={() => setActiveTab(t.id)}>{t.label}</button>
                   ))}
                 </div>
 
@@ -551,33 +535,18 @@ export default function ArtisanProfilePage() {
               </div>
             </div>
 
-            {/* Sidebar CTA */}
-            <div>
+            {/* Contact : en premier sur téléphone */}
+            <div style={{ order: isMobile ? -1 : 0 }}>
               <div style={{
                 background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '24px',
-                boxShadow: NEU_SHADOW, border: '1.5px solid var(--ui-border)',
+                border: '1px solid var(--ui-border)',
                 ...(isMobile ? {} : { position: 'sticky', top: '96px' }),
               }}>
-                <div style={{ textAlign: 'center', marginBottom: '20px' }}>
-                  <div style={{ width: '64px', height: '64px', borderRadius: 'var(--r-card)', overflow: 'hidden', background: 'var(--ui-canvas)', margin: '0 auto 12px', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: NEU_SMALL, border: '1.5px solid var(--ui-border)' }}>
-                    {avatarUrl
-                      ? <img src={avatarUrl} alt={name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                      : <span style={{ fontSize: '28px' }}><span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--accent-ink)' }}>{(name || 'A')[0].toUpperCase()}</span></span>
-                    }
-                  </div>
-                  <p style={{ fontWeight: 700, fontSize: '15px', color: 'var(--ui-ink)' }}>{name}</p>
-                  <p style={{ fontSize: '13px', color: 'var(--ui-muted)' }}>{artisan.metier}</p>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', marginTop: '6px' }}>
-                    <Star size={13} fill='#C9A84C' style={{ color: '#C9A84C' }} />
-                    <span style={{ fontWeight: 600, fontSize: '13px', color: 'var(--ui-ink)' }}>{rating > 0 ? rating.toFixed(1) : '—'}</span>
-                    <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>· {artisan.mission_count || 0} missions</span>
-                  </div>
-                </div>
+                <h2 className="font-display" style={{ fontSize: '18px', fontWeight: 700, color: 'var(--ui-ink)', margin: '0 0 12px' }}>{artisan.tarif_min > 0 ? `À partir de ${artisan.tarif_min.toLocaleString('fr-FR')} FCFA` : 'Prix sur devis'}</h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
                   {[
-                    { icon: Clock, text: `Réponse en ${artisan.response_time_min ?? '—'} min` },
-                    { icon: ThumbsUp, text: hasCompletedMissions ? `${artisan.success_rate || 0}% de satisfaction` : 'Aucune mission évaluée' },
-                    { icon: Shield, text: 'Paiement sécurisé via Jèko' },
+                    ...(artisan.response_time_min > 0 ? [{ icon: Clock, text: `Répond en ${artisan.response_time_min} min environ` }] : []),
+                    { icon: Shield, text: 'Paiement en ligne avec Jèko' },
                   ].map(item => (
                     <div key={item.text} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--ui-muted)' }}>
                       <item.icon size={14} style={{ color: 'var(--ok)', flexShrink: 0 }} /> {item.text}
@@ -594,12 +563,12 @@ export default function ArtisanProfilePage() {
                     ? <><div style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.3)', borderTop: '2px solid white', borderRadius: '50%', animation: 'spin 1s linear infinite' }} /> En cours...</>
                     : existingMission
                     ? <><MessageCircle size={16} /> Continuer la conversation</>
-                    : <><Zap size={16} /> {artisan.is_available ? 'Contacter cet artisan' : 'Artisan indisponible'}</>
+                    : <>{artisan.is_available ? 'Contacter cet artisan' : 'Artisan indisponible'}</>
                   }
                 </button></Dialog.Trigger>}
                 {!artisan.is_test && !existingMission && (
                   <Link href={`/diagnostic?artisan=${id}`} className="btn-outline" style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '13px' }}>
-                    Faire un diagnostic d'abord <ChevronRight size={14} />
+                    Décrire mon problème d’abord
                   </Link>
                 )}
                 </>}

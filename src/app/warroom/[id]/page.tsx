@@ -1261,7 +1261,7 @@ export default function WarRoomPage() {
           Cette conversation appartient à une mission dont vous n'êtes ni le client ni l'artisan.
         </p>
         <Link href="/dashboard" className="btn-primary" style={{padding:'12px 22px',color:'white',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',textDecoration:'none'}}>
-          Retour à mes missions →
+          Retour à mes missions
         </Link>
       </div>
     )
@@ -1304,7 +1304,7 @@ export default function WarRoomPage() {
             {schedMode === 'later' && (
               <>
                 <button className="afrione-action" onClick={() => setSchedMode(null)} style={{background:'none',border:'none',color:'var(--ui-muted)',fontSize:'13px',cursor:'pointer',padding:'0 0 16px',display:'flex',alignItems:'center',gap:'4px'}}>
-                  ← Retour
+                  Retour
                 </button>
                 <h2 style={{fontWeight:700,fontSize:'21px',color:'var(--ui-ink)',marginBottom:'6px'}}>Choisir la date</h2>
                 <p style={{fontSize:'13px',color:'var(--ui-muted)',marginBottom:'20px'}}>Sélectionnez le jour et l'heure d'intervention.</p>
@@ -1340,7 +1340,7 @@ export default function WarRoomPage() {
                   className="btn-primary afrione-action"
                   style={{width:'100%',padding:'16px',color:'white',border:'none',borderRadius:'var(--r-card)',fontSize:'15px',fontWeight:700,cursor:'pointer',opacity:acting?0.6:1}}
                 >
-                  {acting ? 'Confirmation…' : 'Confirmer →'}
+                  {acting ? 'Confirmation…' : 'Confirmer'}
                 </button>
               </>
             )}
@@ -1405,7 +1405,7 @@ export default function WarRoomPage() {
             </span>
           </div>
           <span style={{fontSize:'12px',fontWeight:600,opacity:0.9}}>
-            {isArtisan && status !== 'pending_validation' ? 'Ouvrir →' : 'Voir →'}
+            {isArtisan && status !== 'pending_validation' ? 'Ouvrir' : 'Voir'}
           </span>
         </Link>
       )}
@@ -1482,7 +1482,7 @@ export default function WarRoomPage() {
                 <div style={{display:'flex',gap:'8px'}}>
                   <button className="afrione-action" onClick={() => { setSuggestStep('input'); setSuggestPreview(null) }}
                     style={{flex:1,padding:'9px',background:'none',color:'var(--ui-muted)',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontWeight:600,fontSize:'12px',cursor:'pointer'}}>
-                    ← Modifier
+                    Modifier
                   </button>
                   <button className="afrione-action" onClick={sendMatSuggest} disabled={lookingUp}
                     style={{flex:2,padding:'9px',background:'#C9A84C',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'13px',cursor:'pointer',opacity:lookingUp?0.6:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
@@ -1525,7 +1525,7 @@ export default function WarRoomPage() {
             )}
             <button className="afrione-action" onClick={sendTimeAdj} disabled={!adjHours || parseFloat(adjHours) <= 0}
               style={{width:'100%',padding:'10px',background:adjHours?'#cf450d':'#d5cdc5',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'13px',cursor:adjHours?'pointer':'default'}}>
-              Envoyer la requalification →
+              Envoyer la requalification
             </button>
           </div>
         </div>
@@ -1550,7 +1550,7 @@ export default function WarRoomPage() {
             )}
             {!pricingSugLoading && pricingSuggestion && (
               <div style={{background:'rgba(232,93,38,0.05)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'var(--r-control)',padding:'12px 14px',marginBottom:'10px'}}>
-                <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',letterSpacing: '0',fontFamily: 'var(--font-body)',marginBottom:'8px'}}>Estimation agent AfriOne · IA</div>
+                <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',letterSpacing: '0',fontFamily: 'var(--font-body)',marginBottom:'8px'}}>Estimation agent AfriOne, IA</div>
                 <div style={{marginBottom:'8px'}}>
                   <span style={{fontFamily: 'var(--font-body)',fontSize:'22px',fontWeight:700,color:'var(--ui-ink)'}}>{pricingSuggestion.estimate.toLocaleString('fr')}</span>
                   <span style={{fontSize: '12px',color:'var(--ui-muted)',marginLeft:'4px'}}>FCFA</span>
@@ -1601,12 +1601,12 @@ export default function WarRoomPage() {
                           {hasPhoto && std?.source_url && (
                             <a href={std.source_url} target="_blank" rel="noreferrer"
                               style={{fontSize: '12px',color: 'var(--accent)',fontWeight:600,textDecoration:'none'}}>
-                              Jumia CI →
+                              Jumia CI
                             </a>
                           )}
                           {hasVendor && std?.km_to_client != null && (
                             <div style={{fontSize: '12px',color: std.km_to_client <= 3 ? '#1f6b3a' : '#6b615a',marginTop:'1px'}}>
-                              <UiMapPin className="ui-glyph" aria-hidden="true" /> {std.vendor_quartier} · {std.km_to_client} km du client
+                              <UiMapPin className="ui-glyph" aria-hidden="true" /> {std.vendor_quartier}, {std.km_to_client} km du client
                             </div>
                           )}
                           {!hasPhoto && !hasVendor && (
@@ -1661,7 +1661,7 @@ export default function WarRoomPage() {
               </div>
               {pricingSuggestion && (
                 <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginTop:'4px'}}>
-                  Fourchette : [{pricingSuggestion.interval.low.toLocaleString('fr')} – {pricingSuggestion.interval.high.toLocaleString('fr')}] FCFA · Ajustable via matériaux ou temps
+                  Fourchette : [{pricingSuggestion.interval.low.toLocaleString('fr')} – {pricingSuggestion.interval.high.toLocaleString('fr')}] FCFA, ajustable via matériaux ou temps
                 </div>
               )}
             </div>
@@ -1677,7 +1677,7 @@ export default function WarRoomPage() {
             </div>
             <button onClick={sendDevis} disabled={acting} className="btn-primary afrione-action"
               style={{width:'100%',padding:'12px',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:'pointer',opacity:acting?0.6:1}}>
-              {acting ? 'Envoi…' : 'Envoyer le devis →'}
+              {acting ? 'Envoi…' : 'Envoyer le devis'}
             </button>
           </div>
         </div>
@@ -1700,7 +1700,7 @@ export default function WarRoomPage() {
             {/* Infos clés */}
             {diagData.selected_products?.length>0 && <section style={{padding:10,border:'1px solid var(--ui-border)',borderRadius:'var(--r-control)',marginBottom:8,fontSize:12}}>
               <strong>Produits choisis dans le diagnostic</strong>
-              {diagData.selected_products.map((p:any)=><p key={p.id}><a href={p.offer.source_url} target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>{p.offer.name} — {p.offer.source}</a> · {p.offer.price.toLocaleString('fr-FR')} FCFA / {p.offer.unit} · compatibilité à confirmer</p>)}
+              {diagData.selected_products.map((p:any)=><p key={p.id}><a href={p.offer.source_url} target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>{p.offer.name} — {p.offer.source}</a>, {p.offer.price.toLocaleString('fr-FR')} FCFA / {p.offer.unit}, compatibilité à confirmer</p>)}
             </section>}
             <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'5px',marginBottom:'8px'}}>
               <div style={{background:'var(--ui-canvas)',borderRadius:'var(--r-control)',padding:'7px 8px',textAlign:'center'}}>
@@ -1757,12 +1757,12 @@ export default function WarRoomPage() {
                       {/* Tag */}
                       {isJumia && (
                         <a href={std.source_url} target="_blank" rel="noreferrer" style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',textDecoration:'none',background:'rgba(232,93,38,0.1)',padding:'2px 7px',borderRadius:'var(--r-pill)',border:'1px solid rgba(232,93,38,0.25)',flexShrink:0}}>
-                          Jumia →
+                          Jumia
                         </a>
                       )}
                       {isPhysical && (
                         <span style={{fontSize: '12px',color:proxColor,background:proxBg,padding:'2px 7px',borderRadius:'var(--r-pill)',border:`1px solid ${proxBd}`,flexShrink:0,whiteSpace:'nowrap'}}>
-                          <UiMapPin className="ui-glyph" aria-hidden="true" /> {std.vendor_quartier}{std.km_to_client != null ? ` · ${std.km_to_client}km` : ''}
+                          <UiMapPin className="ui-glyph" aria-hidden="true" /> {std.vendor_quartier}{std.km_to_client != null ? `, ${std.km_to_client}km` : ''}
                         </span>
                       )}
                       {!isJumia && !isPhysical && (
@@ -1831,7 +1831,7 @@ export default function WarRoomPage() {
             <div className="wr-task-context">
               <div>
                 <strong>{mission?.category || 'Intervention'}</strong>
-                {mission?.quartier && <span> · {mission.quartier}</span>}
+                {mission?.quartier && <span>, {mission.quartier}</span>}
                 <p>{diagData?.ai_summary || 'Précisez les travaux dans la discussion, puis confirmez le périmètre et le devis avec le prestataire.'}</p>
               </div>
               <button type="button" onClick={() => setShowMissionDetails(true)}>Voir le suivi</button>
@@ -1919,7 +1919,7 @@ export default function WarRoomPage() {
                       </p>
                     )}
                   </div>
-                  <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginTop:'4px',marginLeft:'4px'}}>AfriOne IA · maintenant</div>
+                  <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginTop:'4px',marginLeft:'4px'}}>AfriOne IA, maintenant</div>
                 </div>
               </div>
             </div>
@@ -2071,7 +2071,7 @@ export default function WarRoomPage() {
                       </div>
                       <div>
                         <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',letterSpacing: '0',fontFamily: 'var(--font-body)'}}>Fiche technique</div>
-                        <div style={{fontSize:'12px',color:'rgba(255,255,255,0.5)',marginTop:'1px'}}>Diagnostic IA · Transmis automatiquement</div>
+                        <div style={{fontSize:'12px',color:'rgba(255,255,255,0.5)',marginTop:'1px'}}>Diagnostic transmis automatiquement</div>
                       </div>
                     </div>
 
@@ -2227,7 +2227,7 @@ export default function WarRoomPage() {
                     {d.source_url && (
                       <a href={d.source_url} target="_blank" rel="noreferrer"
                         style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',padding:'8px',borderTop:'1px solid rgba(201,168,76,0.12)',fontSize:'12px',fontWeight:600,color: 'var(--accent)',textDecoration:'none',background:'rgba(232,93,38,0.03)'}}>
-                        Voir sur {d.source || 'Jumia'} →
+                        Voir sur {d.source || 'Jumia'}
                       </a>
                     )}
 
@@ -2315,7 +2315,7 @@ export default function WarRoomPage() {
                     <div style={{background:'#FFFFFF',padding:'12px 18px',display:'flex',alignItems:'center',gap:'10px'}}>
                       <span style={{fontSize:'18px'}}><UiScale className="ui-glyph" aria-hidden="true" /></span>
                       <div>
-                        <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',fontFamily: 'var(--font-body)',letterSpacing: '0'}}>Proposition finale · validation requise</div>
+                        <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',fontFamily: 'var(--font-body)',letterSpacing: '0'}}>Proposition finale : validation requise</div>
                         <div style={{fontSize: '12px',color:'var(--ui-muted)',marginTop:'1px'}}>Construit depuis diagnostic + ajustements discutés</div>
                       </div>
                     </div>
@@ -2383,7 +2383,7 @@ export default function WarRoomPage() {
                       <span style={{fontSize:'14px'}}><UiReceiptText className="ui-glyph" aria-hidden="true" /></span>
                       <div>
                         <div style={{fontSize: '12px',fontWeight:700,color: 'var(--ok)',letterSpacing: '0',fontFamily: 'var(--font-body)'}}>Matériaux achetés — artisan</div>
-                        <div style={{fontSize: '12px',color:'var(--ui-muted)',marginTop:'1px'}}>Main d'œuvre fixée · seuls les matériaux sont justifiés ici</div>
+                        <div style={{fontSize: '12px',color:'var(--ui-muted)',marginTop:'1px'}}>Main d'œuvre fixée : seuls les matériaux sont justifiés ici</div>
                       </div>
                     </div>
                     <div style={{padding:'12px 16px',display:'flex',flexDirection:'column',gap:'8px'}}>
@@ -2498,7 +2498,7 @@ export default function WarRoomPage() {
 
             <button className="afrione-action" onClick={sendMatUpdate} disabled={sendingMatUpdate || !purchasedMats.length}
               style={{width:'100%',padding:'12px',background:purchasedMats.length?'#1f6b3a':'#d5cdc5',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:purchasedMats.length?'pointer':'default',opacity:sendingMatUpdate?0.6:1}}>
-              {sendingMatUpdate ? 'Envoi…' : 'Envoyer au client →'}
+              {sendingMatUpdate ? 'Envoi…' : 'Envoyer au client'}
             </button>
           </div>
         </div>
@@ -2620,7 +2620,7 @@ export default function WarRoomPage() {
                   border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:'pointer',
                   display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',
                 }}>
-                   Choisir le moment de l'intervention →
+                   Choisir le moment de l'intervention
                 </button>
               </div>
             )}
@@ -2668,7 +2668,7 @@ export default function WarRoomPage() {
                   display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',
                   opacity: acting ? 0.6 : 1,
                 }}>
-                  <UiCar className="ui-glyph" aria-hidden="true" /> {acting ? 'Démarrage…' : "Démarrer le suivi →"}
+                  <UiCar className="ui-glyph" aria-hidden="true" /> {acting ? 'Démarrage…' : "Démarrer le suivi"}
                 </button>
               </div>
             )}
@@ -2681,7 +2681,7 @@ export default function WarRoomPage() {
                   width:'100%',padding:'12px',color:'white',
                   borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',textDecoration:'none',
                 }}>
-                   Voir le suivi en direct →
+                   Voir le suivi en direct
                 </Link>
               </div>
             )}
@@ -2726,7 +2726,7 @@ export default function WarRoomPage() {
             {role === 'client' && prefillMsg && input === prefillMsg && (
               <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'6px',padding:'6px 10px',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.25)',borderRadius:'var(--r-control)'}}>
                 <span style={{fontSize: '12px',color: 'var(--wait)',fontWeight:600,display:'flex',alignItems:'center',gap:'5px'}}>
-                  Message prérempli · vous pouvez le modifier
+                  Message prérempli, vous pouvez le modifier
                 </span>
                 <button className="afrione-action" onClick={() => setInput('')} style={{background:'none',border:'none',cursor:'pointer',color:'var(--ui-muted)',padding:'0',lineHeight:0}}>
                   <X size={12} />
@@ -2772,7 +2772,7 @@ export default function WarRoomPage() {
                 marginTop:'14px',padding:'12px 20px',color:'white',
                 borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',textDecoration:'none',
               }}>
-                Relancer une demande →
+                Relancer une demande
               </Link>
             )}
           </div>
@@ -2849,7 +2849,7 @@ export default function WarRoomPage() {
                     cursor: rating > 0 ? 'pointer' : 'default',
                     opacity: submittingReview ? 0.6 : 1}}
                 >
-                  {submittingReview ? 'Envoi…' : 'Publier mon avis →'}
+                  {submittingReview ? 'Envoi…' : 'Publier mon avis'}
                 </button>
               </div>
             )}

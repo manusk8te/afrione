@@ -3,7 +3,7 @@ import SimpleHeader from '@/components/layout/SimpleHeader'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Zap, ArrowRight, ArrowLeft, CheckCircle, Building2, Phone, Users, ChevronDown } from 'lucide-react'
+import { Zap, ArrowLeft, CheckCircle, Building2, Phone, Users, ChevronDown } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 
 const NEU_SHADOW = 'var(--ui-shadow-card)'
@@ -200,7 +200,7 @@ export default function EntrepriseRegisterPage() {
                 if (!phone.trim()) { setError("Le téléphone est requis"); return }
                 setError(''); setStep(1)
               }} className="btn-primary afrione-action" style={{ width: '100%', padding: '14px', border: 'none', borderRadius: 'var(--r-control)', color: 'white', fontSize: '14px', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginTop: '4px' }}>
-                Continuer <ArrowRight size={16} />
+                Continuer
               </button>
             </div>
           )}

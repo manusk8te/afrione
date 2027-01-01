@@ -489,7 +489,7 @@ export default function DiagnosticPage() {
   
   // ─────────────────────────────────────────────────────────
   if (!restored) return <><Navbar /><main style={{ padding: '110px 24px' }}>
-    {restoreError ? <><p role="alert">{restoreError}</p><button onClick={() => window.location.reload()}>Réessayer</button> · <Link href="/diagnostics">Mes diagnostics</Link></> : <p role="status">Ouverture du diagnostic…</p>}
+    {restoreError ? <><p role="alert">{restoreError}</p><button onClick={() => window.location.reload()}>Réessayer</button> ou <Link href="/diagnostics">Mes diagnostics</Link></> : <p role="status">Ouverture du diagnostic…</p>}
   </main></>
 
   return (
@@ -779,7 +779,7 @@ export default function DiagnosticPage() {
                 <summary>Fournitures</summary>
                 {!!result.product_requirements?.length && (
                   <ul>{result.product_requirements.map(item => (
-                    <li key={item.item}><strong>{item.item}</strong>{item.unknown_specs.length > 0 && <p>À confirmer · {item.unknown_specs.join(' · ')}</p>}</li>
+                    <li key={item.item}><strong>{item.item}</strong>{item.unknown_specs.length > 0 && <p>À confirmer : {item.unknown_specs.join(', ')}</p>}</li>
                   ))}</ul>
                 )}
                 <DiagnosticProducts key={result.mission_id} missionId={result.mission_id} items={result.items_needed}

@@ -44,10 +44,10 @@ export default function DiagnosticProducts({missionId,items,onChanged}:{missionI
     const renderOffer = (offer: any) => <article key={offer.source_url} style={{padding:12,border:'1px solid var(--ui-border)',borderRadius:'var(--r-control)',marginTop:8}}>
     <a href={offer.source_url} target="_blank" rel="noopener noreferrer" style={{color: 'var(--accent-ink)',textDecoration:'underline'}}>{offer.name}</a>
     <p style={{margin:'4px 0',fontWeight:700}}>{offer.price.toLocaleString('fr-FR')} FCFA <span style={{fontWeight:400}}>/ {offer.unit}</span></p>
-    <p style={{fontSize:13,color:'var(--ui-muted)'}}>{offer.source}{offer.reference_only ? ' · Prix de référence' : ''}</p>
+    <p style={{fontSize:13,color:'var(--ui-muted)'}}>{offer.source}{offer.reference_only ? ', Prix de référence' : ''}</p>
     <details style={{fontSize:13,marginTop:6}}>
      <summary>Détails du produit</summary>
-     <p>{[offer.brand,offer.sku,offer.warranty].filter(Boolean).join(' · ')}</p>
+     <p>{[offer.brand,offer.sku,offer.warranty].filter(Boolean).join(', ')}</p>
      <p>Disponibilité {offer.stock_status==='available'?'en stock':offer.stock_status==='unavailable'?'indisponible':'à confirmer'}</p>
      <p>Prix relevé le {new Date(offer.observed_at).toLocaleDateString('fr-FR')}</p>
     </details>

@@ -79,12 +79,12 @@ export default function ClientQuote({
       <h1 className="diagnostic-price-amount" aria-live="polite">
         {amount ? <>{amount.toLocaleString('fr-FR')} <span>FCFA</span></> : calculating ? 'Calcul du prix…' : 'Prix à confirmer'}
       </h1>
-      {amount ? <p>{quote?.checkout?.status === 'paid' ? 'Montant payé sur Jèko' : indicative && !quote?.total ? 'Estimation indicative AfriOne · devis à confirmer avant paiement' : 'Estimation de votre intervention'}</p> : !calculating && reason && <p>{reason}</p>}
+      {amount ? <p>{quote?.checkout?.status === 'paid' ? 'Montant payé sur Jèko' : indicative && !quote?.total ? 'Estimation indicative AfriOne, devis à confirmer avant paiement' : 'Estimation de votre intervention'}</p> : !calculating && reason && <p>{reason}</p>}
       {!!quote?.materials_total && (
         <details>
           <summary>Détail du prix</summary>
-          <p>Prestation · {quote.service_total?.toLocaleString('fr-FR')} FCFA</p>
-          <p>Fournitures confirmées · {quote.materials_total.toLocaleString('fr-FR')} FCFA</p>
+          <p>Prestation : {quote.service_total?.toLocaleString('fr-FR')} FCFA</p>
+          <p>Fournitures confirmées : {quote.materials_total.toLocaleString('fr-FR')} FCFA</p>
         </details>
       )}
       {message && <p role="status">{message}</p>}
@@ -92,17 +92,17 @@ export default function ClientQuote({
         <Link className="diagnostic-price-action" href={quote.checkout.status === 'paid' && quote.checkout.urgent_before_matching
           ? `/dispatch/${missionId}?paid=jeko`
           : `/payment/jeko?mission=${missionId}&checkout=${quote.checkout.id}`}>
-          {quote.checkout.status === 'paid' ? 'Suivre mon intervention' : 'Reprendre le paiement Jèko'} <ArrowRight size={16} />
+          {quote.checkout.status === 'paid' ? 'Suivre mon intervention' : 'Reprendre le paiement Jèko'}
         </Link>
       ) : quote?.payment_simulation_id ? (
-        <Link className="diagnostic-price-action" href={`/payment/success?mission=${missionId}`}>Voir le reçu <ArrowRight size={16} /></Link>
+        <Link className="diagnostic-price-action" href={`/payment/success?mission=${missionId}`}>Voir le reçu</Link>
       ) : quote?.total ? (
-        <Link className="diagnostic-price-action" href={`/mode-select?mission=${missionId}&category=${category}${artisanQuery}`}>Choisir une intervention <ArrowRight size={16} /></Link>
+        <Link className="diagnostic-price-action" href={`/mode-select?mission=${missionId}&category=${category}${artisanQuery}`}>Choisir une intervention</Link>
       ) : requestSaved ? (
-        <Link className="diagnostic-price-action" href={`/matching?mission=${missionId}&category=${category}${artisanQuery}`}>Choisir un artisan <ArrowRight size={16} /></Link>
+        <Link className="diagnostic-price-action" href={`/matching?mission=${missionId}&category=${category}${artisanQuery}`}>Choisir un artisan</Link>
       ) : !calculating && (
         <button className="diagnostic-price-action" type="button" disabled={busy || !missionId} onClick={requestQuote}>
-          {busy ? 'Enregistrement…' : 'Demander un prix'} <ArrowRight size={16} />
+          {busy ? 'Enregistrement…' : 'Demander un prix'}
         </button>
       )}
     </section>

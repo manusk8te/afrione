@@ -4,7 +4,7 @@ import { Grid2X2 as UiGrid2X2, Hammer as UiHammer, HardHat as UiHardHat, KeyRoun
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowRight, ArrowLeft, CheckCircle, Zap, MapPin, User } from 'lucide-react'
+import { ArrowLeft, CheckCircle, Zap, MapPin, User } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 
 const NEU_SHADOW = 'var(--ui-shadow-card)'
@@ -186,7 +186,7 @@ export default function ArtisanRegisterPage() {
               </div>
               <button onClick={next} disabled={form.phone.length < 8}
                 className="btn-primary afrione-action" style={{ width: '100%', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', opacity: form.phone.length < 8 ? 0.4 : 1 }}>
-                Continuer <ArrowRight size={16} />
+                Continuer
               </button>
               <p style={{ fontSize: '12px', textAlign: 'center', color: 'var(--ui-muted)' }}>
                 En continuant, vous acceptez nos <Link href="/aide" className="afrione-gradient-text">CGU</Link>
@@ -242,7 +242,7 @@ export default function ArtisanRegisterPage() {
               </div>
               <button onClick={next} disabled={!form.name || !form.quartier}
                 className="btn-primary afrione-action" style={{ width: '100%', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', opacity: (!form.name || !form.quartier) ? 0.4 : 1 }}>
-                Continuer <ArrowRight size={16} />
+                Continuer
               </button>
             </div>
           </div>

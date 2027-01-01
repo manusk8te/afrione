@@ -771,7 +771,7 @@ export default function ArtisanDashboardPage() {
                 id: 'urgent-' + o.mission_id,
                 kind: 'urgent' as const,
                 title: 'Mission urgente',
-                subtitle: `${o.category || 'Intervention'} · ${o.quartier || 'Abidjan'}`,
+                subtitle: `${o.category || 'Intervention'}, ${o.quartier || 'Abidjan'}`,
                 onSelect: () => {
                   setTab('missions')
                   setTimeout(() => document.getElementById('offres-urgentes')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
@@ -781,7 +781,7 @@ export default function ArtisanDashboardPage() {
                 id: r.id,
                 kind: 'request' as const,
                 title: 'Nouvelle demande',
-                subtitle: `${r.category || 'Intervention'} · ${r.quartier || 'Abidjan'}`,
+                subtitle: `${r.category || 'Intervention'}, ${r.quartier || 'Abidjan'}`,
                 href: `/warroom/${r.id}`,
               })),
             ]}
@@ -810,7 +810,7 @@ export default function ArtisanDashboardPage() {
           </div>
           <div style={{flex:1}}>
             <h1 className="font-display" style={{fontSize:'20px',fontWeight:700,color:'var(--ui-ink)'}}>{userName}</h1>
-            <p style={{fontSize:'14px',color:'var(--ui-muted)'}}>{artisan?.metier || 'Artisan'} · {user?.user_metadata?.quartier || 'Abidjan'}</p>
+            <p style={{fontSize:'14px',color:'var(--ui-muted)'}}>{artisan?.metier || 'Artisan'}, {user?.user_metadata?.quartier || 'Abidjan'}</p>
             {artisan && (
               <div style={{display:'flex',alignItems:'center',gap:'16px',marginTop:'8px'}}>
                 <span style={{display:'flex',alignItems:'center',gap:'4px',fontSize:'13px',color:'var(--ui-ink)'}}>
@@ -819,7 +819,7 @@ export default function ArtisanDashboardPage() {
                 </span>
                 <span style={{fontSize:'13px',color:'var(--ui-muted)'}}>{artisan.mission_count || completedMissions.length} missions</span>
                 {artisan.kyc_status === 'approved' && (
-                  <span style={{fontSize:'13px',color: 'var(--ok)',background:'rgba(31,107,58,0.1)',padding:'2px 8px',borderRadius:'var(--r-pill)'}}>✓ KYC Vérifié</span>
+                  <span style={{fontSize:'13px',color: 'var(--ok)',background:'rgba(31,107,58,0.1)',padding:'2px 8px',borderRadius:'var(--r-pill)'}}>Identité vérifiée</span>
                 )}
               </div>
             )}
@@ -976,7 +976,7 @@ export default function ArtisanDashboardPage() {
                     key={m.id}
                     href={st.cta ? st.cta.to(m.id) : `/warroom/${m.id}`}
                     name={m.users?.name || 'Client'}
-                    subtitle={`${m.category || m.diagnostics?.[0]?.category_detected || '—'} · ${m.users?.quartier || m.quartier || 'Abidjan'}`}
+                    subtitle={`${m.category || m.diagnostics?.[0]?.category_detected || '—'}, ${m.users?.quartier || m.quartier || 'Abidjan'}`}
                     status={m.status}
                     note={m.status === 'completed' && when ? `Terminée le ${when}` : m.total_price ? `${Number(m.total_price).toLocaleString('fr-FR')} FCFA` : undefined}
                     action={group === 'todo' || m.status === 'disputed' ? st.cta?.label : undefined}
@@ -1036,7 +1036,7 @@ export default function ArtisanDashboardPage() {
                     key={c.id}
                     href={`/warroom/${c.id}`}
                     name={c.users?.name || 'Client'}
-                    subtitle={`${c.category || 'Intervention'} · ${c.users?.quartier || c.quartier || 'Abidjan'}`}
+                    subtitle={`${c.category || 'Intervention'}, ${c.users?.quartier || c.quartier || 'Abidjan'}`}
                     status={c.status}
                     note={preview}
                     time={short(c)}
@@ -1286,15 +1286,15 @@ export default function ArtisanDashboardPage() {
                           </div>
                           <div style={{flex:1,minWidth:0}}>
                             <div style={{fontSize:'13px',fontWeight:600,color:'var(--ui-ink)'}}>{e.name}</div>
-                            <div style={{fontSize: '12px',color:'var(--ui-muted)'}}>{(e.secteurs||[]).slice(0,3).join(' · ')}</div>
+                            <div style={{fontSize: '12px',color:'var(--ui-muted)'}}>{(e.secteurs||[]).slice(0,3).join(', ')}</div>
                           </div>
-                          <span style={{fontSize:'12px',color: 'var(--ui-muted)',fontWeight:600,flexShrink:0}}>Demander →</span>
+                          <span style={{fontSize:'12px',color: 'var(--ui-muted)',fontWeight:600,flexShrink:0}}>Demander</span>
                         </button>
                       ))}
                     </div>
                   )}
                   {entrepriseSearch.length >= 2 && entrepriseResults.length === 0 && (
-                    <p style={{fontSize:'12px',color:'var(--ui-muted)',marginTop:'8px'}}>Aucune entreprise trouvée. <Link href="/entreprise-space/register" className="afrione-gradient-text">Créer la vôtre →</Link></p>
+                    <p style={{fontSize:'12px',color:'var(--ui-muted)',marginTop:'8px'}}>Aucune entreprise trouvée. <Link href="/entreprise-space/register" className="afrione-gradient-text">Créer la vôtre</Link></p>
                   )}
                 </div>
               )}
@@ -1324,7 +1324,7 @@ export default function ArtisanDashboardPage() {
                 <div>
                   <h3 className="font-display" style={{fontSize:'16px',fontWeight:700,color:'var(--ui-ink)'}}>Galerie de réalisations</h3>
                   <p style={{fontSize:'13px',color:'var(--ui-muted)',marginTop:'4px'}}>
-                    {missionPhotos.length} photos automatiques (missions terminées) · {manualPhotos.length} ajoutées manuellement
+                    {missionPhotos.length} photos automatiques (missions terminées), {manualPhotos.length} ajoutées manuellement
                   </p>
                 </div>
                 <button

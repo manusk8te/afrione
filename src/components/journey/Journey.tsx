@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { AlertTriangle, ArrowRight, Check, Clock } from 'lucide-react'
+import { AlertTriangle, Check, Clock } from 'lucide-react'
 
 export type JourneyState = 'done' | 'current' | 'waiting' | 'problem' | 'todo'
 
@@ -46,7 +46,7 @@ export default function Journey({ title, intro, steps }: { title: string; intro?
           <p className="journey__nexthelp">{next.help}</p>
           {next.href && next.state !== 'waiting' && (
             <Link className="journey__btn" href={next.href}>
-              {next.cta ?? 'Continuer'} <ArrowRight size={18} aria-hidden="true" />
+              {next.cta ?? 'Continuer'}
             </Link>
           )}
           {next.state === 'waiting' && (
@@ -67,7 +67,7 @@ export default function Journey({ title, intro, steps }: { title: string; intro?
               <span className="journey__row">
                 <strong>{s.title}</strong>
                 {s.status && <span className="journey__status">{s.status}</span>}
-                {s === next && s.state !== 'waiting' && <span className="journey__here">← vous êtes ici</span>}
+                {s === next && s.state !== 'waiting' && <span className="journey__here">Étape en cours</span>}
               </span>
               {s.state !== 'done' && <span className="journey__help">{s.help}</span>}
             </span>

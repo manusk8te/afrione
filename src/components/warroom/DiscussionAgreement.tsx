@@ -65,7 +65,7 @@ export function DiscussionAgreement({ missionId, role, initialScope, onDiscussio
     {loaded && !agreement && role==='artisan' && <p>Le client doit d’abord confirmer sa demande.</p>}
     {agreement && <>
       <p style={{whiteSpace:'pre-wrap'}}>{agreement.scope}</p>
-      <small>Version {agreement.version} · {agreement.discussion?'Discussion activée':'Sans discussion libre : devis et rectificatifs uniquement'}</small>
+      <small>Version {agreement.version}, {agreement.discussion?'Discussion activée':'Sans discussion libre : devis et rectificatifs uniquement'}</small>
       {role==='artisan' && !editing && !inlineAdjustments && <p><button className="afrione-action" disabled={busy||failed} onClick={()=>{setEditingAction('propose');setScope(agreement.scope);setEditing(true)}}>Proposer un rectificatif</button></p>}
       {editing && (role==='artisan'||editingAction==='counter') && <div>
         <label>Périmètre corrigé<textarea className="afrione-field" style={field} maxLength={4000} value={scope} onChange={e=>setScope(e.target.value)}/></label>
@@ -78,7 +78,7 @@ export function DiscussionAgreement({ missionId, role, initialScope, onDiscussio
       </div>}
       {agreement.pending && !agreement.pending.adjustment_ids && <div style={{padding:12,background:'#FFF4DF',marginTop:12}}>
         <strong>Rectificatif en attente</strong><p style={{whiteSpace:'pre-wrap'}}>{agreement.pending.scope}</p><p>Justification : {agreement.pending.reason}</p>
-        <p>{Number(agreement.pending.amount).toLocaleString('fr')} FCFA · fournitures {agreement.pending.supplies==='included'?'comprises':'non comprises'}</p>
+        <p>{Number(agreement.pending.amount).toLocaleString('fr')} FCFA, fournitures {agreement.pending.supplies==='included'?'comprises':'non comprises'}</p>
         {role==='client' && agreement.pending.proposed_role!=='client' && <><label><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> J’accepte le périmètre corrigé et ce nouveau montant.</label><br/>
           <button className="afrione-action btn-primary" disabled={busy||failed||!confirmed} onClick={()=>act('accept')}>Accepter le rectificatif</button>{' '}<button className="afrione-action" disabled={busy||failed} onClick={()=>act('reject')}>Refuser, conserver l’accord précédent</button></>}
         {role==='client' && agreement.pending.proposed_role!=='client' && <button className="afrione-action" disabled={busy||failed} onClick={()=>{setEditingAction('counter');setScope(agreement.pending.scope);setAmount(String(agreement.pending.amount));setSupplies(agreement.pending.supplies);setEditing(true)}}>Proposer un autre prix</button>}
@@ -86,7 +86,7 @@ export function DiscussionAgreement({ missionId, role, initialScope, onDiscussio
         {role==='artisan' && agreement.pending.proposed_role==='client' && <><button className="btn-primary afrione-action" disabled={busy||failed} onClick={()=>act('accept_counter')}>Accepter la contre-proposition</button> <button className="afrione-action" disabled={busy||failed} onClick={()=>act('reject')}>Refuser la contre-proposition</button></>}
       </div>}
       {role==='client' && !agreement.pending && <p><Link href={`/warroom/${missionId}#paiement-wave`}>Voir le paiement après confirmation du devis</Link></p>}
-      <details><summary>Historique des accords ({agreement.history.length})</summary>{agreement.history.map((event:any,i:number)=><p key={i}>{new Date(event.at).toLocaleString('fr')} · {{confirm:'Demande confirmée',propose:'Rectificatif proposé',accept:'Rectificatif accepté',reject:'Rectificatif refusé',counter:'Contre-proposition du client',accept_counter:'Contre-proposition approuvée par le prestataire'}[event.action as string]}<br/>{event.payload?.reason || event.payload?.scope}{event.payload?.amount ? ` · ${event.payload.amount} FCFA` : ''}</p>)}</details>
+      <details><summary>Historique des accords ({agreement.history.length})</summary>{agreement.history.map((event:any,i:number)=><p key={i}>{new Date(event.at).toLocaleString('fr')}, {{confirm:'Demande confirmée',propose:'Rectificatif proposé',accept:'Rectificatif accepté',reject:'Rectificatif refusé',counter:'Contre-proposition du client',accept_counter:'Contre-proposition approuvée par le prestataire'}[event.action as string]}<br/>{event.payload?.reason || event.payload?.scope}{event.payload?.amount ? `, ${event.payload.amount} FCFA` : ''}</p>)}</details>
     </>}
   </section>
 }

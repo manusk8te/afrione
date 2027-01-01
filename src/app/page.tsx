@@ -1,49 +1,23 @@
 'use client'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { motion, useInView } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Navbar from '@/components/layout/Navbar'
 import Brand from '@/components/brand/Brand'
 import TradeCard from '@/components/home/TradeCard'
-import {
-  ArrowRight, Shield, Zap, Star, CheckCircle, ChevronRight, Building2,
-  Droplets, Hammer, Paintbrush, Ruler, Wind, Lock, LayoutGrid,
-  Cpu, Users, CreditCard, Camera, Wrench, MapPin, Clock,
-  ChevronDown, ChevronUp,
-} from 'lucide-react'
+import { Zap, Star, Building2, Droplets, Hammer, Paintbrush, Ruler, Wind, Lock, LayoutGrid, Wrench, ChevronDown } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
-
-/* ─── BlurText ────────────────────────────────────────────────────────────── */
-function BlurText({ text, className, style }: { text: string; className?: string; style?: React.CSSProperties }) {
-  const ref    = useRef<HTMLHeadingElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-10% 0px' })
-  return (
-    <h1 ref={ref} className={className} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', rowGap: '0.1em', ...style }}>
-      {text.split(' ').map((word, i) => (
-        <motion.span
-          key={i}
-          style={{ display: 'inline-block', marginRight: '0.28em' }}
-          initial={{ filter: 'blur(10px)', opacity: 0, y: 50 }}
-          animate={inView ? { filter: ['blur(10px)', 'blur(5px)', 'blur(0px)'], opacity: [0, 0.5, 1], y: [50, -5, 0] } : {}}
-          transition={{ duration: 0.7, times: [0, 0.5, 1], ease: 'easeOut', delay: i * 0.1 }}
-        >
-          {word}
-        </motion.span>
-      ))}
-    </h1>
-  )
-}
 
 /* ─── Static data ─────────────────────────────────────────────────────────── */
 const SERVICES = [
-  { Icon: Droplets,   label: 'Plomberie',     metier: 'Plomberie',     photo: '/editorial/metier-plomberie-2027.webp', position: '50% 50%' },
-  { Icon: Zap,        label: 'Électricité',   metier: 'Électricité',   photo: '/editorial/metier-electricite-2027.webp', position: '50% 50%' },
-  { Icon: Hammer,     label: 'Maçonnerie',    metier: 'Maçonnerie',    photo: '/editorial/metier-maconnerie-2027.webp', position: '50% 50%' },
-  { Icon: Paintbrush, label: 'Peinture',      metier: 'Peinture',      photo: '/editorial/metier-peinture-2027.webp', position: '50% 50%' },
-  { Icon: Ruler,      label: 'Menuiserie',    metier: 'Menuiserie',    photo: '/editorial/metier-menuiserie-2027.webp', position: '50% 50%' },
-  { Icon: Wind,       label: 'Climatisation', metier: 'Climatisation', photo: '/editorial/metier-climatisation-2027.webp', position: '50% 50%' },
-  { Icon: Lock,       label: 'Serrurerie',    metier: 'Serrurerie',    photo: '/editorial/metier-serrurerie-2027.webp', position: '50% 50%' },
-  { Icon: LayoutGrid, label: 'Carrelage',     metier: 'Carrelage',     photo: '/editorial/metier-carrelage-2027.webp', position: '50% 50%' },
+  { label: 'Plomberie',     metier: 'Plomberie',     photo: '/editorial/metier-plomberie-2027.webp', position: '50% 50%' },
+  { label: 'Électricité',   metier: 'Électricité',   photo: '/editorial/metier-electricite-2027.webp', position: '50% 50%' },
+  { label: 'Maçonnerie',    metier: 'Maçonnerie',    photo: '/editorial/metier-maconnerie-2027.webp', position: '50% 50%' },
+  { label: 'Peinture',      metier: 'Peinture',      photo: '/editorial/metier-peinture-2027.webp', position: '50% 50%' },
+  { label: 'Menuiserie',    metier: 'Menuiserie',    photo: '/editorial/metier-menuiserie-2027.webp', position: '50% 50%' },
+  { label: 'Climatisation', metier: 'Climatisation', photo: '/editorial/metier-climatisation-2027.webp', position: '50% 50%' },
+  { label: 'Serrurerie',    metier: 'Serrurerie',    photo: '/editorial/metier-serrurerie-2027.webp', position: '50% 50%' },
+  { label: 'Carrelage',     metier: 'Carrelage',     photo: '/editorial/metier-carrelage-2027.webp', position: '50% 50%' },
 ]
 
 const METIER_ICON_MAP: Record<string, React.ElementType> = {
@@ -53,10 +27,10 @@ const METIER_ICON_MAP: Record<string, React.ElementType> = {
 }
 
 const STEPS = [
-  { num: '01', title: 'Décrivez votre besoin',  desc: "Indiquez le problème et votre commune.", Icon: Cpu        },
-  { num: '02', title: 'Choisissez un artisan',  desc: 'Comparez les profils adaptés à votre besoin.',           Icon: Users      },
-  { num: '03', title: 'Confirmez & payez',       desc: "Validez votre devis et payez via Jèko.",       Icon: CreditCard },
-  { num: '04', title: 'Mission validée',         desc: "Confirmez l’intervention et notez l’artisan.",             Icon: Camera     },
+  { title: 'Décrivez votre problème', desc: 'Dites ce qui ne va pas et dans quelle commune.' },
+  { title: 'Choisissez un artisan',   desc: 'Comparez les profils adaptés à votre besoin.' },
+  { title: 'Confirmez et payez',      desc: 'Validez le devis, puis payez avec Jèko.' },
+  { title: 'Validez le travail',      desc: 'Confirmez l’intervention et notez l’artisan.' },
 ]
 
 const FAQ_ITEMS = [
@@ -67,11 +41,11 @@ const FAQ_ITEMS = [
   { q: "Dans quels quartiers êtes-vous disponibles ?", a: "Nous couvrons Cocody, Plateau, Marcory, Yopougon, Adjamé, Abobo, Treichville et leurs environs. La couverture s'étend régulièrement." },
 ]
 
-const TRUST_PILLARS = [
-  { Icon: Shield,     title: 'Artisans vérifiés KYC', desc: "Chaque artisan passe une vérification d'identité et de compétence avant d'être admis sur la plateforme.",          stat: '100% contrôlés',   color: 'var(--ok)' },
-  { Icon: CreditCard, title: 'Paiement Jèko',          desc: "Le paiement passe par Jèko. Vous retrouvez sa confirmation dans votre mission.",                               stat: 'Confirmation en ligne', color: 'var(--accent)' },
-  { Icon: Star,       title: 'Qualité garantie',       desc: 'Les avis disponibles permettent de comparer les profils avant de choisir.',                stat: 'Avis des clients',  color: '#C9A84C' },
-  { Icon: Clock,      title: 'Mise en relation locale',      desc: 'Consultez les disponibilités et échangez avec les artisans de votre zone.',                 stat: 'Rapide et local',  color: '#C8B49A' },
+const GUARANTEES = [
+  { title: 'Identité contrôlée',   desc: 'Nous vérifions l’identité et les compétences d’un artisan avant de l’admettre.' },
+  { title: 'Paiement avec Jèko',   desc: 'Vous payez en ligne et retrouvez la confirmation dans votre mission.' },
+  { title: 'Avis des clients',     desc: 'Lisez les notes et les avis disponibles avant de choisir.' },
+  { title: 'Problème à signaler',  desc: 'Si le travail ne correspond pas, signalez-le depuis votre mission.' },
 ]
 
 /* ─── Animation variants ──────────────────────────────────────────────────── */
@@ -79,23 +53,8 @@ const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.09 } } }
 const fadeUp  = { hidden: { opacity: 0, y: 24 }, show: { opacity: 1, y: 0, transition: { type: 'spring' as const, stiffness: 90, damping: 18 } } }
 const fadeIn  = { hidden: { opacity: 0 }, show: { opacity: 1, transition: { duration: 0.5 } } }
 
-/* ─── Design tokens — 100% white ─────────────────────────────────────────── */
-const W   = '#FFFFFF'
-const W2  = 'var(--ui-canvas)'
-const T1  = 'var(--ui-ink)'
-const T2  = 'var(--ui-muted)'
-const T3  = '#6b615a'
-const BO  = 'var(--ui-border)'
-
-const NEU_SHADOW    = 'var(--ui-shadow-card)'
-const NEU_HOVER     = 'var(--ui-shadow-card)'
-const NEU_INSET     = 'var(--ui-shadow-inset)'
-const NEU_INSET_DEEP = 'var(--ui-shadow-inset)'
-const NEU_SMALL     = 'var(--ui-shadow-soft)'
-
 /* ─── Page ────────────────────────────────────────────────────────────────── */
 export default function HomePage() {
-  const [faqOpen,         setFaqOpen]         = useState<number | null>(0)
   const [topArtisans,     setTopArtisans]     = useState<any[]>([])
   const [topEntreprises,  setTopEntreprises]  = useState<any[]>([])
   const [loadingArtisans, setLoadingArtisans] = useState(true)
@@ -118,12 +77,11 @@ export default function HomePage() {
     fetchArtisans()
   }, [])
 
-  const mono = { fontFamily: 'var(--font-body)' } as const
   const syne = { fontFamily: "'Satoshi', sans-serif" }      as const
   const body = { fontFamily: "'Inter', sans-serif" } as const
 
   return (
-    <div className="afrione-home" style={{ background: W, color: T1, minHeight: '100vh' }}>
+    <div className="afrione-home" style={{ background: '#fff', color: 'var(--ui-ink)', minHeight: '100vh' }}>
       <Navbar />
 
       {/* ━━━━ HERO — fond orange animé ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
@@ -140,552 +98,205 @@ export default function HomePage() {
               {/* Subtitle */}
               <motion.p variants={fadeUp} className="home-hero-subtitle"
                 style={{ ...body, fontSize: '16px', maxWidth: '52ch', color: 'rgba(255,255,255,0.95)', marginBottom: '24px', lineHeight: 1.65 }}>
-                Artisans vérifiés KYC, prix transparents, paiement sécurisé via Jèko.
-                Votre chantier, géré de bout en bout à Abidjan.
+                Décrivez la panne, comparez des artisans à l’identité contrôlée, payez en ligne avec Jèko. Partout à Abidjan.
               </motion.p>
 
               <motion.div variants={fadeUp} className="home-hero-actions">
                 <Link className="home-hero-action home-hero-action-primary" href="/diagnostic">
-                  Décrire mon problème <ArrowRight size={16} aria-hidden="true" />
+                  Décrire mon problème
                 </Link>
                 <Link className="home-hero-action" href="/artisans">
-                  Voir les artisans <ChevronRight size={16} aria-hidden="true" />
+                  Voir les artisans
                 </Link>
               </motion.div>
 
             </motion.div>
           </div>
 
-          {/* Bottom strip — trust + service chips */}
-          <div className="home-hero-bottom pb-8 px-4" style={{ borderTop: '1px solid rgba(255,255,255,0.2)', paddingTop: '24px' }}>
-            <motion.div variants={stagger} initial="hidden" animate="show">
-
-              <motion.div variants={fadeIn} className="home-hero-trust flex flex-wrap gap-5 justify-center mb-6">
-                {[
-                  { Icon: Shield,      text: 'Artisans vérifiés KYC' },
-                  { Icon: Zap,         text: 'Mise en relation locale'     },
-                  { Icon: CheckCircle, text: 'Paiement sécurisé Jèko' },
-                ].map(({ Icon, text }) => (
-                  <div key={text} className="flex items-center gap-2">
-                    <Icon size={13} style={{ color: 'rgba(255,255,255,0.92)' }} />
-                    <span style={{ ...body, fontSize: '13px', color: 'rgba(255,255,255,0.92)' }}>{text}</span>
-                  </div>
-                ))}
-              </motion.div>
-
-            </motion.div>
-          </div>
         </div>
       </section>
 
-      {/* ━━━━ CAPABILITIES / SERVICES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="home-services-detail" style={{ background: W2, position: 'relative', overflow: 'hidden' }}>
-        <div className="page-container" style={{ position: 'relative', zIndex: 1 }}>
-          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
-
-            <div className="home-services-intro home-services-intro-simple">
-              <motion.div variants={fadeUp} className="home-services-heading">
-                <motion.h2 className="home-editorial-title"
-                  style={{ ...syne, fontWeight: 700, letterSpacing: '-0.04em', color: T1 }}>
-                  Tous vos corps de métier.
-                </motion.h2>
-              </motion.div>
-            </div>
-
-            <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5">
-              {SERVICES.map(({ label, metier, photo, position }, i) => (
-                <motion.div key={label} variants={fadeUp}>
-                  <TradeCard
-                    href={`/artisans?metier=${encodeURIComponent(metier)}`}
-                    label={label}
-                    photo={photo}
-                    position={position}
-                    index={i}
-                  />
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* ━━━━ HOW IT WORKS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="home-how-section" aria-labelledby="home-how-title">
+      {/* ━━━━ MÉTIERS ━━━━ le seul geste fort de la page : les cartes qui ondulent et se glissent */}
+      <section className="home-section home-section--tint" aria-labelledby="home-trades-title">
         <div className="page-container">
-          <div className="home-how-intro-layout">
-            <div className="home-how-content">
-              <p className="home-how-kicker">Comment ça marche</p>
-              <h2 id="home-how-title" className="home-how-title" style={{ ...syne, fontWeight: 700 }}>
-                Simple.<br />Rapide.<br />Sécurisé.
-              </h2>
-              <p className="home-how-intro" style={{ ...body }}>
-                Suivez votre intervention, de la demande à la validation.
-              </p>
-              <Link href="/diagnostic" className="btn-primary home-how-cta">
-                Décrire mon besoin <ArrowRight size={15} aria-hidden="true" />
-              </Link>
-            </div>
-            <figure className="home-how-photo-panel">
-              <img src="/editorial/intervention.webp" alt="Un professionnel échange avec son client à domicile" width={1122} height={1402} loading="lazy" decoding="async" />
-            </figure>
+          <h2 id="home-trades-title" className="h-section">Tous vos corps de métier</h2>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5">
+            {SERVICES.map(({ label, metier, photo, position }, i) => (
+              <TradeCard key={label} href={`/artisans?metier=${encodeURIComponent(metier)}`} label={label} photo={photo} position={position} index={i} />
+            ))}
           </div>
-          <ol className="home-how-step-grid">
-            {STEPS.map((step) => {
-              const { Icon } = step
-              return (
-                <li key={step.num} className="home-how-step">
-                  <span className="home-how-icon"><Icon size={20} aria-hidden="true" /></span>
-                  <div>
-                    <h3 style={{ ...syne, fontWeight: 700 }}>{step.title}</h3>
-                    <p style={{ ...body }}>{step.desc}</p>
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
         </div>
       </section>
 
-      {/* ━━━━ TOP ARTISANS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="home-featured-section" style={{ background: W2 }}>
+      {/* ━━━━ COMMENT ÇA MARCHE ━━━━ quatre étapes dans l'ordre, donc numérotées */}
+      <section className="home-section" aria-labelledby="home-how-title">
+        <div className="page-container home-how">
+          <div>
+            <h2 id="home-how-title" className="h-section">Comment ça marche</h2>
+            <ol className="home-steps">
+              {STEPS.map(step => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.desc}</p>
+                </li>
+              ))}
+            </ol>
+            <Link href="/diagnostic" className="btn-primary">Décrire mon problème</Link>
+          </div>
+          <figure className="home-how-photo-panel">
+            <img src="/editorial/intervention.webp" alt="Un professionnel échange avec son client à domicile" width={1122} height={1402} loading="lazy" decoding="async" />
+          </figure>
+        </div>
+      </section>
+
+      {/* ━━━━ ARTISANS ━━━━ */}
+      <section className="home-section home-section--tint" aria-labelledby="home-artisans-title">
         <div className="page-container">
           <figure className="home-featured-visual">
             <img src="/editorial/accueil-diagnostic-vocal-original.webp" alt="Illustration du concept de diagnostic vocal AfriOne, avec un artisan reçu à domicile" width={1440} height={810} loading="lazy" decoding="async" />
             <figcaption>Bientôt : décrivez votre panne à voix haute</figcaption>
           </figure>
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', color: T1, marginTop: '8px' }}>{topArtisans.some(a => a.rating_count > 0) ? 'Les mieux notés' : 'Artisans près de chez vous'}</h2>
-              <p style={{ ...body, fontSize: '14px', color: T2, marginTop: '4px' }}>Tous vérifiés, tous fiables</p>
-            </div>
-            <Link href="/artisans"
-              className="hidden sm:flex items-center gap-1 font-semibold hover:gap-2 transition-all"
-              style={{ fontSize: '14px', cursor: 'pointer', textDecoration: 'none', color: 'var(--accent)' }}>
-              Voir tous <ChevronRight size={15} />
-            </Link>
+
+          <div className="section-head">
+            <h2 id="home-artisans-title" className="h-section">{topArtisans.some(a => a.rating_count > 0) ? 'Les mieux notés' : 'Artisans à Abidjan'}</h2>
+            <Link href="/artisans" className="link-inline">Voir tous les artisans</Link>
           </div>
 
           {loadingArtisans ? (
-            <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-4">
-              <div style={{ background: W, borderRadius: 'var(--r-card)', padding: '24px', minHeight: '220px', boxShadow: NEU_SHADOW }} className="animate-pulse" />
-              <div className="flex flex-col gap-4">
-                {[1, 2].map(i => <div key={i} style={{ background: W, borderRadius: 'var(--r-card)', height: '96px', boxShadow: NEU_SHADOW }} className="animate-pulse" />)}
-              </div>
-            </div>
+            <div className="people people--loading" aria-busy="true" aria-label="Chargement des artisans"><span /><span /><span /></div>
           ) : topArtisans.length > 0 ? (
-            <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }}
-              className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-4">
-
-              {topArtisans[0] && (() => {
-                const a = topArtisans[0]
+            <ul className="people">
+              {topArtisans.map(a => {
                 const MetierIcon = METIER_ICON_MAP[a.metier] || Wrench
                 return (
-                  <motion.div variants={fadeUp}
-                    style={{ background: W, borderRadius: 'var(--r-card)', padding: '24px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'default' }}
-                    onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-2px)' }}
-                    onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
-                    <div className="flex items-start justify-between mb-5">
-                      <div style={{ width: '64px', height: '64px', borderRadius: 'var(--r-card)', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
-                        {a.users?.avatar_url
-                          ? <img src={a.users.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-                          : <MetierIcon size={26} style={{ color: 'var(--accent)' }} />
-                        }
-                      </div>
-                      <span className="badge-green">Vérifié</span>
-                    </div>
-                    <h3 style={{ ...syne, fontWeight: 700, fontSize: '20px', color: T1, marginBottom: '4px' }}>
-                      {a.users?.name || a.metier}
-                    </h3>
-                    <div className="flex items-center gap-2 mb-6" style={{ ...body, fontSize: '13px', color: T2 }}>
-                      <span>{a.metier}</span>
-                      {a.users?.quartier && <><span style={{ color: BO }}>·</span><MapPin size={11} /><span>{a.users.quartier}</span></>}
-                    </div>
-                    <div className="flex items-center gap-5 pt-4 mb-6" style={{ borderTop: `1px solid ${BO}` }}>
-                      <div className="flex items-center gap-1">
-                        <Star size={14} style={{ color: '#C9A84C', fill: '#C9A84C' }} />
-                        <span style={{ ...syne, fontWeight: 600, fontSize: '14px', color: T1 }}>{a.rating_count > 0 ? a.rating_avg.toFixed(1) : 'Nouveau'}</span>
-                      </div>
-                      <div className="flex items-center gap-1" style={{ ...body, fontSize: '13px', color: T2 }}>
-                        <CheckCircle size={12} style={{ color: 'var(--ok)' }} />
-                        {a.mission_count || 0} missions
-                      </div>
-                      {a.tarif_min > 0 && (
-                        <div className="ml-auto" style={{ ...syne, fontWeight: 700, fontSize: '14px', color: T1 }}>
-                          Dès {a.tarif_min.toLocaleString('fr-FR')} F
-                        </div>
-                      )}
-                    </div>
-                    <Link href={`/artisans/${a.id}`} className="btn-primary block text-center"
-                      style={{ fontSize: '14px', padding: '12px', cursor: 'pointer', textDecoration: 'none' }}>
-                      Voir le profil <ArrowRight size={14} className="inline ml-1" />
+                  <li key={a.id}>
+                    <Link href={`/artisans/${a.id}`} className="person">
+                      <span className="person__photo">
+                        {a.users?.avatar_url ? <img src={a.users.avatar_url} alt="" /> : <MetierIcon size={24} aria-hidden="true" />}
+                      </span>
+                      <span className="person__who">
+                        <strong>{a.users?.name || a.metier}</strong>
+                        <span>{a.metier}{a.users?.quartier ? ` à ${a.users.quartier}` : ''}</span>
+                      </span>
+                      <span className="person__note">
+                        {a.rating_count > 0
+                          ? <><Star size={16} aria-hidden="true" /><span className="sr-only">Note </span>{a.rating_avg.toFixed(1)}</>
+                          : 'Nouveau'}
+                      </span>
+                      <span className="person__fact">{a.mission_count > 0 ? `${a.mission_count} mission${a.mission_count > 1 ? 's' : ''}` : ''}</span>
+                      <span className="person__price">{a.tarif_min > 0 ? `Dès ${a.tarif_min.toLocaleString('fr-FR')} FCFA` : 'Sur devis'}</span>
                     </Link>
-                  </motion.div>
+                  </li>
                 )
-              })()}
+              })}
+            </ul>
+          ) : (
+            <div className="empty">
+              <p>Aucun artisan n’est encore affiché ici. Décrivez votre problème pour lancer votre demande.</p>
+              <Link href="/diagnostic" className="btn-primary">Décrire mon problème</Link>
+            </div>
+          )}
 
-              <div className="flex flex-col gap-3">
-                {topArtisans.slice(1, 3).map(a => {
-                  const MetierIcon = METIER_ICON_MAP[a.metier] || Wrench
+          {topEntreprises.length > 0 && (
+            <div className="home-firms">
+              <div className="section-head">
+                <div>
+                  <h3 className="h-sub">Pour un chantier à plusieurs métiers</h3>
+                  <p className="section-note">Ces entreprises réunissent plusieurs artisans.</p>
+                </div>
+                <Link href="/entreprises" className="link-inline">Voir toutes les entreprises</Link>
+              </div>
+              <ul className="people">
+                {topEntreprises.map(e => {
+                  const n = (e.artisan_pros || []).length
                   return (
-                    <motion.div key={a.id} variants={fadeUp}
-                      style={{ background: W, borderRadius: 'var(--r-card)', padding: '16px 20px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'default' }}
-                      onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-1px)' }}
-                      onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
-                      <div className="flex items-center gap-3">
-                        <div style={{ width: '44px', height: '44px', borderRadius: 'var(--r-card)', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
-                          {a.users?.avatar_url
-                            ? <img src={a.users.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-                            : <MetierIcon size={18} style={{ color: 'var(--accent)' }} />
-                          }
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <div style={{ ...syne, fontWeight: 700, fontSize: '14px', color: T1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {a.users?.name || a.metier}
-                          </div>
-                          <div style={{ ...body, fontSize: '12px', color: T2, display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
-                            {a.metier}
-                            {a.users?.quartier && <><span style={{ color: BO }}>·</span><MapPin size={10} />{a.users.quartier}</>}
-                          </div>
-                        </div>
-                        <span className="badge-green flex-shrink-0" style={{ fontSize: '12px' }}>Vérifié</span>
-                      </div>
-                      <div className="flex items-center gap-4 mt-3 pt-3" style={{ borderTop: `1px solid ${BO}` }}>
-                        <div className="flex items-center gap-1">
-                          <Star size={12} style={{ color: '#C9A84C', fill: '#C9A84C' }} />
-                          <span style={{ ...syne, fontWeight: 600, fontSize: '13px', color: T1 }}>{a.rating_count > 0 ? a.rating_avg.toFixed(1) : 'Nouveau'}</span>
-                        </div>
-                        {a.mission_count > 0 && <span style={{ ...body, fontSize: '12px', color: T2 }}>{a.mission_count || 0} missions</span>}
-                        <Link href={`/artisans/${a.id}`}
-                          className="ml-auto flex items-center gap-1 hover:gap-2 transition-all"
-                          style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent)', cursor: 'pointer', textDecoration: 'none' }}>
-                          Voir <ChevronRight size={12} />
-                        </Link>
-                      </div>
-                    </motion.div>
+                    <li key={e.id}>
+                      <Link href={`/entreprise-space/dashboard?id=${e.id}`} className="person person--firm">
+                        <span className="person__photo">
+                          {e.banner_url ? <img src={e.banner_url} alt="" /> : <Building2 size={24} aria-hidden="true" />}
+                        </span>
+                        <span className="person__who">
+                          <strong>{e.name}</strong>
+                          <span>{(e.secteurs || []).slice(0, 3).join(', ')}</span>
+                        </span>
+                        <span className="person__price">{n} artisan{n > 1 ? 's' : ''}</span>
+                      </Link>
+                    </li>
                   )
                 })}
-              </div>
-            </motion.div>
-          ) : (
-            <div className="text-center py-16 rounded-[28px]" style={{ boxShadow: NEU_SHADOW, background: W }}>
-              <Wrench size={28} style={{ color: T3, margin: '0 auto 16px' }} />
-              <p style={{ ...body, fontSize: '15px', color: T2, marginBottom: '24px' }}>
-                Nos artisans complètent leur inscription — revenez bientôt !
-              </p>
-              <Link href="/diagnostic" className="btn-primary inline-flex items-center gap-2" style={{ cursor: 'pointer', textDecoration: 'none' }}>
-                Décrire mon besoin <ArrowRight size={15} />
-              </Link>
+              </ul>
             </div>
           )}
         </div>
       </section>
 
-      {/* ━━━━ TRUST ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section style={{ background: W, padding: '80px 16px' }}>
-        <div className="page-container">
-          <div className="mb-14">
-            <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 3.5vw, 42px)', lineHeight: 1.05, color: T1, marginTop: '8px', maxWidth: '20ch' }}>
-              Construit pour que vous ayez confiance.
-            </h2>
-          </div>
-          <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}
-            className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {TRUST_PILLARS.map(({ Icon, title, desc, stat, color }) => (
-              <motion.div key={title} variants={fadeUp}
-                style={{ background: W, borderRadius: 'var(--r-card)', padding: '28px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out' }}
-                onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-2px)' }}
-                onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
-                <div className="flex items-start gap-4 mb-4">
-                  <div style={{ width: '52px', height: '52px', borderRadius: 'var(--r-card)', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Icon size={20} style={{ color }} />
-                  </div>
-                  <div>
-                    <h3 style={{ ...syne, fontWeight: 700, fontSize: '16px', color: T1, marginBottom: '4px' }}>{title}</h3>
-                    <span style={{ ...mono, fontSize: '12px', color, opacity: 0.9, textTransform: 'none', letterSpacing: '0' }}>{stat}</span>
-                  </div>
-                </div>
-                <p style={{ ...body, fontSize: '13px', color: T2, lineHeight: 1.65 }}>{desc}</p>
-              </motion.div>
+      {/* ━━━━ GARANTIES ━━━━ */}
+      <section className="home-section" aria-labelledby="home-trust-title">
+        <div className="page-container home-split">
+          <h2 id="home-trust-title" className="h-section">Ce qui vous protège</h2>
+          <dl className="facts">
+            {GUARANTEES.map(({ title, desc }) => (
+              <div key={title}><dt>{title}</dt><dd>{desc}</dd></div>
             ))}
-          </motion.div>
+          </dl>
         </div>
       </section>
 
-      {/* ━━━━ ENTREPRISES PARTENAIRES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      {topEntreprises.length > 0 && (
-        <section style={{ background: W2, padding: '80px 16px' }}>
-          <div className="page-container">
-            <div className="flex items-end justify-between mb-10">
-              <div>
-                <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', color: T1, marginTop: '8px' }}>Entreprises multi-corps</h2>
-                <p style={{ ...body, fontSize: '14px', color: T2, marginTop: '4px' }}>Des équipes complètes pour vos grands travaux</p>
-              </div>
-              <Link href="/entreprises"
-                className="hidden sm:flex items-center gap-1 font-semibold hover:gap-2 transition-all"
-                style={{ fontSize: '14px', cursor: 'pointer', textDecoration: 'none', color: 'var(--accent)' }}>
-                Voir tout <ChevronRight size={15} />
-              </Link>
-            </div>
-
-            <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true }}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                {topEntreprises.slice(0, 2).map(e => (
-                  <motion.div key={e.id} variants={fadeUp}>
-                    <Link href={`/entreprise-space/dashboard?id=${e.id}`} style={{ textDecoration: 'none' }}>
-                      <div
-                        style={{ background: W, borderRadius: 'var(--r-card)', overflow: 'hidden', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'pointer' }}
-                        onMouseEnter={el => { (el.currentTarget as HTMLElement).style.boxShadow = NEU_HOVER; (el.currentTarget as HTMLElement).style.transform = 'translateY(-2px)' }}
-                        onMouseLeave={el => { (el.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW; (el.currentTarget as HTMLElement).style.transform = '' }}>
-                        <div style={{ height: '110px', overflow: 'hidden', background: e.banner_url ? W : `linear-gradient(135deg, ${W2}, ${W})`, position: 'relative' }}>
-                          {e.banner_url
-                            ? <img src={e.banner_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.85 }} />
-                            : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100%' }}>
-                                <Building2 size={36} style={{ color: T3 }} />
-                              </div>
-                          }
-                        </div>
-                        <div style={{ padding: '16px 20px 20px' }}>
-                          <div className="flex items-start justify-between mb-2">
-                            <h3 style={{ ...syne, fontWeight: 700, fontSize: '15px', color: T1 }}>{e.name}</h3>
-                            <span className="badge-green" style={{ flexShrink: 0, marginLeft: '8px', fontSize: '12px' }}>Vérifié</span>
-                          </div>
-                          {e.description && (
-                            <p style={{ ...body, fontSize: '12px', color: T2, marginBottom: '10px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as any }}>
-                              {e.description}
-                            </p>
-                          )}
-                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '12px' }}>
-                            {(e.secteurs || []).slice(0, 3).map((s: string) => (
-                              <span key={s} style={{ ...body, fontSize: '12px', background: W, boxShadow: NEU_SMALL, padding: '2px 10px', borderRadius: 'var(--r-control)', color: T2 }}>{s}</span>
-                            ))}
-                            {(e.secteurs || []).length > 3 && <span style={{ ...body, fontSize: '12px', color: T3 }}>+{e.secteurs.length - 3}</span>}
-                          </div>
-                          <div className="flex items-center justify-between pt-3" style={{ borderTop: `1px solid ${BO}` }}>
-                            <span style={{ ...body, fontSize: '12px', color: T2 }}>{(e.artisan_pros || []).length} artisan{(e.artisan_pros || []).length !== 1 ? 's' : ''}</span>
-                            <span style={{ ...syne, fontSize: '12px', fontWeight: 600, color: 'var(--accent)' }}>Voir l'équipe →</span>
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                  </motion.div>
-                ))}
-              </div>
-
-              {topEntreprises[2] && (
-                <motion.div variants={fadeUp}>
-                  <Link href={`/entreprise-space/dashboard?id=${topEntreprises[2].id}`} style={{ textDecoration: 'none' }}>
-                    <div
-                      style={{ background: W, borderRadius: 'var(--r-card)', display: 'flex', alignItems: 'center', gap: '16px', padding: '14px 20px', cursor: 'pointer', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out' }}
-                      onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-1px)' }}
-                      onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
-                      <div style={{ width: '48px', height: '48px', flexShrink: 0, borderRadius: 'var(--r-control)', overflow: 'hidden', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        {topEntreprises[2].banner_url
-                          ? <img src={topEntreprises[2].banner_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                          : <Building2 size={18} style={{ color: T3 }} />
-                        }
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <div style={{ ...syne, fontWeight: 700, fontSize: '14px', color: T1 }}>{topEntreprises[2].name}</div>
-                        <div style={{ ...body, fontSize: '12px', color: T2, marginTop: '2px' }}>
-                          {(topEntreprises[2].artisan_pros || []).length} artisans
-                          {(topEntreprises[2].secteurs || []).length > 0 && ` · ${(topEntreprises[2].secteurs || []).slice(0, 2).join(', ')}`}
-                        </div>
-                      </div>
-                      <span className="badge-green flex-shrink-0" style={{ fontSize: '12px' }}>Vérifié</span>
-                      <ChevronRight size={14} style={{ color: T3, flexShrink: 0 }} />
-                    </div>
-                  </Link>
-                </motion.div>
-              )}
-            </motion.div>
+      {/* ━━━━ QUESTIONS ━━━━ */}
+      <section className="home-section home-section--tint" aria-labelledby="home-faq-title">
+        <div className="page-container home-split">
+          <div>
+            <h2 id="home-faq-title" className="h-section">Questions fréquentes</h2>
+            <Link href="/aide" className="link-inline">Voir toute l’aide</Link>
           </div>
-        </section>
-      )}
+          <div className="faq">
+            {FAQ_ITEMS.map(item => (
+              <details key={item.q}>
+                <summary>{item.q.replace(/ ([?!])/g, '\u00a0$1')}<ChevronDown size={18} aria-hidden="true" /></summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {/* ━━━━ CTA ENTREPRISE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section style={{ background: W, padding: '64px 16px' }}>
+      {/* ━━━━ PROFESSIONNELS ━━━━ */}
+      <section className="home-pro afrione-gradient" aria-labelledby="home-pro-title">
         <div className="page-container">
-          <div className="rounded-[32px] p-10 flex flex-wrap items-center justify-between gap-8"
-            style={{ background: W, boxShadow: NEU_SHADOW }}>
-            <div style={{ flex: 1, minWidth: '260px' }}>
-              <div className="flex items-center gap-3 mb-4">
-                <div style={{ width: '44px', height: '44px', borderRadius: 'var(--r-card)', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Building2 size={18} style={{ color: 'var(--accent)' }} />
-                </div>
-                <span style={{ ...mono, fontSize: '12px', color: 'var(--accent)', textTransform: 'none', letterSpacing: '0', fontWeight: 700 }}>
-                  Structures professionnelles
-                </span>
-              </div>
-              <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(22px, 2.5vw, 30px)', lineHeight: 1.15, color: T1, marginBottom: '10px' }}>
-                Vous gérez une équipe<br />d'artisans ?
-              </h2>
-              <p style={{ ...body, fontSize: '14px', color: T2, lineHeight: 1.7, maxWidth: '46ch' }}>
-                Créez un espace entreprise sur AfriOne. Gérez vos artisans, vos missions
-                et accédez à des clients professionnels à Abidjan.
-              </p>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', flexShrink: 0 }}>
-              <Link href="/entreprise-space/register" className="btn-primary"
-                style={{ whiteSpace: 'nowrap', ...syne, display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                <Building2 size={15} /> Créer mon espace entreprise
-              </Link>
-              <p style={{ ...mono, fontSize: '12px', color: T3, textAlign: 'center' }}>Validation sous 24h · Gratuit</p>
-            </div>
+          <div>
+            <h2 id="home-pro-title" className="h-section">Vous êtes artisan à Abidjan ?</h2>
+            <p>Recevez des demandes près de chez vous et suivez vos missions sur AfriOne. L’inscription est gratuite.</p>
+          </div>
+          <div className="home-pro__actions">
+            <Link className="home-hero-action home-hero-action-primary" href="/auth?tab=signup&role=artisan&redirect=%2Fartisan-space%2Fregister">Devenir artisan</Link>
+            <Link className="home-hero-action" href="/entreprise-space/register">Inscrire mon entreprise</Link>
           </div>
         </div>
       </section>
 
-      {/* ━━━━ CTA ARTISAN + FAQ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section style={{ background: W2, padding: '80px 16px' }}>
+      {/* ━━━━ PIED DE PAGE ━━━━ */}
+      <footer className="site-foot">
         <div className="page-container">
-          <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-8 items-stretch">
-
-            {/* Orange animated CTA card */}
-            <div className="afrione-gradient rounded-[32px] py-16 px-10 flex flex-col justify-center items-center text-center"
-              style={{ boxShadow: '0 20px 60px rgba(232,93,38,0.3)' }}>
-              <p style={{ ...mono, fontSize: '12px', textTransform: 'none', letterSpacing: '0', color: 'rgba(255,255,255,0.65)', marginBottom: '16px' }}>
-                Pour les artisans
-              </p>
-              <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(28px, 3.5vw, 46px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'white', marginBottom: '16px' }}>
-                Rejoignez les artisans<br />AfriOne à Abidjan.
-              </h2>
-              <p style={{ ...body, fontSize: '15px', color: 'rgba(255,255,255,0.78)', lineHeight: 1.6, marginBottom: '32px', maxWidth: '38ch' }}>
-                Inscription gratuite. Accédez à vos premiers clients et suivez vos missions sur AfriOne.
-              </p>
-              <Link className="afrione-action" href="/auth?tab=signup&role=artisan&redirect=%2Fartisan-space%2Fregister"
-                style={{
-                  display: 'inline-flex', alignItems: 'center', gap: '8px',
-                  padding: '13px 28px', background: W, borderRadius: 'var(--r-card)',
-                  color: T1, fontSize: '14px', fontWeight: 700, ...syne,
-                  textDecoration: 'none', cursor: 'pointer',
-                  boxShadow: NEU_SHADOW, transition: 'transform 0.15s, box-shadow 0.15s',
-                }}
-                onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.transform = 'translateY(-2px)'; el.style.boxShadow = NEU_HOVER }}
-                onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.transform = ''; el.style.boxShadow = NEU_SHADOW }}>
-                Devenir artisan, c’est gratuit <ArrowRight size={15} />
-              </Link>
-            </div>
-
-            {/* FAQ accordion */}
-            <div className="flex flex-col justify-center gap-2">
-              <p style={{ ...mono, fontSize: '12px', color: T3, textTransform: 'none', letterSpacing: '0', marginBottom: '16px' }}>
-                Questions fréquentes
-              </p>
-              {FAQ_ITEMS.map((item, i) => {
-                const isOpen = faqOpen === i
-                return (
-                  <div key={i}
-                    onClick={() => setFaqOpen(isOpen ? null : i)}
-                    style={{
-                      background: W,
-                      borderRadius: 'var(--r-card)',
-                      padding: '14px 16px',
-                      cursor: 'pointer',
-                      boxShadow: isOpen ? NEU_INSET_DEEP : NEU_SHADOW,
-                      transition: 'box-shadow 0.3s ease-out',
-                    }}>
-                    <div className="flex items-center justify-between gap-3">
-                      <span style={{ ...syne, fontWeight: 700, fontSize: '14px', color: T1, lineHeight: 1.35 }}>{item.q}</span>
-                      {isOpen
-                        ? <ChevronUp size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} />
-                        : <ChevronDown size={16} style={{ color: T3, flexShrink: 0 }} />
-                      }
-                    </div>
-                    {isOpen && (
-                      <p style={{ ...body, marginTop: '10px', fontSize: '13px', color: T2, lineHeight: 1.65 }}>
-                        {item.a}
-                      </p>
-                    )}
-                  </div>
-                )
-              })}
-            </div>
+          <div className="site-foot__brand">
+            <Brand />
+            <p>Des artisans à l’identité contrôlée, à Abidjan.</p>
           </div>
-        </div>
-      </section>
-
-      {/* ━━━━ FOOTER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <footer style={{ background: W2, borderTop: `1px solid ${BO}` }}>
-        <div className="page-container" style={{ paddingTop: '64px', paddingBottom: '20px' }}>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-[2fr_1fr_1fr_2fr] gap-10" style={{ marginBottom: '48px' }}>
-
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <Brand />
-              </div>
-              <p style={{ ...body, fontSize: '13px', color: T2, lineHeight: 1.65, maxWidth: '200px' }}>
-                La plateforme des artisans vérifiés à Abidjan. Rapide, sécurisé, transparent.
-              </p>
-            </div>
-
-            <div>
-              <h4 style={{ ...syne, fontWeight: 700, fontSize: '13px', color: T1, marginBottom: '16px', letterSpacing: '-0.01em' }}>Plateforme</h4>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {[
-                  { href: '/artisans',    label: 'Artisans'         },
-                  { href: '/entreprises', label: 'Entreprises'       },
-                  { href: '/diagnostic',  label: 'Diagnostic'        },
-                  { href: '/aide',        label: 'Comment ça marche' },
-                ].map(({ href, label }) => (
-                  <li key={label}>
-                    <Link href={href}
-                      style={{ ...body, fontSize: '13px', color: T2, textDecoration: 'none', transition: 'color 0.15s', cursor: 'pointer' }}
-                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = T1}
-                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = T2}>
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 style={{ ...syne, fontWeight: 700, fontSize: '13px', color: T1, marginBottom: '16px', letterSpacing: '-0.01em' }}>Aide</h4>
-              <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {[
-                  { href: '/aide', label: 'Aide et contact' },
-                ].map(({ href, label }) => (
-                  <li key={label}>
-                    <Link href={href}
-                      style={{ ...body, fontSize: '13px', color: T2, textDecoration: 'none', transition: 'color 0.15s', cursor: 'pointer' }}
-                      onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = T1}
-                      onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = T2}>
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4 style={{ ...syne, fontWeight: 700, fontSize: '13px', color: T1, marginBottom: '16px', letterSpacing: '-0.01em' }}>Votre espace</h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <Link className="afrione-action" href="/artisan-space/dashboard"
-                  style={{ background: W, borderRadius: 'var(--r-control)', boxShadow: NEU_SMALL, display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '9px 14px', fontSize: '13px', color: T1, textDecoration: 'none', cursor: 'pointer', ...syne, fontWeight: 600, transition: 'box-shadow 0.2s' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SMALL}>
-                  <Wrench size={13} style={{ color: 'var(--accent)' }} /> Espace artisan
-                </Link>
-                <Link className="afrione-action" href="/entreprise-space/register"
-                  style={{ background: W, borderRadius: 'var(--r-control)', boxShadow: NEU_SMALL, display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '9px 14px', fontSize: '13px', color: T1, textDecoration: 'none', cursor: 'pointer', ...syne, fontWeight: 600, transition: 'box-shadow 0.2s' }}
-                  onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW}
-                  onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SMALL}>
-                  <Building2 size={13} style={{ color: 'var(--wait)' }} /> Espace entreprise
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4"
-            style={{ borderTop: `1px solid ${BO}`, paddingTop: '20px', paddingBottom: '8px' }}>
-            <p style={{ ...mono, fontSize: '12px', color: T3 }}>
-              © 2025 AFRIONE · Abidjan, Côte d'Ivoire · Tous droits réservés
-            </p>
-            <p style={{ ...mono, fontSize: '12px', color: T3 }}>
-              Artisans vérifiés · Paiement sécurisé par Jèko · KYC
-            </p>
-          </div>
+          <nav aria-label="Trouver un artisan">
+            <h2>Trouver un artisan</h2>
+            <Link href="/diagnostic">Décrire mon problème</Link>
+            <Link href="/artisans">Artisans</Link>
+            <Link href="/entreprises">Entreprises</Link>
+          </nav>
+          <nav aria-label="Professionnels">
+            <h2>Professionnels</h2>
+            <Link href="/artisan-space/dashboard">Espace artisan</Link>
+            <Link href="/entreprise-space/register">Inscrire mon entreprise</Link>
+          </nav>
+          <nav aria-label="Aide">
+            <h2>Aide</h2>
+            <Link href="/aide">Aide et contact</Link>
+          </nav>
+          <p className="site-foot__legal">© {new Date().getFullYear()} AfriOne, Abidjan, Côte d’Ivoire</p>
         </div>
       </footer>
     </div>

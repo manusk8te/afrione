@@ -92,7 +92,7 @@ export default function Navbar() {
   const artisanHref       = hasArtisanProfile ? '/artisan-space/dashboard' : '/artisan-space/register'
 
   const roleBadge = userRole === 'admin'
-    ? { label: isArtisan ? 'Admin · Artisan' : 'Admin', color: 'var(--wait)' }
+    ? { label: isArtisan ? 'Admin et artisan' : 'Admin', color: 'var(--wait)' }
     : isEntrepriseAdmin
     ? { label: 'Entreprise', color: 'var(--accent)' }
     : isArtisan
@@ -249,7 +249,7 @@ export default function Navbar() {
                     Connexion
                   </Link>
                   <Link href="/diagnostic" className="btn-primary" style={{ padding: '8px 16px', fontSize: '14px' }}>
-                    Décrire mon besoin
+                    Décrire mon problème
                   </Link>
                 </>
               )
@@ -317,7 +317,7 @@ export default function Navbar() {
                     Connexion
                   </Link>
                   <Link href="/diagnostic" className="btn-primary" style={{ display: 'block', textAlign: 'center', padding: '12px', fontSize: '14px' }}>
-                    Décrire mon besoin
+                    Décrire mon problème
                   </Link>
                 </>
               )}

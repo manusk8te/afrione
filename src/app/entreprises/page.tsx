@@ -52,11 +52,11 @@ export default function EntreprisesPage() {
         <div className="page-container">
 
           {/* Recherche */}
-          <div style={{ background: '#FFFFFF', boxShadow: NEU_SHADOW, borderRadius: 'var(--r-card)', padding: '16px', marginBottom: '20px' }}>
+          <div style={{ marginBottom: '20px' }}>
             <div style={{ position: 'relative' }}>
               <Search size={18} color="#6b615a" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
               <input className="afrione-field" type="text" value={search} onChange={e => setSearch(e.target.value)}
-                placeholder="Rechercher une entreprise..."
+                placeholder="Rechercher une entreprise" aria-label="Rechercher une entreprise par nom"
                 style={{ width: '100%', paddingLeft: '48px', padding: '12px 12px 12px 48px', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', fontSize: '14px', outline: 'none', boxSizing: 'border-box', color: 'var(--ui-ink)', background: '#FFFFFF' }} />
             </div>
           </div>
@@ -88,7 +88,7 @@ export default function EntreprisesPage() {
                 {secteur !== 'Tous' ? `Aucune structure en ${secteur} pour l'instant` : 'Aucune structure disponible'}
               </p>
               <Link href="/entreprise-space/register" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '12px 24px', borderRadius: 'var(--r-control)', color: 'white', textDecoration: 'none', fontSize: '14px', fontWeight: 600 }}>
-                <Building2 size={16} /> Créer mon espace entreprise
+                <Building2 size={16} /> Inscrire mon entreprise
               </Link>
             </div>
           ) : (
@@ -99,11 +99,9 @@ export default function EntreprisesPage() {
                   <Link key={e.id} href={`/entreprise-space/dashboard?id=${e.id}`} style={{ textDecoration: 'none' }}>
                     <div style={{
                       background: '#FFFFFF', borderRadius: 'var(--r-card)', overflow: 'hidden',
-                      border: '1px solid var(--ui-border)', cursor: 'pointer', transition: 'all 0.25s',
-                      boxShadow: NEU_SHADOW,
-                    }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-4px)'; (e.currentTarget as HTMLElement).style.boxShadow = 'var(--ui-shadow-card)'; (e.currentTarget as HTMLElement).style.borderColor = '#cf450d' }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'; (e.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW; (e.currentTarget as HTMLElement).style.borderColor = 'var(--ui-border)' }}>
+                      border: '1px solid var(--ui-border)', cursor: 'pointer', 
+                      
+                    }}>
 
                       {/* Banner */}
                       <div style={{ height: '140px', background: e.banner_url ? 'var(--ui-border)' : 'linear-gradient(135deg, var(--ui-border), var(--ui-canvas))', overflow: 'hidden', position: 'relative' }}>
@@ -113,7 +111,7 @@ export default function EntreprisesPage() {
                               <Building2 size={48} color="rgba(107,97,90,0.35)" />
                             </div>
                         }
-                        <span style={{ position: 'absolute', top: '12px', right: '12px', fontSize: '12px', color: 'var(--ok)', background: 'rgba(240,255,244,0.95)', border: '1px solid rgba(31,107,58,0.25)', padding: '3px 10px', borderRadius: 'var(--r-pill)', fontWeight: 600 }}>✓ Vérifié</span>
+                        <span style={{ position: 'absolute', top: '12px', right: '12px', fontSize: '12px', color: 'var(--ok)', background: 'rgba(240,255,244,0.95)', border: '1px solid rgba(31,107,58,0.25)', padding: '3px 10px', borderRadius: 'var(--r-pill)', fontWeight: 600 }}>Vérifié</span>
                       </div>
 
                       {/* Contenu */}
@@ -146,9 +144,7 @@ export default function EntreprisesPage() {
                               <span>{e.quartiers.slice(0, 2).join(', ')}{e.quartiers.length > 2 ? '…' : ''}</span>
                             </div>
                           )}
-                          <span className="afrione-gradient-text" style={{ fontSize: '12px', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '3px' }}>
-                            Voir <ChevronRight size={13} />
-                          </span>
+                          
                         </div>
                       </div>
                     </div>
@@ -159,18 +155,11 @@ export default function EntreprisesPage() {
           )}
 
           {/* CTA créer */}
-          <div style={{ marginTop: '48px', textAlign: 'center', padding: '40px 24px', background: '#FFFFFF', boxShadow: NEU_SHADOW, borderRadius: 'var(--r-card)', border: '1px solid var(--ui-border)' }}>
-            <div style={{ width: '56px', height: '56px', background: 'rgba(232,93,38,0.08)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px' }}>
-              <Building2 size={28} color="#cf450d" />
-            </div>
-            <h3 className="font-display" style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '8px' }}>Vous dirigez une équipe d'artisans ?</h3>
-            <p style={{ fontSize: '13px', color: 'var(--ui-muted)', marginBottom: '20px', lineHeight: 1.6 }}>
-              Rejoignez AfriOne et gérez vos artisans, missions et clients depuis un espace dédié.
-            </p>
-            <Link href="/entreprise-space/register" className="btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '13px 28px', borderRadius: 'var(--r-control)', color: 'white', textDecoration: 'none', fontSize: '14px', fontWeight: 700 }}>
-              Créer mon espace entreprise <ChevronRight size={15} />
-            </Link>
-          </div>
+          <section style={{ marginTop: '64px' }}>
+            <h2 className="h-sub">Vous dirigez une équipe d’artisans ?</h2>
+            <p className="section-note" style={{ marginBottom: '20px' }}>Gérez vos artisans, vos missions et vos clients depuis un même espace.</p>
+            <Link href="/entreprise-space/register" className="btn-outline">Inscrire mon entreprise</Link>
+          </section>
         </div>
       </div>
     </div>

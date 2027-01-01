@@ -341,29 +341,18 @@ function EntrepriseDashboard() {
               </div>
             )}
 
-            {/* KPIs */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))', gap: '12px' }}>
-              {[
-                { label: 'Artisans', value: stats.total, sub: `${stats.approved} approuvés`, icon: Users, color: 'var(--accent)' },
-                { label: 'Disponibles', value: stats.active, sub: 'en ce moment', icon: CheckCircle, color: 'var(--ok)' },
-                { label: 'Missions', value: stats.missions, sub: `${stats.enCours} en cours`, icon: Briefcase, color: 'var(--ui-muted)' },
-                { label: 'Terminées', value: stats.completed, sub: 'au total', icon: Star, color: 'var(--ui-muted)' },
-                { label: 'Chiffre d\'affaires', value: `${(stats.revenue / 1000).toFixed(0)}k`, sub: 'FCFA (complétées)', icon: TrendingUp, color: 'var(--wait)' },
-              ].map(k => (
-                <div key={k.label} style={{ background: '#FFFFFF', boxShadow: NEU_SHADOW, borderRadius: 'var(--r-card)', padding: '16px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{k.label}</span>
-                    <k.icon size={14} color={k.color} />
-                  </div>
-                  <div style={{ fontSize: '22px', fontWeight: 700, color: 'var(--ui-ink)' }}>{k.value}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>{k.sub}</div>
-                </div>
-              ))}
-            </div>
+            {/* Chiffres */}
+            <dl className="figures" style={{ marginBottom: 0 }}>
+              <div><dt>Artisans, dont {stats.approved} approuvé{stats.approved > 1 ? 's' : ''}</dt><dd>{stats.total}</dd></div>
+              <div><dt>Disponibles maintenant</dt><dd>{stats.active}</dd></div>
+              <div><dt>Missions, dont {stats.enCours} en cours</dt><dd>{stats.missions}</dd></div>
+              <div><dt>Terminées</dt><dd>{stats.completed}</dd></div>
+              <div><dt>Chiffre d’affaires</dt><dd>{stats.revenue.toLocaleString('fr-FR')} FCFA</dd></div>
+            </dl>
 
             {/* Missions récentes */}
             <div>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ui-ink)', marginBottom: '12px' }}>Missions récentes</div>
+              <h2 className="h-sub" style={{ marginBottom: '12px' }}>Missions récentes</h2>
               {missions.slice(0, 5).length === 0 ? (
                 <div style={{ textAlign: 'center', color: 'var(--ui-muted)', fontSize: '13px', padding: '32px' }}>Aucune mission pour l'instant</div>
               ) : missions.slice(0, 5).map(m => (
@@ -408,7 +397,7 @@ function EntrepriseDashboard() {
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ui-ink)' }}>{aName}</div>
-                          <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{a?.metier} · {a?.users?.phone || a?.users?.email || ''}</div>
+                          <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{a?.metier}, {a?.users?.phone || a?.users?.email || ''}</div>
                         </div>
                         <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
                           <button className="afrione-action" onClick={() => rejectRequest(req)} style={{ padding: '6px 12px', background: 'rgba(180,35,24,0.08)', border: '1px solid rgba(180,35,24,0.2)', borderRadius: 'var(--r-control)', color: 'var(--danger)', fontSize: '12px', fontWeight: 600, cursor: 'pointer' }}>
@@ -454,7 +443,7 @@ function EntrepriseDashboard() {
                         )}
                       </div>
                       <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>
-                        {artMissions.length} mission{artMissions.length !== 1 ? 's' : ''} · membre depuis {new Date(a.created_at).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })}
+                        {artMissions.length} mission{artMissions.length !== 1 ? 's' : ''}, membre depuis {new Date(a.created_at).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })}
                       </div>
                     </div>
                     {expanded ? <ChevronUp size={16} color="#6b615a" /> : <ChevronDown size={16} color="#6b615a" />}
@@ -654,7 +643,7 @@ function MissionRow({ m, compact = false }: { m: any; compact?: boolean }) {
             {m.quartier && <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{m.quartier}</span>}
           </div>
           <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>
-            Client : {m.users?.name || '—'} · {new Date(m.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+            Client : {m.users?.name || '—'}, {new Date(m.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
@@ -686,7 +675,7 @@ function InviteInfo() {
             Notre équipe effectuera la liaison dans les 24h.
           </p>
           <a href="mailto:support@afrione.ci" className="afrione-gradient-text" style={{ display: 'block', marginTop: '10px', fontSize: '12px', textDecoration: 'none' }}>
-            Contacter le support →
+            Contacter le support
           </a>
         </div>
       )}

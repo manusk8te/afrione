@@ -1,4 +1,5 @@
 'use client'
+import PageHeader from '@/components/layout/PageHeader'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Journey, { type JourneyStep } from '@/components/journey/Journey'
@@ -135,8 +136,8 @@ export default function KYCPage() {
   }
 
   const docConfig = [
-    { id: 'cni_front' as const, label: 'CNI Recto', desc: "Carte Nationale d'Identité — côté face", icon: FileText, required: true },
-    { id: 'cni_back' as const, label: 'CNI Verso', desc: "Carte Nationale d'Identité — côté dos", icon: FileText, required: true },
+    { id: 'cni_front' as const, label: 'Carte d’identité, recto', desc: 'Le côté avec votre photo', icon: FileText, required: true },
+    { id: 'cni_back' as const, label: 'Carte d’identité, verso', desc: 'Le dos de la carte', icon: FileText, required: true },
     { id: 'diplome' as const, label: 'Diplôme / Certificat', desc: 'Attestation de formation ou certificat professionnel', icon: Shield, required: false },
     { id: 'photo' as const, label: 'Photo de profil', desc: 'Photo récente, fond neutre, visage visible', icon: Camera, required: true },
   ]
@@ -147,19 +148,9 @@ export default function KYCPage() {
 
   return (
     <div className="min-h-screen" style={{background:'var(--ui-canvas)'}}>
-      {/* Header bar */}
-      <div style={{background:'#FFFFFF',borderBottom:'1px solid var(--ui-border)',boxShadow:NEU_SMALL}}>
-        <div className="page-container py-4 flex items-center gap-3 max-w-2xl">
-          <Link href="/artisan-space/dashboard" style={{padding:'4px',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',color:'var(--ui-muted)',textDecoration:'none'}}>
-            <ArrowLeft size={18} />
-          </Link>
-          <div>
-            <div className="font-display font-bold" style={{color:'var(--ui-ink)'}}>Vérification d'identité (KYC)</div>
-            <div style={{fontSize:'12px',color: 'var(--ui-muted)'}}>Obligatoire pour recevoir des missions</div>
-          </div>
-          {msg && <span style={{marginLeft:'auto',fontSize:'12px',color: 'var(--ok)',background:'rgba(31,107,58,0.15)',padding:'4px 12px',borderRadius:'var(--r-pill)'}}>{msg}</span>}
-        </div>
-      </div>
+      <PageHeader width="form" title="Vérifier mon identité" back={{ href: '/artisan-space/dashboard', label: 'Mon espace artisan' }}>
+        {msg && <span role="status" className="badge-green">{msg}</span>}
+      </PageHeader>
 
       <div className="pt-8 pb-16 px-4">
         <div className="max-w-2xl mx-auto">
@@ -167,7 +158,7 @@ export default function KYCPage() {
           {/* Suivi guidé : où j'en suis, quoi faire, où cliquer */}
           <div style={{marginBottom:'24px'}}>
             <Journey
-              title="Vérifier votre identité"
+              title="Ce qu’il vous reste à faire"
               intro="C’est obligatoire pour apparaître dans l’annuaire et recevoir des missions. Cela prend environ 5 minutes."
               steps={((): JourneyStep[] => {
                 const missing = docConfig.filter(d => d.required && !hasDoc(d.id)).map(d => d.label)
@@ -252,7 +243,7 @@ export default function KYCPage() {
           <div style={{display:'flex',alignItems:'flex-start',gap:'12px',background:'rgba(31,107,58,0.05)',border:'1px solid rgba(31,107,58,0.2)',borderRadius:'var(--r-control)',padding:'16px',marginBottom:'24px'}}>
             <Shield size={16} style={{color: 'var(--ok)',flexShrink:0,marginTop:'2px'}} />
             <p style={{fontSize:'12px',color:'var(--ui-muted)'}}>
-              Vos documents sont chiffrés et stockés de façon sécurisée. Ils ne sont utilisés qu'à des fins de vérification d'identité conformément au RGPD.
+              Vos documents servent uniquement à vérifier votre identité.
             </p>
           </div>
 

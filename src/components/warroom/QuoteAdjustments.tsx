@@ -135,7 +135,7 @@ export default function QuoteAdjustments({ missionId, role, editable, openDetail
         <h3>{item.label}</h3>
         <p>{item.reason}</p>
         {item.kind !== 'diagnostic' && <div className="warroom-quote-line">
-          <span>{item.kind === 'material' ? `Quantité ${item.quantity} · ${currency(item.amount / item.quantity)} l’unité` : `${item.minutes} min supplémentaires`}</span>
+          <span>{item.kind === 'material' ? `Quantité ${item.quantity}, ${currency(item.amount / item.quantity)} l’unité` : `${item.minutes} min supplémentaires`}</span>
           <strong>+{currency(item.amount)}</strong>
         </div>}
         {isClient && editable && item.status === 'pending' && <div className="warroom-quote-actions">

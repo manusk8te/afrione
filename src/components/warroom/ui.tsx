@@ -54,7 +54,7 @@ export function MissionProgress({
           ) : (
             <>
               <strong>{STEPS[index]}</strong>
-              <span> · étape {index + 1} sur {STEPS.length}</span>
+              <span>, étape {index + 1} sur {STEPS.length}</span>
             </>
           )}
         </span>

@@ -92,18 +92,15 @@ function ArtisansDirectory() {
         <div className="page-container">
 
           {/* Recherche */}
-          <div className="artisans-search" style={{
-            background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '16px', marginBottom: '24px',
-            boxShadow: NEU_SMALL,
-          }}>
+          <div className="artisans-search" style={{ marginBottom: '20px' }}>
             <div style={{ position: 'relative' }}>
               <Search size={18} style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', color: 'var(--ui-muted)' }} />
               <label htmlFor="artisan-search" className="sr-only">Rechercher un artisan par nom</label>
               <input id="artisan-search" className="afrione-field" type="search" value={search} onChange={e => setSearch(e.target.value)}
-                placeholder="Rechercher par nom..."
+                placeholder="Rechercher par nom"
                 style={{
                   width: '100%', paddingLeft: '48px', padding: '10px 14px 10px 48px',
-                  background: 'var(--ui-canvas)', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)',
+                  background: '#fff', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)',
                   fontSize: '15px', color: 'var(--ui-ink)', outline: 'none',
                   fontFamily: "'Inter', sans-serif",
                 }}
@@ -163,19 +160,9 @@ function ArtisansDirectory() {
                     <div className="artisan-directory-card" style={{
                       background: '#FFFFFF', borderRadius: 'var(--r-card)', overflow: 'hidden',
                       border: '1.5px solid var(--ui-border)', cursor: 'pointer',
-                      boxShadow: NEU_SHADOW,
-                      transition: 'all 0.25s',
-                    }}
-                      onMouseEnter={e => {
-                        (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)'
-                        ;(e.currentTarget as HTMLElement).style.boxShadow = NEU_HOVER
-                        ;(e.currentTarget as HTMLElement).style.borderColor = '#cf450d'
-                      }}
-                      onMouseLeave={e => {
-                        (e.currentTarget as HTMLElement).style.transform = 'translateY(0)'
-                        ;(e.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW
-                        ;(e.currentTarget as HTMLElement).style.borderColor = 'var(--ui-border)'
-                      }}>
+                      
+                      
+                    }}>
 
                       {/* Cover photo */}
                       <div className="artisan-directory-cover" style={{ position: 'relative', height: '180px', background: coverPhoto ? 'var(--ui-border)' : 'var(--ui-canvas)' }}>
@@ -188,7 +175,7 @@ function ArtisansDirectory() {
                         )}
                         {/* Badges */}
                         <div style={{ position: 'absolute', top: '12px', right: '12px', display: 'flex', flexDirection: 'column', gap: '6px', alignItems: 'flex-end' }}>
-                          {!a.is_test && <span style={{ fontSize: '12px', color: 'var(--ok)', background: 'rgba(240,255,244,0.95)', border: '1px solid rgba(31,107,58,0.3)', padding: '3px 10px', borderRadius: 'var(--r-pill)', fontWeight: 600 }}>✓ Vérifié</span>}
+                          {!a.is_test && <span style={{ fontSize: '12px', color: 'var(--ok)', background: 'rgba(240,255,244,0.95)', border: '1px solid rgba(31,107,58,0.3)', padding: '3px 10px', borderRadius: 'var(--r-pill)', fontWeight: 600 }}>Vérifié</span>}
                           {!a.is_test && a.is_available && (
                             <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '12px', color: 'var(--ok)', background: 'rgba(240,255,244,0.95)', border: '1px solid rgba(31,107,58,0.3)', padding: '3px 10px', borderRadius: 'var(--r-pill)', fontWeight: 600 }}>
                               <span style={{ width: '6px', height: '6px', background: 'var(--ok)', borderRadius: '50%', display: 'inline-block' }} /> Disponible
@@ -210,9 +197,7 @@ function ArtisansDirectory() {
                         <h3 className="font-display" style={{ fontSize: '17px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '2px' }}>{name}</h3>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', color: 'var(--ui-muted)', marginBottom: '8px' }}>
                           <span className="afrione-gradient-text" style={{ fontWeight: 600 }}>{(() => { const I = METIER_ICON_MAP[a.metier]; return I ? <I size={13} style={{display:'inline',verticalAlign:'middle',marginRight:3}} /> : null })()}{a.metier}</span>
-                          <span>·</span>
-                          <MapPin size={11} />
-                          <span>{a.users?.quartier || 'Abidjan'}</span>
+                          <span>à {a.users?.quartier || 'Abidjan'}</span>
                         </div>
                         {a.entreprises && (
                           <div style={{ marginBottom: '10px' }}>
@@ -233,31 +218,23 @@ function ArtisansDirectory() {
                         {/* Étoiles */}
                         {!a.is_test && <>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '16px' }}>
-                          <div style={{ display: 'flex', gap: '2px' }}>
+                          {rating > 0 && <div style={{ display: 'flex', gap: '2px' }}>
                             {Array.from({ length: 5 }).map((_, i) => (
                               <Star key={i} size={13} style={{ color: i < stars ? '#C9A84C' : 'var(--ui-border)' }} fill={i < stars ? '#C9A84C' : 'none'} />
                             ))}
-                          </div>
-                          <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--ui-ink)' }}>{rating > 0 ? rating.toFixed(1) : '—'}</span>
-                          <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>({a.rating_count || 0} avis)</span>
+                          </div>}
+                          <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--ui-ink)' }}>{rating > 0 ? rating.toFixed(1) : 'Nouveau'}</span>
+                          <span style={{ fontSize: '14px', color: 'var(--ui-muted)' }}>{a.rating_count > 0 ? `${a.rating_count} avis` : ''}</span>
                         </div>
 
                         {/* Stats */}
-                        <div className="artisan-directory-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '8px', marginBottom: '16px' }}>
+                        <p className="artisan-directory-facts">
                           {[
-                            { value: a.mission_count || 0, label: 'Missions' },
-                            { value: `${a.years_experience || 0}ans`, label: 'Exp.' },
-                            { value: `~${a.response_time_min || 30}min`, label: 'Réponse' },
-                          ].map(s => (
-                            <div key={s.label} style={{
-                              background: 'var(--ui-canvas)', borderRadius: 'var(--r-control)', padding: '8px', textAlign: 'center',
-                              border: '1px solid var(--ui-border)',
-                            }}>
-                              <div style={{ fontWeight: 700, fontSize: '13px', color: 'var(--ui-ink)' }}>{s.value}</div>
-                              <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{s.label}</div>
-                            </div>
-                          ))}
-                        </div>
+                            a.mission_count > 0 && `${a.mission_count} mission${a.mission_count > 1 ? 's' : ''}`,
+                            a.years_experience > 0 && `${a.years_experience} an${a.years_experience > 1 ? 's' : ''} d’expérience`,
+                            a.response_time_min > 0 && `répond en ${a.response_time_min} min`,
+                          ].filter(Boolean).join(', ')}
+                        </p>
 
                         </>}
 
@@ -277,9 +254,7 @@ function ArtisansDirectory() {
                           </div>
                         )}
 
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end' }}>
-                          <span className="afrione-gradient-text" style={{ fontSize: '13px', fontWeight: 600 }}>Voir le profil →</span>
-                        </div>
+                        <span style={{ fontSize: '16px', fontWeight: 600, color: 'var(--accent)' }}>{a.tarif_min > 0 ? `Dès ${a.tarif_min.toLocaleString('fr-FR')} FCFA` : 'Voir le profil'}</span>
                       </div>
                     </div>
                   </Link>
