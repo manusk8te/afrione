@@ -127,14 +127,14 @@ export default function HomePage() {
       <Navbar />
 
       {/* ━━━━ HERO — fond orange animé ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="afrione-gradient home-hero" style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
+      <section className="afrione-gradient home-hero" style={{ display: 'flex', flexDirection: 'column' }}>
         <div className="flex-1 flex flex-col page-container">
           <div className="home-hero-content flex-1 flex flex-col items-center justify-center text-center pt-32 pb-10 px-4">
             <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col items-center w-full">
 
               {/* Badge */}
               <motion.div variants={fadeUp}>
-                <div className="home-hero-badge" style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 20px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', marginBottom: '40px' }}>
+                <div className="home-hero-badge" style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 20px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', marginBottom: '22px' }}>
                   <span style={{ ...mono, fontSize: '11px', color: 'rgba(255,255,255,0.9)', letterSpacing: '0.1em' }}>AFRIONE · ABIDJAN</span>
                 </div>
               </motion.div>
@@ -143,12 +143,12 @@ export default function HomePage() {
               <BlurText
                 className="home-hero-title"
                 text="Trouvez le bon artisan au bon prix"
-                style={{ fontSize: 'clamp(44px, 7.5vw, 92px)', lineHeight: 0.88, letterSpacing: '-0.04em', marginBottom: '28px', maxWidth: '16ch', ...syne, fontWeight: 700, color: 'white' }}
+                style={{ fontSize: 'clamp(44px, 6.5vw, 78px)', lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '22px', maxWidth: '16ch', ...syne, fontWeight: 700, color: 'white' }}
               />
 
               {/* Subtitle */}
               <motion.p variants={fadeUp} className="home-hero-subtitle"
-                style={{ ...body, fontSize: '16px', maxWidth: '52ch', color: 'rgba(255,255,255,0.82)', marginBottom: '40px', lineHeight: 1.65 }}>
+                style={{ ...body, fontSize: '16px', maxWidth: '52ch', color: 'rgba(255,255,255,0.82)', marginBottom: '24px', lineHeight: 1.65 }}>
                 Artisans vérifiés KYC, prix transparents, paiement sécurisé via Jèko.
                 Votre chantier, géré de bout en bout à Abidjan.
               </motion.p>
@@ -201,27 +201,27 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━ CAPABILITIES / SERVICES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="home-services-detail" style={{ background: W2, padding: '0 0 96px', position: 'relative', overflow: 'hidden' }}>
+      <section className="home-services-detail" style={{ background: W2, position: 'relative', overflow: 'hidden' }}>
         <div className="page-container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
 
-            <motion.div variants={fadeUp} className="home-editorial-photo" style={{ marginBottom: '48px', marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw', position: 'relative', overflow: 'hidden' }}>
-              <img
-                src="/editorial/accueil-artisan.webp"
-                alt="Une cliente accueille un artisan chez elle à Abidjan"
-                width={1672} height={941} loading="lazy" decoding="async"
-                className="home-editorial-banner"
-              />
-
-            </motion.div>
-
-            <motion.p variants={fadeUp} style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '20px' }}>
-              // Services
-            </motion.p>
-            <motion.h2 variants={fadeUp} className="home-editorial-title"
-              style={{ ...syne, fontWeight: 700, fontSize: 'clamp(48px, 7vw, 86px)', lineHeight: 0.9, letterSpacing: '-0.04em', color: T1, marginBottom: '60px' }}>
-              Tous vos corps<br />de métier.
-            </motion.h2>
+            <div className="home-services-intro">
+              <motion.div variants={fadeUp} className="home-services-heading">
+                <motion.h2 className="home-editorial-title"
+                  style={{ ...syne, fontWeight: 700, letterSpacing: '-0.04em', color: T1 }}>
+                  Tous vos corps de métier.
+                </motion.h2>
+                <p style={{ ...body, color: T2 }}>Choisissez un métier pour trouver les artisans disponibles près de chez vous.</p>
+              </motion.div>
+              <motion.div variants={fadeUp} className="home-editorial-photo">
+                <img
+                  src="/editorial/accueil-artisan-iphone.webp"
+                  alt="Illustration de l’interface mobile AfriOne, devant une scène d’accueil d’un artisan à domicile"
+                  width={1672} height={941} loading="lazy" decoding="async"
+                  className="home-editorial-banner"
+                />
+              </motion.div>
+            </div>
 
             <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5">
               {SERVICES.map(({ label, metier, photo, position }) => (
