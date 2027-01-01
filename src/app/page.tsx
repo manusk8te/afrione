@@ -129,8 +129,8 @@ export default function HomePage() {
       {/* ━━━━ HERO — fond orange animé ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="afrione-gradient home-hero" style={{ display: 'flex', flexDirection: 'column' }}>
         <div className="flex-1 flex flex-col page-container">
-          <div className="home-hero-content flex-1 flex flex-col items-center justify-center text-center pt-32 pb-10 px-4">
-            <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col items-center w-full">
+          <div className="home-hero-content home-hero-split">
+            <motion.div variants={stagger} initial="hidden" animate="show" className="home-hero-copy">
 
               {/* Badge */}
               <motion.div variants={fadeUp}>
@@ -140,11 +140,9 @@ export default function HomePage() {
               </motion.div>
 
               {/* Headline */}
-              <BlurText
-                className="home-hero-title"
-                text="Trouvez le bon artisan au bon prix"
-                style={{ fontSize: 'clamp(44px, 6.5vw, 78px)', lineHeight: 0.98, letterSpacing: '-0.04em', marginBottom: '22px', maxWidth: '16ch', ...syne, fontWeight: 700, color: 'white' }}
-              />
+              <h1 className="home-hero-title home-hero-split-title" style={{ ...syne, fontWeight: 700, color: 'white' }}>
+                Trouvez le bon artisan au bon prix
+              </h1>
 
               {/* Subtitle */}
               <motion.p variants={fadeUp} className="home-hero-subtitle"
@@ -163,6 +161,10 @@ export default function HomePage() {
               </motion.div>
 
             </motion.div>
+            <figure className="home-hero-visual">
+              <img src="/editorial/accueil-diagnostic-vocal.webp" alt="Illustration du concept de diagnostic vocal AfriOne, devant une scène d’accueil à domicile" width={1439} height={810} fetchPriority="high" decoding="async" />
+              <figcaption className="home-hero-visual-caption">Illustration du parcours vocal envisagé</figcaption>
+            </figure>
           </div>
 
           {/* Bottom strip — trust + service chips */}
@@ -205,21 +207,13 @@ export default function HomePage() {
         <div className="page-container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
 
-            <div className="home-services-intro">
+            <div className="home-services-intro home-services-intro-simple">
               <motion.div variants={fadeUp} className="home-services-heading">
                 <motion.h2 className="home-editorial-title"
                   style={{ ...syne, fontWeight: 700, letterSpacing: '-0.04em', color: T1 }}>
                   Tous vos corps de métier.
                 </motion.h2>
                 <p style={{ ...body, color: T2 }}>Choisissez un métier pour trouver les artisans disponibles près de chez vous.</p>
-              </motion.div>
-              <motion.div variants={fadeUp} className="home-editorial-photo">
-                <img
-                  src="/editorial/accueil-artisan-iphone.webp"
-                  alt="Illustration de l’interface mobile AfriOne, devant une scène d’accueil d’un artisan à domicile"
-                  width={1672} height={941} loading="lazy" decoding="async"
-                  className="home-editorial-banner"
-                />
               </motion.div>
             </div>
 
