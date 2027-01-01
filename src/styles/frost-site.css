@@ -408,3 +408,14 @@
   .afrione-home .home-trade-card__label { font-size: clamp(11px, 3vw, 13px); }
   .afrione-home .home-hero-trust { margin-top: 0; }
 }
+
+/* Restore the immersive welcome from AfriOne's original homepage. */
+.afrione-home .home-hero { min-height: 100svh; }
+.afrione-home .home-hero .page-container { flex: 1 1 auto; }
+.afrione-home .home-hero-content { flex: 1 1 auto; padding-top: clamp(110px, 13vh, 156px); padding-bottom: 48px; }
+.afrione-home .home-hero-bottom { padding-bottom: 32px; }
+@media (max-width: 640px) {
+  .afrione-home .home-hero { min-height: min(100svh, 760px) !important; }
+  .afrione-home .home-hero-content { padding: calc(90px + env(safe-area-inset-top)) 12px 30px; }
+  .afrione-home .home-hero-title { font-size: clamp(40px, 10vw, 56px) !important; max-width: 14ch !important; }
+}

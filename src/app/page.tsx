@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import Navbar from '@/components/layout/Navbar'
 import Brand from '@/components/brand/Brand'
 import TradeCard from '@/components/home/TradeCard'
@@ -17,15 +17,16 @@ import { supabase } from '@/lib/supabase'
 function BlurText({ text, className, style }: { text: string; className?: string; style?: React.CSSProperties }) {
   const ref    = useRef<HTMLHeadingElement>(null)
   const inView = useInView(ref, { once: true, margin: '-10% 0px' })
+  const reduce = useReducedMotion()
   return (
     <h1 ref={ref} className={className} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', rowGap: '0.1em', ...style }}>
       {text.split(' ').map((word, i) => (
         <motion.span
           key={i}
           style={{ display: 'inline-block', marginRight: '0.28em' }}
-          initial={{ filter: 'blur(10px)', opacity: 0, y: 50 }}
-          animate={inView ? { filter: ['blur(10px)', 'blur(5px)', 'blur(0px)'], opacity: [0, 0.5, 1], y: [50, -5, 0] } : {}}
-          transition={{ duration: 0.7, times: [0, 0.5, 1], ease: 'easeOut', delay: i * 0.1 }}
+          initial={reduce ? false : { filter: 'blur(10px)', opacity: 0, y: 50 }}
+          animate={reduce ? { filter: 'blur(0px)', opacity: 1, y: 0 } : inView ? { filter: ['blur(10px)', 'blur(5px)', 'blur(0px)'], opacity: [0, 0.5, 1], y: [50, -5, 0] } : {}}
+          transition={reduce ? { duration: 0 } : { duration: 0.7, times: [0, 0.5, 1], ease: 'easeOut', delay: i * 0.1 }}
         >
           {word}
         </motion.span>
@@ -127,26 +128,28 @@ export default function HomePage() {
       <Navbar />
 
       {/* ━━━━ HERO — fond orange animé ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="afrione-gradient home-hero" style={{ display: 'flex', flexDirection: 'column' }}>
+      <section className="afrione-gradient home-hero" style={{ minHeight: '100svh', display: 'flex', flexDirection: 'column' }}>
         <div className="flex-1 flex flex-col page-container">
-          <div className="home-hero-content home-hero-centered">
-            <motion.div variants={stagger} initial="hidden" animate="show" className="home-hero-copy">
+          <div className="home-hero-content flex-1 flex flex-col items-center justify-center text-center pt-32 pb-10 px-4">
+            <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col items-center w-full">
 
               {/* Badge */}
               <motion.div variants={fadeUp}>
-                <div className="home-hero-badge" style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 20px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', marginBottom: '22px' }}>
+                <div className="home-hero-badge" style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 20px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', marginBottom: '40px' }}>
                   <span style={{ ...mono, fontSize: '11px', color: 'rgba(255,255,255,0.9)', letterSpacing: '0.1em' }}>AFRIONE · ABIDJAN</span>
                 </div>
               </motion.div>
 
               {/* Headline */}
-              <h1 className="home-hero-title home-hero-centered-title" style={{ ...syne, fontWeight: 700, color: 'white' }}>
-                Trouvez le bon artisan au bon prix
-              </h1>
+              <BlurText
+                className="home-hero-title"
+                text="Trouvez le bon artisan au bon prix"
+                style={{ fontSize: 'clamp(44px, 7.5vw, 92px)', lineHeight: 0.96, letterSpacing: '-0.04em', marginBottom: '28px', maxWidth: '16ch', ...syne, fontWeight: 700, color: 'white' }}
+              />
 
               {/* Subtitle */}
               <motion.p variants={fadeUp} className="home-hero-subtitle"
-                style={{ ...body, fontSize: '16px', maxWidth: '52ch', color: 'rgba(255,255,255,0.82)', marginBottom: '24px', lineHeight: 1.65 }}>
+                style={{ ...body, fontSize: '16px', maxWidth: '52ch', color: 'rgba(255,255,255,0.82)', marginBottom: '40px', lineHeight: 1.65 }}>
                 Artisans vérifiés KYC, prix transparents, paiement sécurisé via Jèko.
                 Votre chantier, géré de bout en bout à Abidjan.
               </motion.p>
