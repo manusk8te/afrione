@@ -1,7 +1,7 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import Navbar from '@/components/layout/Navbar'
 import Brand from '@/components/brand/Brand'
 import TradeCard from '@/components/home/TradeCard'
@@ -17,15 +17,16 @@ import { supabase } from '@/lib/supabase'
 function BlurText({ text, className, style }: { text: string; className?: string; style?: React.CSSProperties }) {
   const ref    = useRef<HTMLHeadingElement>(null)
   const inView = useInView(ref, { once: true, margin: '-10% 0px' })
+  const reduce = useReducedMotion()
   return (
     <h1 ref={ref} className={className} style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', rowGap: '0.1em', ...style }}>
       {text.split(' ').map((word, i) => (
         <motion.span
           key={i}
           style={{ display: 'inline-block', marginRight: '0.28em' }}
-          initial={{ filter: 'blur(10px)', opacity: 0, y: 50 }}
-          animate={inView ? { filter: ['blur(10px)', 'blur(5px)', 'blur(0px)'], opacity: [0, 0.5, 1], y: [50, -5, 0] } : {}}
-          transition={{ duration: 0.7, times: [0, 0.5, 1], ease: 'easeOut', delay: i * 0.1 }}
+          initial={reduce ? false : { filter: 'blur(10px)', opacity: 0, y: 50 }}
+          animate={reduce ? { filter: 'blur(0px)', opacity: 1, y: 0 } : inView ? { filter: ['blur(10px)', 'blur(5px)', 'blur(0px)'], opacity: [0, 0.5, 1], y: [50, -5, 0] } : {}}
+          transition={reduce ? { duration: 0 } : { duration: 0.7, times: [0, 0.5, 1], ease: 'easeOut', delay: i * 0.1 }}
         >
           {word}
         </motion.span>
@@ -36,14 +37,14 @@ function BlurText({ text, className, style }: { text: string; className?: string
 
 /* ─── Static data ─────────────────────────────────────────────────────────── */
 const SERVICES = [
-  { Icon: Droplets,   label: 'Plomberie',     metier: 'Plomberie',     photo: '/metier-plomberie.jpg',     position: '62% 78%', tone: 'contrast(1.04) saturate(0.88) sepia(0.04)' },
-  { Icon: Zap,        label: 'Électricité',   metier: 'Électricité',   photo: '/metier-electricite.jpg',   position: '64% 72%', tone: 'contrast(1.08) saturate(0.82) hue-rotate(-4deg)' },
-  { Icon: Hammer,     label: 'Maçonnerie',    metier: 'Maçonnerie',    photo: '/metier-maconnerie.jpg',    position: '66% 76%', tone: 'contrast(1.03) saturate(0.72) sepia(0.09)' },
-  { Icon: Paintbrush, label: 'Peinture',      metier: 'Peinture',      photo: '/metier-peinture.jpg',      position: '72% 73%', tone: 'contrast(1.02) saturate(0.78) brightness(1.03)' },
-  { Icon: Ruler,      label: 'Menuiserie',    metier: 'Menuiserie',    photo: '/metier-menuiserie.jpg',    position: '68% 77%', tone: 'contrast(1.06) saturate(0.86) sepia(0.06)' },
-  { Icon: Wind,       label: 'Climatisation', metier: 'Climatisation', photo: '/metier-climatisation.jpg', position: '73% 73%', tone: 'contrast(1.07) saturate(0.75) hue-rotate(4deg)' },
-  { Icon: Lock,       label: 'Serrurerie',    metier: 'Serrurerie',    photo: '/metier-serrurerie.jpg',    position: '70% 74%', tone: 'contrast(1.08) saturate(0.8)' },
-  { Icon: LayoutGrid, label: 'Carrelage',     metier: 'Carrelage',     photo: '/metier-carrelage.jpg',     position: '62% 80%', tone: 'contrast(1.04) saturate(0.68) sepia(0.05)' },
+  { Icon: Droplets,   label: 'Plomberie',     metier: 'Plomberie',     photo: '/editorial/metier-plomberie-2027.webp', position: '50% 50%' },
+  { Icon: Zap,        label: 'Électricité',   metier: 'Électricité',   photo: '/editorial/metier-electricite-2027.webp', position: '50% 50%' },
+  { Icon: Hammer,     label: 'Maçonnerie',    metier: 'Maçonnerie',    photo: '/editorial/metier-maconnerie-2027.webp', position: '50% 50%' },
+  { Icon: Paintbrush, label: 'Peinture',      metier: 'Peinture',      photo: '/editorial/metier-peinture-2027.webp', position: '50% 50%' },
+  { Icon: Ruler,      label: 'Menuiserie',    metier: 'Menuiserie',    photo: '/editorial/metier-menuiserie-2027.webp', position: '50% 50%' },
+  { Icon: Wind,       label: 'Climatisation', metier: 'Climatisation', photo: '/editorial/metier-climatisation-2027.webp', position: '50% 50%' },
+  { Icon: Lock,       label: 'Serrurerie',    metier: 'Serrurerie',    photo: '/editorial/metier-serrurerie-2027.webp', position: '50% 50%' },
+  { Icon: LayoutGrid, label: 'Carrelage',     metier: 'Carrelage',     photo: '/editorial/metier-carrelage-2027.webp', position: '50% 50%' },
 ]
 
 const METIER_ICON_MAP: Record<string, React.ElementType> = {
@@ -53,25 +54,25 @@ const METIER_ICON_MAP: Record<string, React.ElementType> = {
 }
 
 const STEPS = [
-  { num: '01', title: 'Décrivez votre besoin',  desc: "L'IA analyse votre problème et estime le prix en quelques secondes.", Icon: Cpu        },
-  { num: '02', title: 'Choisissez un artisan',  desc: 'Profils sélectionnés selon votre quartier et votre budget.',           Icon: Users      },
-  { num: '03', title: 'Confirmez & payez',       desc: "Réglez votre intervention sur la page sécurisée de Jèko.",       Icon: CreditCard },
-  { num: '04', title: 'Mission validée',         desc: "Validez la photo de fin de chantier et notez l'artisan.",             Icon: Camera     },
+  { num: '01', title: 'Décrivez votre besoin',  desc: "Indiquez le problème et votre commune.", Icon: Cpu        },
+  { num: '02', title: 'Choisissez un artisan',  desc: 'Comparez les profils adaptés à votre besoin.',           Icon: Users      },
+  { num: '03', title: 'Confirmez & payez',       desc: "Validez votre devis et payez via Jèko.",       Icon: CreditCard },
+  { num: '04', title: 'Mission validée',         desc: "Confirmez l’intervention et notez l’artisan.",             Icon: Camera     },
 ]
 
 const FAQ_ITEMS = [
   { q: "Comment les artisans sont-ils vérifiés ?",   a: "Chaque artisan passe une vérification d'identité et de compétences avant d'être admis. Nous contrôlons leurs documents, leurs qualifications et vérifions leurs antécédents professionnels." },
   { q: "Comment fonctionne le paiement ?",           a: "Une fois le devis confirmé, le bouton Payer avec Jèko ouvre le checkout Jèko. Le statut du paiement apparaît ensuite dans votre mission." },
-  { q: "Combien de temps pour trouver un artisan ?", a: "En général moins de 30 minutes après votre demande. Un artisan qualifié de votre quartier vous contacte directement par téléphone ou via l'application." },
-  { q: "Que faire si je ne suis pas satisfait ?",    a: "Chaque mission est notée. Si la prestation ne correspond pas, notre équipe intervient sous 24h pour trouver une solution ou procéder au remboursement." },
+  { q: "Combien de temps pour trouver un artisan ?", a: "Le délai varie selon le métier, la commune et les disponibilités des artisans." },
+  { q: "Que faire si je ne suis pas satisfait ?",    a: "Si la prestation ne correspond pas, ouvrez la mission et utilisez l’action permettant de signaler un problème. Le remboursement éventuel dépend de la résolution du litige." },
   { q: "Dans quels quartiers êtes-vous disponibles ?", a: "Nous couvrons Cocody, Plateau, Marcory, Yopougon, Adjamé, Abobo, Treichville et leurs environs. La couverture s'étend régulièrement." },
 ]
 
 const TRUST_PILLARS = [
   { Icon: Shield,     title: 'Artisans vérifiés KYC', desc: "Chaque artisan passe une vérification d'identité et de compétence avant d'être admis sur la plateforme.",          stat: '100% contrôlés',   color: '#2B6B3E' },
   { Icon: CreditCard, title: 'Paiement Jèko',          desc: "Le paiement passe par Jèko. Vous retrouvez sa confirmation dans votre mission.",                               stat: 'Confirmation en ligne', color: '#E85D26' },
-  { Icon: Star,       title: 'Qualité garantie',       desc: 'Chaque mission est notée. Les artisans sous 3/5 sont automatiquement suspendus de la plateforme.',                stat: '4.8 en moyenne',  color: '#C9A84C' },
-  { Icon: Clock,      title: 'Réponse en 30 min',      desc: 'Un artisan qualifié de votre quartier vous contacte en moins de 30 minutes après votre demande.',                 stat: 'Rapide et local',  color: '#C8B49A' },
+  { Icon: Star,       title: 'Qualité garantie',       desc: 'Les avis disponibles permettent de comparer les profils avant de choisir.',                stat: 'Avis des clients',  color: '#C9A84C' },
+  { Icon: Clock,      title: 'Mise en relation locale',      desc: 'Consultez les disponibilités et échangez avec les artisans de votre zone.',                 stat: 'Rapide et local',  color: '#C8B49A' },
 ]
 
 /* ─── Animation variants ──────────────────────────────────────────────────── */
@@ -96,34 +97,16 @@ const NEU_SMALL     = 'var(--ui-shadow-soft)'
 /* ─── Page ────────────────────────────────────────────────────────────────── */
 export default function HomePage() {
   const [faqOpen,         setFaqOpen]         = useState<number | null>(0)
-  const [stats,           setStats]           = useState({ artisans: 500, missions: 2400, rating: 4.8, satisfaction: 98 })
   const [topArtisans,     setTopArtisans]     = useState<any[]>([])
   const [topEntreprises,  setTopEntreprises]  = useState<any[]>([])
   const [loadingArtisans, setLoadingArtisans] = useState(true)
 
   useEffect(() => {
-    const fetchStats = async () => {
-      const [
-        { count: artisanCount },
-        { count: missionCount },
-        { data: ratingsData },
-      ] = await Promise.all([
-        supabase.from('artisan_pros').select('id', { count: 'exact', head: true }).eq('kyc_status', 'approved'),
-        supabase.from('missions').select('id',      { count: 'exact', head: true }).eq('status',     'completed'),
-        supabase.from('artisan_pros').select('rating_avg').eq('kyc_status', 'approved').not('rating_avg', 'is', null),
-      ])
-      const ratings = ratingsData?.map((a: any) => a.rating_avg).filter(Boolean) || []
-      const avgRating = ratings.length
-        ? Math.round((ratings.reduce((a: number, b: number) => a + b, 0) / ratings.length) * 10) / 10
-        : 4.8
-      setStats({ artisans: Math.max(artisanCount || 0, 500), missions: Math.max(missionCount || 0, 2400), rating: avgRating || 4.8, satisfaction: 98 })
-    }
-
     const fetchArtisans = async () => {
       const [artisanRes, entrepriseRes] = await Promise.all([
         supabase.from('artisan_pros')
           .select('id, metier, tarif_min, tarif_max, rating_avg, mission_count, users!artisan_pros_user_id_fkey(name, quartier, avatar_url)')
-          .eq('kyc_status', 'approved').order('rating_avg', { ascending: false }).limit(3),
+          .eq('kyc_status', 'approved').eq('is_test', false).order('rating_avg', { ascending: false }).limit(3),
         supabase.from('entreprises')
           .select('id, name, description, banner_url, secteurs, artisan_pros(id)')
           .eq('kyc_status', 'approved').eq('is_active', true).order('created_at', { ascending: false }).limit(3),
@@ -133,16 +116,8 @@ export default function HomePage() {
       setLoadingArtisans(false)
     }
 
-    fetchStats()
     fetchArtisans()
   }, [])
-
-  const STATS_DISPLAY = [
-    { value: `${stats.artisans}+`,                  label: 'Artisans vérifiés' },
-    { value: `${stats.rating}`,                    label: 'Note moyenne'       },
-    { value: `${stats.missions.toLocaleString()}+`, label: 'Missions réalisées' },
-    { value: `${stats.satisfaction}%`,              label: 'Clients satisfaits' },
-  ]
 
   const mono = { fontFamily: "'Tahoma', sans-serif" } as const
   const syne = { fontFamily: "'Satoshi', sans-serif" }      as const
@@ -153,7 +128,7 @@ export default function HomePage() {
       <Navbar />
 
       {/* ━━━━ HERO — fond orange animé ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="afrione-gradient home-hero" style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
+      <section className="afrione-gradient home-hero" style={{ minHeight: '100svh', display: 'flex', flexDirection: 'column' }}>
         <div className="flex-1 flex flex-col page-container">
           <div className="home-hero-content flex-1 flex flex-col items-center justify-center text-center pt-32 pb-10 px-4">
             <motion.div variants={stagger} initial="hidden" animate="show" className="flex flex-col items-center w-full">
@@ -161,7 +136,7 @@ export default function HomePage() {
               {/* Badge */}
               <motion.div variants={fadeUp}>
                 <div className="home-hero-badge" style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 20px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', marginBottom: '40px' }}>
-                  <span style={{ ...mono, fontSize: '11px', color: 'rgba(255,255,255,0.9)', letterSpacing: '0.1em' }}>PLATEFORME #1 · ABIDJAN</span>
+                  <span style={{ ...mono, fontSize: '11px', color: 'rgba(255,255,255,0.9)', letterSpacing: '0.1em' }}>AFRIONE · ABIDJAN</span>
                 </div>
               </motion.div>
 
@@ -169,7 +144,7 @@ export default function HomePage() {
               <BlurText
                 className="home-hero-title"
                 text="Trouvez le bon artisan au bon prix"
-                style={{ fontSize: 'clamp(44px, 7.5vw, 92px)', lineHeight: 0.88, letterSpacing: '-0.04em', marginBottom: '28px', maxWidth: '16ch', ...syne, fontWeight: 700, color: 'white' }}
+                style={{ fontSize: 'clamp(44px, 7.5vw, 92px)', lineHeight: 0.96, letterSpacing: '-0.04em', marginBottom: '28px', maxWidth: '16ch', ...syne, fontWeight: 700, color: 'white' }}
               />
 
               {/* Subtitle */}
@@ -198,7 +173,7 @@ export default function HomePage() {
               <motion.div variants={fadeIn} className="home-hero-trust flex flex-wrap gap-5 justify-center mb-6">
                 {[
                   { Icon: Shield,      text: 'Artisans vérifiés KYC' },
-                  { Icon: Zap,         text: 'Réponse en 30 min'     },
+                  { Icon: Zap,         text: 'Mise en relation locale'     },
                   { Icon: CheckCircle, text: 'Paiement sécurisé Jèko' },
                 ].map(({ Icon, text }) => (
                   <div key={text} className="flex items-center gap-2">
@@ -208,45 +183,24 @@ export default function HomePage() {
                 ))}
               </motion.div>
 
-              <motion.div variants={fadeIn} className="home-hero-trades">
-                <p style={{ ...mono, fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '12px' }}>
-                  Accès direct
-                </p>
-                <div className="home-trade-links">
-                  {SERVICES.map(({ Icon, label, metier }) => (
-                    <Link className="home-trade-link" key={metier} href={`/artisans?metier=${encodeURIComponent(metier)}`}>
-                      <Icon size={16} aria-hidden="true" />
-                      <span>{label}</span>
-                    </Link>
-                  ))}
-                </div>
-              </motion.div>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* ━━━━ CAPABILITIES / SERVICES ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="home-services-detail" style={{ background: W2, padding: '0 0 96px', position: 'relative', overflow: 'hidden' }}>
+      <section className="home-services-detail" style={{ background: W2, position: 'relative', overflow: 'hidden' }}>
         <div className="page-container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
 
-            <motion.div variants={fadeUp} style={{ marginBottom: '48px', marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw', position: 'relative', overflow: 'hidden' }}>
-              <img
-                src="/afrione-services-4k.jpg"
-                alt="Un client accueille un artisan, à côté d’un téléphone affichant l’accueil AfriOne"
-                style={{ width: '100%', display: 'block' }}
-              />
-
-            </motion.div>
-
-            <motion.p variants={fadeUp} style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '20px' }}>
-              // Services
-            </motion.p>
-            <motion.h2 variants={fadeUp}
-              style={{ ...syne, fontWeight: 700, fontSize: 'clamp(48px, 7vw, 86px)', lineHeight: 0.9, letterSpacing: '-0.04em', color: T1, marginBottom: '60px' }}>
-              Tous vos corps<br />de métier.
-            </motion.h2>
+            <div className="home-services-intro home-services-intro-simple">
+              <motion.div variants={fadeUp} className="home-services-heading">
+                <motion.h2 className="home-editorial-title"
+                  style={{ ...syne, fontWeight: 700, letterSpacing: '-0.04em', color: T1 }}>
+                  Tous vos corps de métier.
+                </motion.h2>
+              </motion.div>
+            </div>
 
             <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5">
               {SERVICES.map(({ label, metier, photo, position }, i) => (
@@ -266,65 +220,49 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━ HOW IT WORKS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section style={{ background: W, padding: '80px 16px' }}>
+      <section className="home-how-section" aria-labelledby="home-how-title">
         <div className="page-container">
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr_0.85fr] gap-12 items-start">
-
-            <div>
-              <span style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em' }}>COMMENT ÇA MARCHE</span>
-              <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(28px, 3.5vw, 42px)', lineHeight: 1.05, color: T1, marginTop: '12px', marginBottom: '16px' }}>
+          <div className="home-how-intro-layout">
+            <div className="home-how-content">
+              <p className="home-how-kicker">Comment ça marche</p>
+              <h2 id="home-how-title" className="home-how-title" style={{ ...syne, fontWeight: 700 }}>
                 Simple.<br />Rapide.<br />Sécurisé.
               </h2>
-              <p style={{ ...body, fontSize: '14px', color: T2, lineHeight: 1.7, maxWidth: '38ch' }}>
-                De la description du problème à la validation finale, tout se passe sur AfriOne.
-                Transparent, à chaque étape.
+              <p className="home-how-intro" style={{ ...body }}>
+                Suivez votre intervention, de la demande à la validation.
               </p>
-              <Link href="/diagnostic" className="btn-primary"
-                style={{ ...syne, marginTop: '32px', fontSize: '14px', fontWeight: 700, textDecoration: 'none', cursor: 'pointer', borderRadius: '12px' }}>
-                Essayer maintenant <ArrowRight size={15} />
+              <Link href="/diagnostic" className="btn-primary home-how-cta">
+                Décrire mon besoin <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
-
-            <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}
-              className="flex flex-col gap-4">
-              {STEPS.map((step) => {
-                const { Icon } = step
-                return (
-                  <motion.div key={step.num} variants={fadeUp}
-                    style={{ background: W, borderRadius: '24px', padding: '22px 26px', display: 'flex', gap: '20px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out' }}
-                    onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-1px)' }}
-                    onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
-                    <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', paddingTop: '2px' }}>
-                      <div style={{ width: '52px', height: '52px', borderRadius: '16px', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <div className="afrione-gradient" style={{ width: '38px', height: '38px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <Icon size={19} color="white" />
-                        </div>
-                      </div>
-                      <span style={{ ...mono, fontSize: '9px', color: 'rgba(232,93,38,0.55)', letterSpacing: '0.05em' }}>{step.num}</span>
-                    </div>
-                    <div style={{ paddingTop: '4px' }}>
-                      <h3 style={{ ...syne, fontWeight: 700, fontSize: '16px', color: T1, marginBottom: '6px' }}>{step.title}</h3>
-                      <p style={{ ...body, fontSize: '13px', color: T2, lineHeight: 1.65 }}>{step.desc}</p>
-                    </div>
-                  </motion.div>
-                )
-              })}
-            </motion.div>
-
-            {/* Photo présentation */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}
-              className="hidden md:block"
-              style={{ borderRadius: '24px', overflow: 'hidden', position: 'sticky', top: '96px' }}>
-              <img src="/afrione-comment-ca-marche-4k.jpg" alt="Un électricien à côté d’un téléphone affichant le Centre d’aide AfriOne" style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
-            </motion.div>
-
+            <figure className="home-how-photo-panel">
+              <img src="/editorial/intervention.webp" alt="Un professionnel échange avec son client à domicile" width={1122} height={1402} loading="lazy" decoding="async" />
+            </figure>
           </div>
+          <ol className="home-how-step-grid">
+            {STEPS.map((step) => {
+              const { Icon } = step
+              return (
+                <li key={step.num} className="home-how-step">
+                  <span className="home-how-icon"><Icon size={20} aria-hidden="true" /></span>
+                  <div>
+                    <h3 style={{ ...syne, fontWeight: 700 }}>{step.title}</h3>
+                    <p style={{ ...body }}>{step.desc}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
         </div>
       </section>
 
       {/* ━━━━ TOP ARTISANS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section style={{ background: W2, padding: '80px 16px' }}>
+      <section className="home-featured-section" style={{ background: W2 }}>
         <div className="page-container">
+          <figure className="home-featured-visual">
+            <img src="/editorial/accueil-diagnostic-vocal-original.webp" alt="Illustration du concept de diagnostic vocal AfriOne, avec un artisan reçu à domicile" width={1440} height={810} loading="lazy" decoding="async" />
+            <figcaption>Aperçu du parcours vocal envisagé</figcaption>
+          </figure>
           <div className="flex items-end justify-between mb-10">
             <div>
               <span style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em' }}>ARTISANS EN VEDETTE</span>
@@ -716,12 +654,10 @@ export default function HomePage() {
             </div>
 
             <div>
-              <h4 style={{ ...syne, fontWeight: 700, fontSize: '13px', color: T1, marginBottom: '16px', letterSpacing: '-0.01em' }}>Légal</h4>
+              <h4 style={{ ...syne, fontWeight: 700, fontSize: '13px', color: T1, marginBottom: '16px', letterSpacing: '-0.01em' }}>Aide</h4>
               <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {[
-                  { href: '/aide', label: 'CGU'             },
-                  { href: '/aide', label: 'Confidentialité' },
-                  { href: '/aide', label: 'Contact'         },
+                  { href: '/aide', label: 'Aide et contact' },
                 ].map(({ href, label }) => (
                   <li key={label}>
                     <Link href={href}

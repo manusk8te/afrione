@@ -28,7 +28,7 @@ export default function KYCPage() {
   useEffect(() => {
     const init = async () => {
       const { data: { session } } = await supabase.auth.getSession()
-      if (!session) { router.push('/auth'); return }
+      if (!session) { router.push('/auth?redirect=' + encodeURIComponent(window.location.pathname + window.location.search)); return }
 
       const { data: artisanData } = await supabase
         .from('artisan_pros')

@@ -168,6 +168,9 @@ export default function WarRoomPage() {
   const [cancelling, setCancelling]               = useState(false)
 
   const bottomRef = useRef<HTMLDivElement>(null)
+  const nearBottom = useRef(true)
+  const sendingRef = useRef(false)
+  const retryMessage = useRef<{id:string; text:string; missionId:string} | null>(null)
   // L'abonnement Realtime est créé une seule fois (dép. [missionId]) : il ne
   // peut pas lire l'état `user`, qui n'est renseigné qu'après. Ce ref le lui
   // donne sans le recréer à chaque rendu.
@@ -246,7 +249,7 @@ export default function WarRoomPage() {
   useEffect(() => {
     const init = async () => {
       const { data: { session } } = await supabase.auth.getSession()
-      if (!session) { router.push('/auth'); return }
+      if (!session) { router.push('/auth?redirect=' + encodeURIComponent('/warroom/' + missionId)); return }
       setUser(session.user)
       userIdRef.current = session.user.id
 
@@ -360,12 +363,12 @@ export default function WarRoomPage() {
             // Le message d'ouverture est écrit du point de vue du client
             // (« Bonjour {artisan}, … ») : il ne se prérédige que pour le
             // client RÉEL de cette mission, jamais pour un rôle déduit.
-            if (mr === 'client') {
+            if (mr === 'client' && msgs && !msgs.some(m => m.type === 'text')) {
               const artName = diagJson.participants?.artisan?.name || missionData?.artisan_pros?.users?.name || 'Artisan'
               const greeting = diag.ai_summary
                 ? `Bonjour ${artName}, ${diag.ai_summary.charAt(0).toLowerCase()}${diag.ai_summary.slice(1)}`
                 : `Bonjour ${artName}, je vous contacte pour une intervention.`
-              setInput(greeting)
+              setInput(previous => previous || greeting)
               setPrefillMsg(greeting)
             }
             // Prix AfriOne chargé dès l'ouverture, plus seulement à l'ouverture
@@ -525,7 +528,7 @@ export default function WarRoomPage() {
     }
   }, [missionId])
 
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages.length])
+  useEffect(() => { if (nearBottom.current) bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [messages.length])
 
   const standardDiscussion = mission?.mode !== 'urgent'
   const needsAcceptance = role === 'artisan' && mission?.status === 'negotiation' && !mission.provider_accepted_at
@@ -539,32 +542,39 @@ export default function WarRoomPage() {
   // Envoyer message texte
   const send = async () => {
     if (loading) { toast.error('Chargement en cours — attendez.'); return }
-    if (!input.trim() || !user || sendStatus !== 'idle') return
+    if (!input.trim() || !user || sendStatus !== 'idle' || sendingRef.current) return
     if (!discussionEnabled) { toast.error('Cette mission est en mode sans discussion libre.'); return }
     if (!guard('send_message')) return
     const text = input.trim()
+    if (retryMessage.current?.text !== text || retryMessage.current?.missionId !== missionId) {
+      retryMessage.current = { id: crypto.randomUUID(), text, missionId }
+    }
+    const messageId = retryMessage.current.id
+    sendingRef.current = true
+    nearBottom.current = true
     setInput('')
     setSendStatus('sending')
     let inserted: any
     try {
       const response = await clientApi('/api/warroom/messages', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ mission_id: missionId, text }),
+        body: JSON.stringify({ mission_id: missionId, text, message_id: messageId }),
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || 'Message non envoyé')
       inserted = result.message
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Message non envoyé')
-      setInput(previous => previous || text); setSendStatus('idle'); return
+      setInput(previous => previous ? text + '\n' + previous : text); setSendStatus('idle'); sendingRef.current = false; return
     }
     // Affichage optimiste — ne pas dépendre uniquement du Realtime pour voir
     // son propre message (déco WS, onglet en arrière-plan, latence de
     // réplication) : le message était bien enregistré mais jamais rendu, ce
     // qui donnait l'impression que l'envoi ne marchait pas.
     if (inserted) setMessages(prev => prev.some(m => m.id === inserted.id) ? prev : [...prev, inserted])
+    retryMessage.current = null
     setSendStatus('sent')
-    setTimeout(() => setSendStatus('idle'), 1100)
+    setTimeout(() => { setSendStatus('idle'); sendingRef.current = false }, 1100)
     const rid = getRecipientId(mission, user.id)
     if (rid) notifyOther(text, rid)
 
@@ -1830,7 +1840,7 @@ export default function WarRoomPage() {
 
       </div>
 
-      <div className="afrione-conversation-thread" aria-label="Messages de la mission">
+      <div className="afrione-conversation-thread" aria-label="Messages de la mission" onScroll={e => { const el=e.currentTarget; nearBottom.current=el.scrollHeight-el.scrollTop-el.clientHeight<120 }}>
         <div style={{maxWidth:'672px',margin:'0 auto',display:'flex',flexDirection:'column',gap:'10px'}}>
           {!loading && standardDiscussion && !isCancelled && (
             <div className="wr-task-context">
@@ -2767,7 +2777,7 @@ export default function WarRoomPage() {
                 ? "Cette mission a été annulée. Elle ne compte pas dans tes statistiques."
                 : role === 'admin'
                 ? "Mission annulée — vue administrateur, aucune action disponible."
-                : "Cette mission a été annulée et tu es remboursé intégralement. Tu peux en relancer une quand tu veux."}
+                : "Cette mission a été annulée. Si un paiement a été effectué, vérifiez son statut avant de relancer une demande."}
             </p>
             {/* role-display: lien de navigation vers une nouvelle demande,
                 aucune action sur cette mission annulée. */}

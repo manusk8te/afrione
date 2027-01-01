@@ -51,7 +51,7 @@ export default function ArtisanMateriauxPage() {
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
-      if (!data.user) { router.push('/auth'); return }
+      if (!data.user) { router.push('/auth?redirect=' + encodeURIComponent(window.location.pathname + window.location.search)); return }
       setUserId(data.user.id)
     })
     loadSources()

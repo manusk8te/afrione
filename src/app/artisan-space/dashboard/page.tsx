@@ -135,7 +135,7 @@ export default function ArtisanDashboardPage() {
 
     const init = async () => {
       const { data: { session } } = await supabase.auth.getSession()
-      if (!session) { router.push('/auth'); return }
+      if (!session) { router.push('/auth?redirect=' + encodeURIComponent(window.location.pathname + window.location.search)); return }
       setUser(session.user)
       setCurrentUserId(session.user.id)
 

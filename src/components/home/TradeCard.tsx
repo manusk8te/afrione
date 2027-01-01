@@ -15,7 +15,6 @@ type Props = {
   index: number
 }
 
-const KNOB = 36          // diamètre du bouton flèche (px)
 const UNLOCK_AT = 0.72   // part de la piste à parcourir pour valider le glisser
 
 /**
@@ -29,8 +28,8 @@ const UNLOCK_AT = 0.72   // part de la piste à parcourir pour valider le glisse
 export default function TradeCard({ href, label, photo, position, index }: Props) {
   const router = useRouter()
   const bandRef = useRef<HTMLDivElement>(null)
-  const drag = useRef<{ startX: number; max: number; moved: boolean } | null>(null)
-  const suppressClick = useRef(false)
+  const drag = useRef<{ pointerId: number; startX: number; max: number; moved: boolean; lastX: number } | null>(null)
+  const suppressClickUntil = useRef(0)
   const [x, setX] = useState(0)
   const [max, setMax] = useState(1)
   const [dragging, setDragging] = useState(false)
@@ -38,39 +37,45 @@ export default function TradeCard({ href, label, photo, position, index }: Props
 
   const onKnobDown = (e: PointerEvent<HTMLSpanElement>) => {
     const band = bandRef.current
-    if (!band) return
-    e.preventDefault()
-    e.stopPropagation()
-    e.currentTarget.setPointerCapture(e.pointerId)
+    if (!band || e.button !== 0 || !e.isPrimary) return
     const pad = parseFloat(getComputedStyle(band).paddingLeft) || 6
-    const m = band.clientWidth - KNOB - pad * 2
-    drag.current = { startX: e.clientX - x, max: m, moved: false }
+    const m = Math.max(1, band.clientWidth - e.currentTarget.offsetWidth - pad * 2)
+    e.currentTarget.setPointerCapture(e.pointerId)
+    drag.current = { pointerId: e.pointerId, startX: e.clientX, max: m, moved: false, lastX: 0 }
     setMax(m)
+    setX(0)
     setDragging(true)
     setActive(true)
   }
 
   const onKnobMove = (e: PointerEvent<HTMLSpanElement>) => {
     const d = drag.current
-    if (!d) return
+    if (!d || d.pointerId !== e.pointerId) return
     const next = Math.max(0, Math.min(d.max, e.clientX - d.startX))
-    if (next > 4) d.moved = true
+    if (Math.abs(e.clientX - d.startX) > 5) d.moved = true
+    d.lastX = next
     setX(next)
   }
 
-  const onKnobUp = () => {
+  const onKnobUp = (e: PointerEvent<HTMLSpanElement>) => {
     const d = drag.current
+    if (!d || d.pointerId !== e.pointerId) return
     drag.current = null
     setDragging(false)
     setActive(false)
-    if (!d) return
-    if (d.moved) suppressClick.current = true
-    if (x >= d.max * UNLOCK_AT) {
-      setX(d.max)
-      setTimeout(() => router.push(href), 160)
-    } else {
-      setX(0)
+    if (d.moved) {
+      suppressClickUntil.current = Date.now() + 400
+      if (d.lastX >= d.max * UNLOCK_AT) router.push(href)
     }
+    setX(0)
+  }
+
+  const onKnobCancel = () => {
+    if (drag.current?.moved) suppressClickUntil.current = Date.now() + 400
+    drag.current = null
+    setDragging(false)
+    setActive(false)
+    setX(0)
   }
 
   const progress = Math.min(1, x / max)
@@ -87,9 +92,9 @@ export default function TradeCard({ href, label, photo, position, index }: Props
       onPointerUp={e => e.pointerType !== 'mouse' && setActive(false)}
       onPointerCancel={() => setActive(false)}
       onClick={e => {
-        if (suppressClick.current) {
+        if (e.detail > 0 && Date.now() < suppressClickUntil.current) {
           e.preventDefault()
-          suppressClick.current = false
+          suppressClickUntil.current = 0
         }
       }}
     >
@@ -105,7 +110,8 @@ export default function TradeCard({ href, label, photo, position, index }: Props
           onPointerDown={onKnobDown}
           onPointerMove={onKnobMove}
           onPointerUp={onKnobUp}
-          onPointerCancel={onKnobUp}
+          onPointerCancel={onKnobCancel}
+          onLostPointerCapture={onKnobCancel}
           style={{ transform: `translateX(${x}px)`, transition: dragging ? 'none' : undefined }}
         >
           <ArrowRight size={17} />
