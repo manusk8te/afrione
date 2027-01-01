@@ -205,3 +205,43 @@
   .home-hero-action:hover, .home-trade-link:hover,
   .home-hero-action:active, .home-trade-link:active { transform: none; }
 }
+
+/* Editorial photography: keep the original cards but never distort the workers. */
+.home-editorial-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 45%;
+}
+.home-editorial-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+}
+.home-trade-card__photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-trade-card:hover .home-trade-card__photo { transform: scale(1.025); }
+}
+.home-trade-card__band {
+  background: rgba(26, 19, 16, 0.72);
+  border-color: rgba(255,255,255,0.65);
+}
+@media (max-width: 640px) {
+  .home-editorial-banner { aspect-ratio: 4 / 3; object-position: center; }
+  .home-trade-card { border-radius: 16px; }
+  .home-trade-card__label { font-size: clamp(10px, 3.2vw, 13px); }
+  .home-trade-card__band { gap: 5px; }
+}

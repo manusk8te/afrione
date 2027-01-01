@@ -36,14 +36,14 @@ function BlurText({ text, className, style }: { text: string; className?: string
 
 /* ─── Static data ─────────────────────────────────────────────────────────── */
 const SERVICES = [
-  { Icon: Droplets,   label: 'Plomberie',     metier: 'Plomberie',     photo: '/metier-plomberie.jpg',     position: '62% 78%', tone: 'contrast(1.04) saturate(0.88) sepia(0.04)' },
-  { Icon: Zap,        label: 'Électricité',   metier: 'Électricité',   photo: '/metier-electricite.jpg',   position: '64% 72%', tone: 'contrast(1.08) saturate(0.82) hue-rotate(-4deg)' },
-  { Icon: Hammer,     label: 'Maçonnerie',    metier: 'Maçonnerie',    photo: '/metier-maconnerie.jpg',    position: '66% 76%', tone: 'contrast(1.03) saturate(0.72) sepia(0.09)' },
-  { Icon: Paintbrush, label: 'Peinture',      metier: 'Peinture',      photo: '/metier-peinture.jpg',      position: '72% 73%', tone: 'contrast(1.02) saturate(0.78) brightness(1.03)' },
-  { Icon: Ruler,      label: 'Menuiserie',    metier: 'Menuiserie',    photo: '/metier-menuiserie.jpg',    position: '68% 77%', tone: 'contrast(1.06) saturate(0.86) sepia(0.06)' },
-  { Icon: Wind,       label: 'Climatisation', metier: 'Climatisation', photo: '/metier-climatisation.jpg', position: '73% 73%', tone: 'contrast(1.07) saturate(0.75) hue-rotate(4deg)' },
-  { Icon: Lock,       label: 'Serrurerie',    metier: 'Serrurerie',    photo: '/metier-serrurerie.jpg',    position: '70% 74%', tone: 'contrast(1.08) saturate(0.8)' },
-  { Icon: LayoutGrid, label: 'Carrelage',     metier: 'Carrelage',     photo: '/metier-carrelage.jpg',     position: '62% 80%', tone: 'contrast(1.04) saturate(0.68) sepia(0.05)' },
+  { Icon: Droplets,   label: 'Plomberie',     metier: 'Plomberie',     photo: '/editorial/metier-plomberie.webp', position: '50% 50%' },
+  { Icon: Zap,        label: 'Électricité',   metier: 'Électricité',   photo: '/editorial/metier-electricite.webp', position: '50% 50%' },
+  { Icon: Hammer,     label: 'Maçonnerie',    metier: 'Maçonnerie',    photo: '/editorial/metier-maconnerie.webp', position: '50% 50%' },
+  { Icon: Paintbrush, label: 'Peinture',      metier: 'Peinture',      photo: '/editorial/metier-peinture.webp', position: '50% 50%' },
+  { Icon: Ruler,      label: 'Menuiserie',    metier: 'Menuiserie',    photo: '/editorial/metier-menuiserie.webp', position: '50% 50%' },
+  { Icon: Wind,       label: 'Climatisation', metier: 'Climatisation', photo: '/editorial/metier-climatisation.webp', position: '50% 50%' },
+  { Icon: Lock,       label: 'Serrurerie',    metier: 'Serrurerie',    photo: '/editorial/metier-serrurerie.webp', position: '50% 50%' },
+  { Icon: LayoutGrid, label: 'Carrelage',     metier: 'Carrelage',     photo: '/editorial/metier-carrelage.webp', position: '50% 50%' },
 ]
 
 const METIER_ICON_MAP: Record<string, React.ElementType> = {
@@ -205,11 +205,12 @@ export default function HomePage() {
         <div className="page-container" style={{ position: 'relative', zIndex: 1 }}>
           <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
 
-            <motion.div variants={fadeUp} style={{ marginBottom: '48px', marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw', position: 'relative', overflow: 'hidden' }}>
+            <motion.div variants={fadeUp} className="home-editorial-photo" style={{ marginBottom: '48px', marginLeft: 'calc(-50vw + 50%)', marginRight: 'calc(-50vw + 50%)', width: '100vw', position: 'relative', overflow: 'hidden' }}>
               <img
-                src="/afrione-services-4k.jpg"
-                alt="Un client accueille un artisan, à côté d’un téléphone affichant l’accueil AfriOne"
-                style={{ width: '100%', display: 'block' }}
+                src="/editorial/accueil-artisan.webp"
+                alt="Une cliente accueille un artisan chez elle à Abidjan"
+                width={1672} height={941} loading="lazy" decoding="async"
+                className="home-editorial-banner"
               />
 
             </motion.div>
@@ -217,20 +218,19 @@ export default function HomePage() {
             <motion.p variants={fadeUp} style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.12em', marginBottom: '20px' }}>
               // Services
             </motion.p>
-            <motion.h2 variants={fadeUp}
+            <motion.h2 variants={fadeUp} className="home-editorial-title"
               style={{ ...syne, fontWeight: 700, fontSize: 'clamp(48px, 7vw, 86px)', lineHeight: 0.9, letterSpacing: '-0.04em', color: T1, marginBottom: '60px' }}>
               Tous vos corps<br />de métier.
             </motion.h2>
 
             <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5">
-              {SERVICES.map(({ label, metier, photo, position }, i) => (
+              {SERVICES.map(({ label, metier, photo, position }) => (
                 <motion.div key={label} variants={fadeUp}>
                   <TradeCard
                     href={`/artisans?metier=${encodeURIComponent(metier)}`}
                     label={label}
                     photo={photo}
                     position={position}
-                    index={i}
                   />
                 </motion.div>
               ))}
@@ -289,7 +289,7 @@ export default function HomePage() {
             <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}
               className="hidden md:block"
               style={{ borderRadius: '24px', overflow: 'hidden', position: 'sticky', top: '96px' }}>
-              <img src="/afrione-comment-ca-marche-4k.jpg" alt="Un électricien à côté d’un téléphone affichant le Centre d’aide AfriOne" style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
+              <img src="/editorial/intervention.webp" alt="Un électricien échange avec son client après une intervention" width={1122} height={1402} loading="lazy" decoding="async" className="home-editorial-portrait" />
             </motion.div>
 
           </div>

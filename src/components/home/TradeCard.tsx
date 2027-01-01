@@ -4,15 +4,12 @@ import { useRef, useState, type PointerEvent } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight } from 'lucide-react'
-import PaperWave from './PaperWave'
 
 type Props = {
   href: string
   label: string
   photo: string
   position: string
-  /** Décale la vague d'une carte à l'autre. */
-  index: number
 }
 
 const KNOB = 36          // diamètre du bouton flèche (px)
@@ -20,13 +17,12 @@ const UNLOCK_AT = 0.72   // part de la piste à parcourir pour valider le glisse
 
 /**
  * Carte métier de l'accueil.
- * - La photo se tord doucement comme une feuille (WebGL, net en Retina / 4K).
- *   L'ondulation s'accentue au survol ou à l'appui.
+ * - Photo éditoriale nette, sans déformation ou ombrage WebGL.
  * - Glisser la flèche de gauche à droite ouvre la liste des artisans,
  *   comme « déverrouiller » un iPhone. Un tap ou Entrée marche aussi.
  * - Aucune transformation 3D sur la carte : texte et flèche restent nets.
  */
-export default function TradeCard({ href, label, photo, position, index }: Props) {
+export default function TradeCard({ href, label, photo, position }: Props) {
   const router = useRouter()
   const bandRef = useRef<HTMLDivElement>(null)
   const drag = useRef<{ startX: number; max: number; moved: boolean } | null>(null)
@@ -34,7 +30,6 @@ export default function TradeCard({ href, label, photo, position, index }: Props
   const [x, setX] = useState(0)
   const [max, setMax] = useState(1)
   const [dragging, setDragging] = useState(false)
-  const [active, setActive] = useState(false)
 
   const onKnobDown = (e: PointerEvent<HTMLSpanElement>) => {
     const band = bandRef.current
@@ -47,7 +42,6 @@ export default function TradeCard({ href, label, photo, position, index }: Props
     drag.current = { startX: e.clientX - x, max: m, moved: false }
     setMax(m)
     setDragging(true)
-    setActive(true)
   }
 
   const onKnobMove = (e: PointerEvent<HTMLSpanElement>) => {
@@ -62,7 +56,6 @@ export default function TradeCard({ href, label, photo, position, index }: Props
     const d = drag.current
     drag.current = null
     setDragging(false)
-    setActive(false)
     if (!d) return
     if (d.moved) suppressClick.current = true
     if (x >= d.max * UNLOCK_AT) {
@@ -81,11 +74,6 @@ export default function TradeCard({ href, label, photo, position, index }: Props
       className="home-trade-card"
       aria-label={`Voir les artisans : ${label}`}
       data-dragging={dragging || undefined}
-      onPointerEnter={e => e.pointerType === 'mouse' && setActive(true)}
-      onPointerLeave={() => !dragging && setActive(false)}
-      onPointerDown={e => e.pointerType !== 'mouse' && setActive(true)}
-      onPointerUp={e => e.pointerType !== 'mouse' && setActive(false)}
-      onPointerCancel={() => setActive(false)}
       onClick={e => {
         if (suppressClick.current) {
           e.preventDefault()
@@ -94,7 +82,7 @@ export default function TradeCard({ href, label, photo, position, index }: Props
       }}
     >
       <div className="home-trade-card__media">
-        <PaperWave src={photo} position={position} index={index} active={active} />
+        <img className="home-trade-card__photo" src={photo} alt="" loading="lazy" decoding="async" width={623} height={623} style={{ objectPosition: position }} />
         <div className="home-trade-card__shade" />
       </div>
 
