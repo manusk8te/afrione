@@ -53,10 +53,10 @@ const METIER_ICON_MAP: Record<string, React.ElementType> = {
 }
 
 const STEPS = [
-  { num: '01', title: 'Décrivez votre besoin',  desc: "L'IA analyse votre problème et estime le prix en quelques secondes.", Icon: Cpu        },
-  { num: '02', title: 'Choisissez un artisan',  desc: 'Profils sélectionnés selon votre quartier et votre budget.',           Icon: Users      },
-  { num: '03', title: 'Confirmez & payez',       desc: "Réglez votre intervention sur la page sécurisée de Jèko.",       Icon: CreditCard },
-  { num: '04', title: 'Mission validée',         desc: "Validez la photo de fin de chantier et notez l'artisan.",             Icon: Camera     },
+  { num: '01', title: 'Décrivez votre besoin',  desc: "Indiquez le problème et votre commune.", Icon: Cpu        },
+  { num: '02', title: 'Choisissez un artisan',  desc: 'Comparez les profils adaptés à votre besoin.',           Icon: Users      },
+  { num: '03', title: 'Confirmez & payez',       desc: "Validez votre devis et payez via Jèko.",       Icon: CreditCard },
+  { num: '04', title: 'Mission validée',         desc: "Confirmez l’intervention et notez l’artisan.",             Icon: Camera     },
 ]
 
 const FAQ_ITEMS = [
@@ -173,19 +173,6 @@ export default function HomePage() {
                 ))}
               </motion.div>
 
-              <motion.div variants={fadeIn} className="home-hero-trades">
-                <p style={{ ...mono, fontSize: '12px', color: 'rgba(255,255,255,0.92)', textTransform: 'none', letterSpacing: '0', marginBottom: '12px' }}>
-                  Accès direct
-                </p>
-                <div className="home-trade-links">
-                  {SERVICES.map(({ Icon, label, metier }) => (
-                    <Link className="home-trade-link" key={metier} href={`/artisans?metier=${encodeURIComponent(metier)}`}>
-                      <Icon size={16} aria-hidden="true" />
-                      <span>{label}</span>
-                    </Link>
-                  ))}
-                </div>
-              </motion.div>
             </motion.div>
           </div>
         </div>
@@ -202,18 +189,18 @@ export default function HomePage() {
                   style={{ ...syne, fontWeight: 700, letterSpacing: '-0.04em', color: T1 }}>
                   Tous vos corps de métier.
                 </motion.h2>
-                <p style={{ ...body, color: T2 }}>Choisissez un métier pour trouver les artisans disponibles près de chez vous.</p>
               </motion.div>
             </div>
 
-            <motion.div variants={stagger} className="home-service-grid">
-              {SERVICES.map(({ label, metier, photo, position }) => (
+            <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5">
+              {SERVICES.map(({ label, metier, photo, position }, i) => (
                 <motion.div key={label} variants={fadeUp}>
                   <TradeCard
                     href={`/artisans?metier=${encodeURIComponent(metier)}`}
                     label={label}
                     photo={photo}
                     position={position}
+                    index={i}
                   />
                 </motion.div>
               ))}
@@ -232,7 +219,7 @@ export default function HomePage() {
                 Simple.<br />Rapide.<br />Sécurisé.
               </h2>
               <p className="home-how-intro" style={{ ...body }}>
-                De la description de votre problème à la validation de l’intervention, suivez chaque étape sur AfriOne.
+                Suivez votre intervention, de la demande à la validation.
               </p>
               <Link href="/diagnostic" className="btn-primary home-how-cta">
                 Décrire mon besoin <ArrowRight size={15} aria-hidden="true" />
