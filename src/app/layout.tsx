@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import '@/styles/frost-site.css'
 import '@/styles/pages.css'
+import '@/styles/ux-2027.css'
+import { Suspense } from 'react'
+import MobileDock from '@/components/layout/MobileDock'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider } from '@/contexts/AuthContext'
 import DevPanel from '@/components/dev/DevPanel'
@@ -33,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <AuthProvider>
           {children}
+          <Suspense fallback={null}><MobileDock /></Suspense>
           <Toaster position="top-right" containerClassName="site-notifications" />
           <DevPanel />
         </AuthProvider>

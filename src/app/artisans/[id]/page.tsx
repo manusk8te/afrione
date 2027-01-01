@@ -14,6 +14,8 @@ import * as Dialog from '@radix-ui/react-dialog'
 
 type Photo = { url: string; category: string; date: string | null; notes?: string }
 
+const QUARTIERS = ['Cocody','Plateau','Marcory','Treichville','Adjamé','Abobo','Yopougon','Koumassi','Port-Bouët','Attécoubé','Bingerville','Anyama']
+
 const NEU_SHADOW = 'var(--ui-shadow-card)'
 const NEU_SMALL  = 'var(--ui-shadow-soft)'
 
@@ -29,6 +31,7 @@ export default function ArtisanProfilePage() {
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState<'avis'|'certifs'>('avis')
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
+  const [bookingQuartier, setBookingQuartier] = useState('')
   const [testMissionId, setTestMissionId] = useState<string | null>(null)
   const [existingMission, setExistingMission] = useState<any>(null)
   const [reserving, setReserving] = useState(false)
@@ -53,12 +56,13 @@ export default function ArtisanProfilePage() {
         const { data: { session } } = await supabase.auth.getSession()
         if (demo && session?.user.app_metadata.afrione_test === true) {
           setCurrentUserId(session.user.id)
-          const { data: mission } = await supabase.from('missions').select('id')
+          const { data: mission } = await supabase.from('missions').select('id, quartier')
             .eq('client_id', session.user.id).eq('is_test', true)
             .eq('category', demo.metier).eq('mode', 'standard')
             .in('status', ['diagnostic', 'matching']).is('artisan_id', null)
             .limit(1).maybeSingle()
           setTestMissionId(mission?.id ?? null)
+          setBookingQuartier(mission?.quartier ?? '')
         }
         setLoading(false)
         return
@@ -87,13 +91,15 @@ export default function ArtisanProfilePage() {
       const { data: { session } } = await supabase.auth.getSession()
       if (session) {
         setCurrentUserId(session.user.id)
+        const {data: customer} = await supabase.from('users').select('quartier').eq('id',session.user.id).maybeSingle()
+        setBookingQuartier(customer?.quartier ?? '')
         const { data: existingM } = await supabase
           .from('missions')
           .select('id, status')
           .eq('client_id', session.user.id)
           .eq('artisan_id', id)
-          .in('status', ['negotiation', 'en_cours', 'payment', 'matching'])
-          .single()
+          .in('status', ['negotiation', 'en_cours', 'payment', 'matching','scheduled','en_route','pending_validation','dispatching','disputed'])
+          .order('created_at',{ascending:false}).limit(1).maybeSingle()
         if (existingM) setExistingMission(existingM)
       }
 
@@ -134,17 +140,19 @@ export default function ArtisanProfilePage() {
 
   const handleReserver = async () => {
     if (artisan.is_test && (!testMissionId || !artisan.is_available)) return
-    if (!currentUserId) { router.push('/auth'); return }
+    if (!currentUserId) { router.push('/auth?redirect='+encodeURIComponent('/artisans/'+id)); return }
     if (existingMission) { router.push(`/warroom/${existingMission.id}`); return }
     if(reserving)return
+    if (!artisan.is_test && !bookingQuartier.trim()) { toast.error('Sélectionnez le quartier de l’intervention.'); return }
     setReserving(true)
     bookingKey.current ||= crypto.randomUUID()
     try {
-      const response=await clientApi('/api/mission/workflow',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request_provider',request_id:bookingKey.current,mission_id:artisan.is_test ? testMissionId : undefined,artisan_id:artisan.id,quartier:'Cocody'})})
+      const response=await clientApi('/api/mission/workflow',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'request_provider',request_id:bookingKey.current,mission_id:artisan.is_test ? testMissionId : undefined,artisan_id:artisan.id,quartier:artisan.is_test ? undefined : bookingQuartier.trim()})})
       const result=await response.json()
       if(!response.ok)throw Error(result.error||'Réservation refusée')
+      setShowBookingReview(false)
       router.push(`/warroom/${result.mission.id}`)
-    } catch(error) { alert(error instanceof Error?error.message:'Réservation refusée') }
+    } catch(error) { toast.error(error instanceof Error?error.message:'Réservation refusée') }
     setReserving(false)
   }
 
@@ -175,7 +183,7 @@ export default function ArtisanProfilePage() {
       <Navbar />
 
       <Dialog.Root open={showBookingReview} onOpenChange={open => {
-        if (!existingMission) setShowBookingReview(open)
+        if (!existingMission && !reserving) setShowBookingReview(open)
       }}>
         <Dialog.Portal>
           <Dialog.Overlay className="booking-review-overlay" />
@@ -190,7 +198,8 @@ export default function ArtisanProfilePage() {
             <p style={{ margin: '12px 0', color: 'var(--ui-muted)', lineHeight: 1.5 }}>{artisan.metier} · {user?.quartier || 'Abidjan'}</p>
             <Dialog.Description id="booking-review-description" style={{ margin: '0 0 20px', color: 'var(--ui-ink)', lineHeight: 1.5 }}>Une demande sera créée et la conversation s’ouvrira. Vous pourrez préciser les travaux avec l’artisan avant de confirmer le devis.</Dialog.Description>
             {!artisan.is_test && <Link href={`/diagnostic?artisan=${id}`} style={{ display: 'block', marginBottom: '12px', textAlign: 'center', padding: '13px', border: '1px solid var(--ui-border)', borderRadius: '12px', color: 'var(--ui-ink)', textDecoration: 'none', fontWeight: 600 }}>Décrire mon besoin avec l’IA</Link>}
-            <button type="button" onClick={() => { setShowBookingReview(false); void handleReserver() }} disabled={reserving} className="btn-primary" style={{ width: '100%', padding: '14px', borderRadius: '12px', fontWeight: 700, cursor: 'pointer' }}>Confirmer et ouvrir la discussion</button>
+            {currentUserId && !artisan.is_test && <div className="ux-booking-location"><label htmlFor="booking-quartier">Où aura lieu l’intervention ?</label><select id="booking-quartier" className="afrione-field" value={bookingQuartier} onChange={e=>setBookingQuartier(e.target.value)} required><option value="">Choisir ma commune</option>{Array.from(new Set([...QUARTIERS,...(bookingQuartier?[bookingQuartier]:[])])).map(q=><option key={q} value={q}>{q}</option>)}</select></div>}
+            <button type="button" onClick={() => void handleReserver()} disabled={reserving || (!!currentUserId && !artisan.is_test && !bookingQuartier.trim())} className="btn-primary" style={{ width: '100%', padding: '14px', borderRadius: '12px', fontWeight: 700, cursor: 'pointer' }}>{reserving ? 'Création de la demande…' : !currentUserId ? 'Se connecter pour continuer' : 'Confirmer et ouvrir la discussion'}</button>
           </Dialog.Content>
         </Dialog.Portal>
 

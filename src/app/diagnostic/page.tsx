@@ -159,6 +159,22 @@ export default function DiagnosticPage() {
       currentQ: typeof currentQ; currentAnswer: string; showPrecise: boolean; preciseText: string; refineText: string;
     } | null = null
     try { draft = JSON.parse(sessionStorage.getItem(draftKey) || 'null') } catch {}
+    // A description submitted from the home page starts a fresh draft.
+    // Previously saved missions stay in the dashboard and are never deleted.
+    if (params.get('from') === 'home' && !params.has('mission') && !preferredArtisan) {
+      let incoming = ''
+      try { incoming = sessionStorage.getItem('afrione:diagnostic-draft')?.trim() || '' } catch {}
+      if (incoming) {
+        setText(incoming.slice(0,500))
+        setPhotos([]); setQA([]); setCurrentQ(null); setCurrentAnswer('')
+        setShowPrecise(false); setPreciseText(''); setRefineText('')
+        setResult(null); setStep('input'); setRestored(true)
+        try { sessionStorage.removeItem('afrione:diagnostic-draft') } catch {}
+        params.delete('from')
+        window.history.replaceState(null, '', '/diagnostic' + (params.size ? '?' + params : ''))
+        return
+      }
+    }
     const id = params.get('mission') || draft?.missionId
 
     if (!id) {
