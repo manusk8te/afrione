@@ -4,12 +4,26 @@ import '@/styles/frost-site.css'
 import '@/styles/pages.css'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider } from '@/contexts/AuthContext'
+import { SITE_URL } from '@/lib/site'
 import DevPanel from '@/components/dev/DevPanel'
 
+const TITLE = 'AfriOne — Trouver le bon artisan, au bon prix'
+const DESCRIPTION = 'Plombier, électricien, maçon, peintre : trouvez un artisan vérifié à Abidjan, avec un prix transparent et un paiement sécurisé.'
+
 export const metadata: Metadata = {
-  title: 'AfriOne — Trouver le bon artisan, au bon prix',
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: '%s — AfriOne' },
+  description: DESCRIPTION,
   icons: { icon: '/afrione-logo-official.png', apple: '/afrione-logo-official.png' },
-  description: 'Plateforme de mise en relation entre artisans qualifiés et clients à Abidjan.',
+  openGraph: {
+    type: 'website',
+    locale: 'fr_CI',
+    siteName: 'AfriOne',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [{ url: '/afrione-partage.jpg', width: 1200, height: 630, alt: 'AfriOne, artisans vérifiés à Abidjan' }],
+  },
+  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: ['/afrione-partage.jpg'] },
 }
 
 export const viewport: Viewport = {
@@ -28,7 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-        <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
       </head>
       <body>
         <AuthProvider>

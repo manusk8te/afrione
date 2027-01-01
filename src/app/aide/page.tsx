@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Link from 'next/link'
+import { SUPPORT_EMAIL, SUPPORT_PHONE } from '@/lib/contact'
 import { ChevronDown, MessageCircle, Phone, Mail, Zap } from 'lucide-react'
 
 const FAQS = {
@@ -73,7 +74,8 @@ export default function AidePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', marginBottom: '48px' }}>
             {[
               { icon: Zap, title: 'Faire un diagnostic', href: '/diagnostic', color: '#E85D26' },
-              { icon: MessageCircle, title: 'Nous écrire', href: 'mailto:support@afrione.ci', color: '#E85D26' },
+              { icon: MessageCircle, title: 'Nous écrire', href: `mailto:${SUPPORT_EMAIL}`, color: '#E85D26' },
+              ...(SUPPORT_PHONE ? [{ icon: Phone, title: `+${SUPPORT_PHONE}`, href: `tel:+${SUPPORT_PHONE}`, color: '#C9A84C' }] : []),
             ].map(item => (
               <Link key={item.title} href={item.href}
                 style={{
@@ -133,12 +135,21 @@ export default function AidePage() {
             </h2>
             <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginBottom: '24px' }}>Utilisez le formulaire de contact par email.</p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
-              <Link href="mailto:support@afrione.ci"
+              <Link href={`mailto:${SUPPORT_EMAIL}`}
                 className="afrione-gradient"
                 style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'white', padding: '12px 24px', borderRadius: '12px', fontWeight: 600, textDecoration: 'none', fontSize: '14px' }}>
                 <Mail size={16} /> Envoyer un email
               </Link>
-
+              {SUPPORT_PHONE && <Link className="afrione-action" href={`https://wa.me/${SUPPORT_PHONE}`} target="_blank"
+                style={{
+                  display: 'flex', alignItems: 'center', gap: '8px',
+                  background: '#FFFFFF', border: '1.5px solid var(--ui-border)',
+                  color: 'var(--ui-ink)', padding: '12px 24px', borderRadius: '12px', fontWeight: 600,
+                  textDecoration: 'none', fontSize: '14px',
+                  boxShadow: NEU_SMALL, transition: 'box-shadow 0.15s',
+                }}>
+                <MessageCircle size={16} /> WhatsApp
+              </Link>}
             </div>
           </div>
         </div>

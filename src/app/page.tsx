@@ -104,7 +104,7 @@ export default function HomePage() {
     const fetchArtisans = async () => {
       const [artisanRes, entrepriseRes] = await Promise.all([
         supabase.from('artisan_pros')
-          .select('id, metier, tarif_min, tarif_max, rating_avg, mission_count, users!artisan_pros_user_id_fkey(name, quartier, avatar_url)')
+          .select('id, metier, tarif_min, rating_avg, rating_count, mission_count, users!artisan_pros_user_id_fkey(name, quartier, avatar_url)')
           .eq('kyc_status', 'approved').eq('is_test', false).order('rating_avg', { ascending: false }).limit(3),
         supabase.from('entreprises')
           .select('id, name, description, banner_url, secteurs, artisan_pros(id)')
@@ -276,7 +276,7 @@ export default function HomePage() {
           <div className="flex items-end justify-between mb-10">
             <div>
               <span style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em' }}>ARTISANS EN VEDETTE</span>
-              <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', color: T1, marginTop: '8px' }}>Les mieux notés</h2>
+              <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', color: T1, marginTop: '8px' }}>{topArtisans.some(a => a.rating_count > 0) ? 'Les mieux notés' : 'Artisans près de chez vous'}</h2>
               <p style={{ ...body, fontSize: '14px', color: T2, marginTop: '4px' }}>Tous vérifiés, tous fiables</p>
             </div>
             <Link href="/artisans"
@@ -324,7 +324,7 @@ export default function HomePage() {
                     <div className="flex items-center gap-5 pt-4 mb-6" style={{ borderTop: `1px solid ${BO}` }}>
                       <div className="flex items-center gap-1">
                         <Star size={14} style={{ color: '#C9A84C', fill: '#C9A84C' }} />
-                        <span style={{ ...syne, fontWeight: 600, fontSize: '14px', color: T1 }}>{(a.rating_avg || 0).toFixed(1)}</span>
+                        <span style={{ ...syne, fontWeight: 600, fontSize: '14px', color: T1 }}>{a.rating_count > 0 ? a.rating_avg.toFixed(1) : 'Nouveau'}</span>
                       </div>
                       <div className="flex items-center gap-1" style={{ ...body, fontSize: '13px', color: T2 }}>
                         <CheckCircle size={12} style={{ color: '#2B6B3E' }} />
@@ -332,7 +332,7 @@ export default function HomePage() {
                       </div>
                       {a.tarif_min > 0 && (
                         <div className="ml-auto" style={{ ...syne, fontWeight: 700, fontSize: '14px', color: T1 }}>
-                          Dès {a.tarif_min.toLocaleString()} F
+                          Dès {a.tarif_min.toLocaleString('fr-FR')} F
                         </div>
                       )}
                     </div>
@@ -373,9 +373,9 @@ export default function HomePage() {
                       <div className="flex items-center gap-4 mt-3 pt-3" style={{ borderTop: `1px solid ${BO}` }}>
                         <div className="flex items-center gap-1">
                           <Star size={12} style={{ color: '#C9A84C', fill: '#C9A84C' }} />
-                          <span style={{ ...syne, fontWeight: 600, fontSize: '13px', color: T1 }}>{(a.rating_avg || 0).toFixed(1)}</span>
+                          <span style={{ ...syne, fontWeight: 600, fontSize: '13px', color: T1 }}>{a.rating_count > 0 ? a.rating_avg.toFixed(1) : 'Nouveau'}</span>
                         </div>
-                        <span style={{ ...body, fontSize: '12px', color: T2 }}>{a.mission_count || 0} missions</span>
+                        {a.mission_count > 0 && <span style={{ ...body, fontSize: '12px', color: T2 }}>{a.mission_count || 0} missions</span>}
                         <Link href={`/artisans/${a.id}`}
                           className="ml-auto flex items-center gap-1 hover:gap-2 transition-all"
                           style={{ fontSize: '12px', fontWeight: 600, color: '#E85D26', cursor: 'pointer', textDecoration: 'none' }}>
@@ -570,7 +570,7 @@ export default function HomePage() {
                 Pour les artisans
               </p>
               <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(28px, 3.5vw, 46px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'white', marginBottom: '16px' }}>
-                Rejoignez des centaines<br />d'artisans à Abidjan.
+                Rejoignez les artisans<br />AfriOne à Abidjan.
               </h2>
               <p style={{ ...body, fontSize: '15px', color: 'rgba(255,255,255,0.78)', lineHeight: 1.6, marginBottom: '32px', maxWidth: '38ch' }}>
                 Inscription gratuite. Accédez à vos premiers clients et suivez vos missions sur AfriOne.

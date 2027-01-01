@@ -1,6 +1,3 @@
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700,800,900&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -1111,4 +1108,12 @@ p { line-height: 1.65; }
   .mobile-diagnostic-content button { min-height: 48px; }
   .mobile-diagnostic-content .diagnostic-photo-remove { min-height: 44px; }
   .booking-review-dialog { padding: 20px; }
+}
+
+/* Badge « Vérifié » des cartes artisans */
+.badge-green {
+  display: inline-flex; align-items: center; align-self: flex-start;
+  padding: 4px 12px; border-radius: var(--r-pill);
+  font-size: 12px; font-weight: 600; line-height: 1.3;
+  color: #2B6B3E; background: #F0FFF4; border: 1px solid rgba(43,107,62,.3);
 }

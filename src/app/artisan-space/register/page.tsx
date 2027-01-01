@@ -130,7 +130,7 @@ export default function ArtisanRegisterPage() {
         <div>
           <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.08em' }}>ESPACE ARTISAN</span>
           <h1 style={{ fontWeight: 700, fontSize: '36px', color: 'var(--ui-ink)', marginTop: '12px', marginBottom: '16px', lineHeight: 1.2 }}>
-            Rejoignez<br /><span className="afrione-gradient-text">500+</span><br />artisans.
+            Rejoignez<br /><span className="afrione-gradient-text">les artisans</span><br />AfriOne.
           </h1>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {['Missions qualifiées près de chez vous','Paiement Wave sous 24h','Construisez votre réputation','Assurance SAV incluse'].map(t => (

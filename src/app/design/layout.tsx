@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import '@/styles/liquid-glass.css'
 
 export const metadata: Metadata = {
-  title: 'Design system — AfriOne',
+  title: 'Design system',
   robots: { index: false, follow: false },
 }
 
