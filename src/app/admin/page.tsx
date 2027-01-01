@@ -183,7 +183,8 @@ export default function AdminDashboard() {
     clientApi('/api/admin/data', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
   const approveKyc = async (artisanId: string, kycId?: string) => {
-    await adminAction({ action: 'approve_kyc', artisanId, kycId })
+    const response = await adminAction({ action: 'approve_kyc', artisanId, kycId })
+    if (!response.ok) { const result = await response.json().catch(() => ({})); flash(result.error || 'Validation impossible.'); return }
     flash('✓ Artisan approuvé')
     loadAll()
   }

@@ -5,6 +5,25 @@ import { requireAdmin } from '@/lib/admin-auth'
 
 export const dynamic = 'force-dynamic'
 
+// Only sign object keys belonging to this artisan, including legacy URLs.
+async function signedKycDocument(value: unknown, artisanId: string, field: 'cni_front' | 'cni_back' | 'diplome'): Promise<string | null> {
+  if (typeof value !== 'string' || !value) return null
+  let path = value
+  if (value.startsWith('http')) {
+    try {
+      const url = new URL(value)
+      const base = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!)
+      const prefix = '/storage/v1/object/public/kyc-documents/'
+      if (url.origin !== base.origin || !url.pathname.startsWith(prefix)) return null
+      path = decodeURIComponent(url.pathname.slice(prefix.length))
+    } catch { return null }
+  }
+  if (!path.startsWith(`kyc/${artisanId}/`) || path.split('/').length !== 3 || !/^[a-zA-Z0-9_.-]+$/.test(path.split('/')[2]) || path.includes('..') || !path.split('/')[2].startsWith(field + '.')) return null
+  const { data, error } = await supabaseAdmin.storage.from('kyc-documents').createSignedUrl(path, 600)
+  return error ? null : data?.signedUrl ?? null
+}
+
+
 
 // GET /api/admin/data?type=kyc|artisans|missions|transactions
 export async function GET(req: NextRequest) {
@@ -17,7 +36,16 @@ export async function GET(req: NextRequest) {
       .select('id, metier, kyc_status, created_at, is_available, users!artisan_pros_user_id_fkey(name, email, avatar_url), kyc_security(id, submitted_at, cni_front_url, cni_back_url, diploma_urls, status, reviewed_at)')
       .order('created_at', { ascending: false })
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-    return NextResponse.json(data)
+    const privateData = await Promise.all((data || []).map(async (artisan: any) => ({
+      ...artisan,
+      kyc_security: await Promise.all((artisan.kyc_security || []).map(async (doc: any) => ({
+        ...doc,
+        cni_front_url: await signedKycDocument(doc.cni_front_url, artisan.id, 'cni_front'),
+        cni_back_url: await signedKycDocument(doc.cni_back_url, artisan.id, 'cni_back'),
+        diploma_urls: (await Promise.all((doc.diploma_urls || []).map((value: unknown) => signedKycDocument(value, artisan.id, 'diplome')))).filter(Boolean),
+      }))),
+    })))
+    return NextResponse.json(privateData, { headers: { 'Cache-Control': 'private, no-store' } })
   }
 
   if (type === 'missions') {
@@ -106,8 +134,15 @@ export async function POST(req: NextRequest) {
   const { action, artisanId, kycId, missionId, favor, adminId } = body
 
   if (action === 'approve_kyc') {
-    if (kycId) await supabaseAdmin.from('kyc_security').update({ status: 'approved', reviewed_at: new Date().toISOString(), rejection_reason: null }).eq('id', kycId)
-    await supabaseAdmin.from('artisan_pros').update({ kyc_status: 'approved', is_available: true }).eq('id', artisanId)
+    if (!kycId || !artisanId) return NextResponse.json({ error: 'Dossier KYC obligatoire.' }, { status: 400 })
+    const { data: doc, error: readError } = await supabaseAdmin.from('kyc_security').select('cni_front_url,cni_back_url').eq('id', kycId).eq('artisan_id', artisanId).maybeSingle()
+    if (readError || !doc) return NextResponse.json({ error: 'Dossier KYC indisponible.' }, { status: 404 })
+    const [front, back] = await Promise.all([signedKycDocument(doc.cni_front_url, artisanId, 'cni_front'), signedKycDocument(doc.cni_back_url, artisanId, 'cni_back')])
+    if (!front || !back) return NextResponse.json({ error: 'Vérifiez les deux pièces d’identité avant validation.' }, { status: 409 })
+    const { error: updateError } = await supabaseAdmin.from('kyc_security').update({ status: 'approved', reviewed_at: new Date().toISOString(), rejection_reason: null }).eq('id', kycId).eq('artisan_id', artisanId)
+    if (updateError) return NextResponse.json({ error: 'Validation du dossier impossible.' }, { status: 503 })
+    const { error: artisanError } = await supabaseAdmin.from('artisan_pros').update({ kyc_status: 'approved', is_available: true }).eq('id', artisanId)
+    if (artisanError) return NextResponse.json({ error: 'Activation du profil non confirmée.' }, { status: 503 })
     await notifyArtisan(artisanId, 'Identité vérifiée', 'Vous êtes visible dans l’annuaire et vous pouvez recevoir des demandes.')
     return NextResponse.json({ ok: true })
   }

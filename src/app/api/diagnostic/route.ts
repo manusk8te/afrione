@@ -173,39 +173,22 @@ export async function POST(req: NextRequest) {
         : Promise.resolve([])
 
       if (user_id) {
-        const { data: mission, error: missionError } = await supabaseAdmin
-          .from('missions')
-          .insert({
-            client_id: user_id,
-            is_test: identity?.isTest === true,
-            status:    'diagnostic',
-            category:  result.category,
-            quartier:  quartier || 'Abidjan',
-          })
-          .select()
-          .single()
-
-        if (missionError || !mission) throw Error('Enregistrement de la mission impossible')
-        if (mission) {
-          const rawContext = JSON.stringify({ original: text, qa, photos, technical_notes: result.technical_notes, duration_estimate: result.duration_estimate, diagnostic_status:result.diagnostic_status,product_requirements:result.product_requirements })
-
-          const [diagnosticWrite, jumiaItems] = await Promise.all([
-            supabaseAdmin.from('diagnostics').insert({
-              mission_id:          mission.id,
-              raw_text:            rawContext,
-              ai_summary:          result.summary,
-              category_detected:   result.category,
-              estimated_price_min: result.price_min,
-              estimated_price_max: result.price_max,
-              items_needed:        result.items_needed.map((item: any) => item.name),
-              urgency_level:       result.urgency,
-            }),
-            jumiaPromise,
-          ])
-
-          if(diagnosticWrite.error)throw Error('Enregistrement du diagnostic impossible')
-          return NextResponse.json({ ...result, mission_id: mission.id, jumia_items: jumiaItems })
-        }
+        const rawContext = JSON.stringify({ original: text, qa, photos, technical_notes: result.technical_notes, duration_estimate: result.duration_estimate, diagnostic_status: result.diagnostic_status, product_requirements: result.product_requirements })
+        const [saved, jumiaItems] = await Promise.all([
+          supabaseAdmin.rpc('create_diagnostic_mission', {
+            p_client_id: user_id, p_is_test: identity?.isTest === true,
+            p_category: result.category, p_quartier: quartier || 'Abidjan',
+            p_diagnostic: {
+              raw_text: rawContext, ai_summary: result.summary,
+              category_detected: result.category, estimated_price_min: result.price_min,
+              estimated_price_max: result.price_max, items_needed: result.items_needed.map((item: any) => item.name),
+              urgency_level: result.urgency,
+            },
+          }),
+          jumiaPromise,
+        ])
+        if (saved.error || !saved.data) throw Error('Enregistrement atomique du diagnostic impossible')
+        return NextResponse.json({ ...result, mission_id: saved.data, jumia_items: jumiaItems })
       }
 
       const jumiaItems = await jumiaPromise
