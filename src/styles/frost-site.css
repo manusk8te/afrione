@@ -247,7 +247,6 @@
 }
 
 /* Compact introduction: the product illustration must not delay the catalogue. */
-.afrione-home .home-hero { min-height: clamp(550px, 76dvh, 760px); }
 .afrione-home .home-services-detail { padding: clamp(24px, 4vw, 56px) 0 clamp(44px, 6vw, 80px); }
 .home-services-intro {
   display: grid;
@@ -269,7 +268,6 @@
 .home-trade-card__label { flex: 1; text-overflow: clip; white-space: normal; font-size: clamp(13px, 1.6vw, 17px); line-height: 1.1; }
 .home-trade-card__arrow { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; background: #fff; color: #a63815; border-radius: 50%; }
 @media (max-width: 767px) {
-  .afrione-home .home-hero { min-height: auto; }
   .home-services-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .home-editorial-photo { border-radius: 14px; }
   .home-services-heading p { font-size: 14px; }
@@ -280,7 +278,6 @@
 }
 
 /* AfriOne — title and product illustration form one coherent hero. */
-.afrione-home .home-hero { min-height: auto; }
 .afrione-home .home-hero-split {
   display: grid;
   grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr);
@@ -410,12 +407,12 @@
 }
 
 /* Restore the immersive welcome from AfriOne's original homepage. */
-.afrione-home .home-hero { min-height: 100svh; }
+.afrione-home .home-hero { min-height: 100vh; min-height: 100svh; }
 .afrione-home .home-hero .page-container { flex: 1 1 auto; }
 .afrione-home .home-hero-content { flex: 1 1 auto; padding-top: clamp(110px, 13vh, 156px); padding-bottom: 48px; }
 .afrione-home .home-hero-bottom { padding-bottom: 32px; }
 @media (max-width: 640px) {
-  .afrione-home .home-hero { min-height: min(100svh, 760px) !important; }
+  .afrione-home .home-hero { min-height: 100vh !important; min-height: 100svh !important; }
   .afrione-home .home-hero-content { padding: calc(90px + env(safe-area-inset-top)) 12px 30px; }
   .afrione-home .home-hero-title { font-size: clamp(40px, 10vw, 56px) !important; max-width: 14ch !important; }
 }
