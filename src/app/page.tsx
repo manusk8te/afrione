@@ -234,38 +234,39 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━ HOW IT WORKS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section className="home-how-section">
+      <section className="home-how-section" aria-labelledby="home-how-title">
         <div className="page-container">
-          <div className="home-how-panel">
+          <div className="home-how-intro-layout">
             <div className="home-how-content">
-              <h2 className="home-how-title" style={{ ...syne, fontWeight: 700 }}>
-                Comment ça marche ?
+              <p className="home-how-kicker">Comment ça marche</p>
+              <h2 id="home-how-title" className="home-how-title" style={{ ...syne, fontWeight: 700 }}>
+                Simple.<br />Rapide.<br />Sécurisé.
               </h2>
               <p className="home-how-intro" style={{ ...body }}>
-                De votre demande à la fin de l’intervention, suivez chaque étape sur AfriOne.
+                De la description de votre problème à la validation de l’intervention, suivez chaque étape sur AfriOne.
               </p>
-              <ol className="home-how-steps">
-                {STEPS.map((step) => {
-                  const { Icon } = step
-                  return (
-                    <li key={step.num} className="home-how-step">
-                      <span className="home-how-icon"><Icon size={20} aria-hidden="true" /></span>
-                      <div>
-                        <h3 style={{ ...syne, fontWeight: 700 }}>{step.title}</h3>
-                        <p style={{ ...body }}>{step.desc}</p>
-                      </div>
-                    </li>
-                  )
-                })}
-              </ol>
               <Link href="/diagnostic" className="btn-primary home-how-cta">
                 Décrire mon besoin <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
-            <figure className="home-how-photo">
+            <figure className="home-how-photo-panel">
               <img src="/editorial/intervention.webp" alt="Un professionnel échange avec son client à domicile" width={1122} height={1402} loading="lazy" decoding="async" />
             </figure>
           </div>
+          <ol className="home-how-step-grid">
+            {STEPS.map((step) => {
+              const { Icon } = step
+              return (
+                <li key={step.num} className="home-how-step">
+                  <span className="home-how-icon"><Icon size={20} aria-hidden="true" /></span>
+                  <div>
+                    <h3 style={{ ...syne, fontWeight: 700 }}>{step.title}</h3>
+                    <p style={{ ...body }}>{step.desc}</p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
         </div>
       </section>
 

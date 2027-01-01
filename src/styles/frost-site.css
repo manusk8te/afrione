@@ -356,3 +356,34 @@
   .afrione-home .home-trade-card__band { padding: 7px 8px; min-height: 50px; }
   .afrione-home .home-trade-card__arrow { flex: 0 0 27px; width: 27px; height: 27px; }
 }
+
+/* How it works: an editorial photo, distinct from the instructional steps. */
+.home-how-section { padding: clamp(36px, 5vw, 64px) 0; }
+.home-how-intro-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center; gap: clamp(24px, 5vw, 72px);
+}
+.home-how-kicker { color: #a63815; text-transform: uppercase; letter-spacing: .075em; font-size: 12px; font-weight: 700; margin: 0 0 12px; }
+.home-how-intro-layout .home-how-title { font-size: clamp(38px, 5vw, 64px); line-height: 1.01; margin: 0 0 18px; }
+.home-how-intro-layout .home-how-intro { max-width: 42ch; margin-bottom: 20px; }
+.home-how-photo-panel {
+  background: #f3ece4; border-radius: 20px; margin: 0; min-width: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; height: clamp(300px, 34vw, 416px);
+}
+.home-how-photo-panel img { width: auto; height: 100%; max-width: 100%; object-fit: contain; display: block; }
+.home-how-step-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px); margin: clamp(24px, 4vw, 40px) 0 0; list-style: none; padding: 0;
+}
+.home-how-step-grid .home-how-step { display: flex; flex-direction: column; padding: 16px; gap: 12px; border: 1px solid var(--ui-border); background: #fff; border-radius: 16px; min-width: 0; }
+@media (max-width: 850px) {
+  .home-how-intro-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .home-how-photo-panel { height: clamp(265px, 68vw, 360px); }
+  .home-how-step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-how-intro-layout .home-how-title { font-size: clamp(36px, 8vw, 48px); }
+}
+@media (max-width: 420px) {
+  .home-how-step-grid { grid-template-columns: minmax(0, 1fr); }
+  .home-how-step-grid .home-how-step { flex-direction: row; padding: 14px; }
+}
