@@ -91,7 +91,7 @@ export default function DesignPage() {
         title="Confirmer le paiement"
         description="12 500 FCFA seront bloqués en séquestre jusqu'à la fin de la mission. L'artisan est payé quand tu valides le travail."
         secondaryAction={{ label: 'Annuler' }}
-        primaryAction={{ label: 'Payer avec Jèko', closes: true }}
+        primaryAction={{ label: 'Payer en ligne', closes: true }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--text-secondary)' }}>
           <ShieldCheck size={16} aria-hidden="true" /> Paiement sécurisé : Wave, Orange Money, MTN, Moov

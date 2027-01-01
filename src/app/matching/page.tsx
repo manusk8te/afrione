@@ -233,7 +233,7 @@ function MatchingContent() {
 
               <div style={{display:'flex',alignItems:'flex-start',gap:'12px',background:'rgba(43,107,62,0.05)',border:'1px solid rgba(43,107,62,0.2)',borderRadius:'12px',padding:'16px',marginBottom:'24px'}}>
                 <Shield size={16} style={{color:'#2B6B3E',flexShrink:0,marginTop:'2px'}} />
-                <p style={{fontSize:'13px',color:'#7A7A6E'}}>Choisissez un artisan pour discuter du besoin. Le paiement Jèko s’ouvre après confirmation du devis.</p>
+                <p style={{fontSize:'13px',color:'#7A7A6E'}}>Choisissez un artisan pour discuter du besoin. Le paiement en ligne s’ouvre après confirmation du devis.</p>
               </div>
 
               <div style={{ position: 'sticky', bottom: 0, zIndex: 12, padding: '12px 0 max(12px, env(safe-area-inset-bottom))', background: 'var(--ui-canvas)' }}>

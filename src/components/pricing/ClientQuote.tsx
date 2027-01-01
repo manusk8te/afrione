@@ -11,7 +11,7 @@ type Quote = {
   service_total?: number | null
   materials_total?: number
   payment_simulation_id?: string | null
-  checkout?: { id: string; status: string; amount: number; urgent_before_matching: boolean } | null
+  checkout?: { id: string; status: string; amount: number; urgent_before_matching: boolean; provider?: 'jeko' | 'fineopay' } | null
   quote_request?: { status?: string }
 }
 
@@ -68,6 +68,8 @@ export default function ClientQuote({
     }
   }
 
+  const provider = quote?.checkout?.provider === 'fineopay' ? 'fineopay' : 'jeko'
+  const brand = provider === 'fineopay' ? 'FineoPay' : 'Jèko'
   const amount = quote?.checkout?.amount || quote?.total || estimate
   const category = encodeURIComponent(quote?.category ?? '')
   const artisanQuery = preferredArtisan ? `&artisan=${encodeURIComponent(preferredArtisan)}` : ''
@@ -79,7 +81,7 @@ export default function ClientQuote({
       <h1 className="diagnostic-price-amount" aria-live="polite">
         {amount ? <>{amount.toLocaleString('fr-FR')} <span>FCFA</span></> : calculating ? 'Calcul du prix…' : 'Prix à confirmer'}
       </h1>
-      {amount ? <p>{quote?.checkout?.status === 'paid' ? 'Montant payé sur Jèko' : indicative && !quote?.total ? 'Estimation indicative AfriOne · devis à confirmer avant paiement' : 'Estimation de votre intervention'}</p> : !calculating && reason && <p>{reason}</p>}
+      {amount ? <p>{quote?.checkout?.status === 'paid' ? `Montant payé sur ${brand}` : indicative && !quote?.total ? 'Estimation indicative AfriOne · devis à confirmer avant paiement' : 'Estimation de votre intervention'}</p> : !calculating && reason && <p>{reason}</p>}
       {!!quote?.materials_total && (
         <details>
           <summary>Détail du prix</summary>
@@ -90,9 +92,9 @@ export default function ClientQuote({
       {message && <p role="status">{message}</p>}
       {quote?.checkout ? (
         <Link className="diagnostic-price-action" href={quote.checkout.status === 'paid' && quote.checkout.urgent_before_matching
-          ? `/dispatch/${missionId}?paid=jeko`
-          : `/payment/jeko?mission=${missionId}&checkout=${quote.checkout.id}`}>
-          {quote.checkout.status === 'paid' ? 'Suivre mon intervention' : 'Reprendre le paiement Jèko'} <ArrowRight size={16} />
+          ? `/dispatch/${missionId}?paid=${provider}`
+          : `/payment/${provider}?mission=${missionId}&checkout=${quote.checkout.id}`}>
+          {quote.checkout.status === 'paid' ? 'Suivre mon intervention' : `Reprendre le paiement ${brand}`} <ArrowRight size={16} />
         </Link>
       ) : quote?.payment_simulation_id ? (
         <Link className="diagnostic-price-action" href={`/payment/success?mission=${missionId}`}>Voir le reçu <ArrowRight size={16} /></Link>

@@ -3,7 +3,7 @@ import {useEffect,useState} from 'react'
 import Link from 'next/link'
 import {clientApi} from '@/lib/client-api'
 import toast from 'react-hot-toast'
-import JekoCheckoutButton from '@/components/payment/JekoCheckoutButton'
+import PaymentCheckoutButton from '@/components/payment/PaymentCheckoutButton'
 const labels:Record<string,string>={diagnostic:'Demande à préciser',matching:'Recherche de prestataire',negotiation:'Accord et devis',payment:'Paiement confirmé',scheduled:'Intervention programmée',en_route:'Prestataire en route',en_cours:'Travaux en cours',pending_validation:'Travaux soumis au client',disputed:'Litige — clôture suspendue',completed:'Mission validée',cancelled:'Mission annulée'}
 export default function MissionWorkflow({missionId,role,onMission}:{missionId:string;role:string;onMission?:(patch:any)=>void}){
  const [data,setData]=useState<any>(null),[busy,setBusy]=useState(false),[error,setError]=useState('')
@@ -26,7 +26,7 @@ export default function MissionWorkflow({missionId,role,onMission}:{missionId:st
  {role==='client'&&m.status==='en_route'&&m.artisan_arrived_at&&<button className="btn-primary afrione-action" disabled={busy} onClick={()=>act('confirm_arrival')}>Je confirme que le prestataire est arrivé</button>}
  {role==='artisan'&&m.status==='en_route'&&m.artisan_arrived_at&&<p>Arrivée déclarée. Attendez la confirmation du client avant de commencer.</p>}
  {role==='client'&&m.status==='negotiation'&&m.is_test&&m.price_confirmed_version&&<button className="afrione-action" disabled={busy} onClick={()=>act('pay_test')}>Simuler le paiement pour tester le suivi</button>}
- {data.jeko_checkout_enabled&&role==='client'&&m.status==='negotiation'&&!m.is_test&&m.logic_version>=2&&m.provider_accepted_at&&m.price_confirmed_version&&<JekoCheckoutButton missionId={missionId} />}
+ {data.payment_checkout_enabled&&role==='client'&&m.status==='negotiation'&&(!m.is_test||data.payment_sandbox)&&m.logic_version>=2&&m.provider_accepted_at&&m.price_confirmed_version&&<PaymentCheckoutButton missionId={missionId} provider={data.payment_provider} sandbox={data.payment_sandbox} />}
  {m.status==='disputed'&&<p>Aucune validation automatique pendant le litige. Une décision administrative motivée est nécessaire.</p>}
  {m.status==='completed'&&<p>La mission est validée. Le statut d’un versement réel doit être confirmé séparément par le prestataire de paiement.</p>}
  {['scheduled','en_route','en_cours','pending_validation'].includes(m.status)&&<p><Link href={`/suivi/${missionId}`}>Ouvrir le suivi et les preuves de travaux</Link></p>}

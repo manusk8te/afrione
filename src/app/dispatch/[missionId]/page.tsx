@@ -111,7 +111,7 @@ export default function DispatchLoadingPage() {
 
   // ── Init : charger mission + lancer Realtime ──────────────────────────────
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('paid') === 'jeko') {
+    if (['jeko', 'fineopay'].includes(new URLSearchParams(window.location.search).get('paid') || '')) {
       setJeko(true)
       let active = true
       let pending = false

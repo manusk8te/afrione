@@ -4,6 +4,7 @@ import { jekoRequest, jekoSettings, reconcileJekoPayment } from '@/lib/jeko-chec
 import { findAllCandidates } from '@/lib/dispatch'
 import { resolveMissionViewer } from '@/lib/mission-auth'
 import { supabaseAdmin } from '@/lib/supabase'
+import { selectedPaymentProvider } from '@/lib/payment-provider'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,7 +15,7 @@ export async function POST(req: NextRequest) {
   const parsed = input.safeParse(await req.json().catch(() => null))
   if (!parsed.success) return reply('Devis ou mission invalide.', 400)
   const settings = jekoSettings()
-  if (!settings) return reply('Le paiement Jèko est temporairement indisponible.', 503)
+  if (!settings || selectedPaymentProvider() !== 'jeko') return reply('Le paiement Jèko est temporairement indisponible.', 503)
 
   const { mission_id, quote_revision, urgent } = parsed.data
   const access = await resolveMissionViewer(req, mission_id)
@@ -41,6 +42,7 @@ export async function POST(req: NextRequest) {
     return reply('Le paiement est temporairement indisponible.', 503)
   }
 
+  if (checkout.provider === 'fineopay') return NextResponse.json({ url: `/payment/fineopay?mission=${mission_id}&checkout=${checkout.id}` })
   const returnPath = `/payment/jeko?mission=${mission_id}&checkout=${checkout.id}`
   if (!checkout.created) return NextResponse.json({ url: returnPath })
 
@@ -106,7 +108,7 @@ export async function GET(req: NextRequest) {
   if (!access.ok) return access.res
   if (access.viewer.mission.client_id !== access.viewer.userId) return reply('Accès réservé au client.', 403)
   const { data: checkout, error } = await supabaseAdmin.from('jeko_checkouts')
-    .select('id,store_id,amount,status,request_id,redirect_url,urgent_before_matching').eq('id', id).eq('mission_id', mission).maybeSingle()
+    .select('id,store_id,amount,status,request_id,redirect_url,urgent_before_matching').eq('provider', 'jeko').eq('id', id).eq('mission_id', mission).maybeSingle()
   if (error) return reply('Suivi du paiement indisponible.', 503)
   if (!checkout) return reply('Paiement introuvable.', 404)
 

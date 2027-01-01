@@ -22,7 +22,7 @@ const WAVE_BASE = process.env.WAVE_ENV === 'sandbox'
   : 'https://api.wave.com/v1'
 
 export async function POST() {
-  return Response.json({ error: 'Utilisez le paiement Jèko depuis votre mission.' }, { status: 410 })
+  return Response.json({ error: 'Utilisez le paiement en ligne depuis votre mission.' }, { status: 410 })
 }
 
 // ── POLL SESSION STATUS ───────────────────────────────────────────────────────
