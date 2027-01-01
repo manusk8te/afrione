@@ -193,7 +193,7 @@ export default function AdminSourcesPage() {
             <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginTop: '2px' }}>Fiches publiques collectables + relevés de magasins, avec contrôle des prix</p>
           </div>
           {msg && (
-            <div style={{ background: 'rgba(43,107,62,0.1)', border: '1px solid rgba(43,107,62,0.3)', borderRadius: '8px', padding: '8px 14px', fontSize: '13px', color: '#2B6B3E' }}>
+            <div style={{ background: 'rgba(31,107,58,0.1)', border: '1px solid rgba(31,107,58,0.3)', borderRadius: 'var(--r-control)', padding: '8px 14px', fontSize: '13px', color: 'var(--ok)' }}>
               {msg}
             </div>
           )}
@@ -223,55 +223,55 @@ export default function AdminSourcesPage() {
         {/* ── SITES WEB ───────────────────────────────────────────────────────── */}
         <section className="mb-10">
           <div className="flex items-center justify-between mb-4">
-            <h2 style={{ fontSize: '15px', fontWeight: 600, color: '#C9A84C', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--wait)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Globe size={16} /> Sites web ({websites.length})
             </h2>
             <button
               onClick={() => setShowWebForm(v => !v)}
               className="afrione-gradient afrione-action"
-              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}
+              style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', color: 'white', border: 'none', borderRadius: 'var(--r-control)', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}
             >
               <Plus size={14} /> Ajouter un site
             </button>
           </div>
 
           {showWebForm && (
-            <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '12px', padding: '20px', marginBottom: '16px', boxShadow: NEU_SHADOW }}>
+            <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', padding: '20px', marginBottom: '16px', boxShadow: NEU_SHADOW }}>
               <h3 style={{ fontSize: '13px', fontWeight: 600, marginBottom: '16px', color: 'var(--ui-ink)' }}>Nouveau site web</h3>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '4px' }}>Nom du site *</label>
+                  <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px' }}>Nom du site *</label>
                   <input className="afrione-field" value={webName} onChange={e => setWebName(e.target.value)} placeholder="ex: CasaShop CI"
-                    style={{ width: '100%', padding: '8px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
+                    style={{ width: '100%', padding: '8px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '4px' }}>URL catalogue *</label>
+                  <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px' }}>URL catalogue *</label>
                   <input className="afrione-field" value={webUrl} onChange={e => setWebUrl(e.target.value)} placeholder="https://..."
-                    style={{ width: '100%', padding: '8px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
+                    style={{ width: '100%', padding: '8px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
                 </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '12px', marginBottom: '16px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '4px' }}>Type de scraper</label>
+                  <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px' }}>Type de scraper</label>
                   <select className="afrione-field" value={webScraper} onChange={e => setWebScraper(e.target.value)}
-                    style={{ width: '100%', padding: '8px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', color: 'var(--ui-ink)', fontSize: '13px' }}>
+                    style={{ width: '100%', padding: '8px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '13px' }}>
                     {SCRAPER_TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '4px' }}>Notes (format de la page, spécificités…)</label>
+                  <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px' }}>Notes (format de la page, spécificités…)</label>
                   <input className="afrione-field" value={webNotes} onChange={e => setWebNotes(e.target.value)} placeholder="ex: JSON dans window.__data.products"
-                    style={{ width: '100%', padding: '8px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
+                    style={{ width: '100%', padding: '8px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
                 </div>
               </div>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button onClick={addWebsite} disabled={saving}
                   className="afrione-gradient afrione-action"
-                  style={{ padding: '8px 20px', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontWeight: 600, opacity: saving ? 0.6 : 1 }}>
+                  style={{ padding: '8px 20px', color: 'white', border: 'none', borderRadius: 'var(--r-control)', fontSize: '13px', cursor: 'pointer', fontWeight: 600, opacity: saving ? 0.6 : 1 }}>
                   {saving ? 'Ajout…' : 'Ajouter'}
                 </button>
                 <button className="afrione-action" onClick={() => setShowWebForm(false)}
-                  style={{ padding: '8px 14px', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', border: '1px solid var(--ui-border)', borderRadius: '8px', fontSize: '13px', cursor: 'pointer' }}>
+                  style={{ padding: '8px 14px', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', fontSize: '13px', cursor: 'pointer' }}>
                   Annuler
                 </button>
               </div>
@@ -281,7 +281,7 @@ export default function AdminSourcesPage() {
           {loading ? (
             <div style={{ color: 'var(--ui-muted)', fontSize: '13px' }}>Chargement…</div>
           ) : websites.length === 0 ? (
-            <div style={{ color: '#8B95A5', fontSize: '13px', fontStyle: 'italic' }}>Aucun site web configuré. Ajoutez Jumia CI, CasaShop CI, etc.</div>
+            <div style={{ color: 'var(--ui-muted)', fontSize: '13px', fontStyle: 'italic' }}>Aucun site web configuré. Ajoutez Jumia CI, CasaShop CI, etc.</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {websites.map(src => (
@@ -307,14 +307,14 @@ export default function AdminSourcesPage() {
         {/* ── MAGASINS PHYSIQUES ───────────────────────────────────────────────── */}
         <section>
           <div className="flex items-center justify-between mb-4">
-            <h2 style={{ fontSize: '15px', fontWeight: 600, color: '#C9A84C', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <h2 style={{ fontSize: '15px', fontWeight: 600, color: 'var(--wait)', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Store size={16} /> Magasins physiques ({magasins.length})
             </h2>
-            <span style={{ fontSize: '12px', color: '#8B95A5' }}>Ajoutés par les artisans · à valider</span>
+            <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>Ajoutés par les artisans · à valider</span>
           </div>
 
           {loading ? null : magasins.length === 0 ? (
-            <div style={{ color: '#8B95A5', fontSize: '13px', fontStyle: 'italic' }}>Aucun magasin soumis par les artisans pour l'instant.</div>
+            <div style={{ color: 'var(--ui-muted)', fontSize: '13px', fontStyle: 'italic' }}>Aucun magasin soumis par les artisans pour l'instant.</div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {magasins.map(src => (
@@ -361,24 +361,24 @@ function SourceCard({
   const NEU_SMALL = 'var(--ui-shadow-soft)'
 
   return (
-    <div style={{ background: '#FFFFFF', border: `1px solid ${source.verified ? 'rgba(43,107,62,0.3)' : 'var(--ui-border)'}`, borderRadius: '12px', overflow: 'hidden', boxShadow: NEU_SMALL }}>
+    <div style={{ background: '#FFFFFF', border: `1px solid ${source.verified ? 'rgba(31,107,58,0.3)' : 'var(--ui-border)'}`, borderRadius: 'var(--r-control)', overflow: 'hidden', boxShadow: NEU_SMALL }}>
       {/* Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', cursor: 'pointer' }} onClick={onToggle}>
-        <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: isWeb ? 'rgba(201,168,76,0.1)' : 'rgba(232,93,38,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-          {isWeb ? <Globe size={15} color="#C9A84C" /> : <Store size={15} color="#E85D26" />}
+        <div style={{ width: '32px', height: '32px', borderRadius: 'var(--r-control)', background: isWeb ? 'rgba(201,168,76,0.1)' : 'rgba(232,93,38,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+          {isWeb ? <Globe size={15} color="#7a5200" /> : <Store size={15} color="#cf450d" />}
         </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span style={{ fontWeight: 600, fontSize: '14px', color: 'var(--ui-ink)' }}>{source.name}</span>
             {source.verified
-              ? <span style={{ fontSize: '10px', padding: '2px 7px', borderRadius: '10px', background: 'rgba(43,107,62,0.1)', color: '#2B6B3E', fontWeight: 600 }}>Vérifié</span>
-              : <span style={{ fontSize: '10px', padding: '2px 7px', borderRadius: '10px', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', fontWeight: 600, border: '1px solid var(--ui-border)' }}>En attente</span>
+              ? <span style={{ fontSize: '12px', padding: '2px 7px', borderRadius: 'var(--r-control)', background: 'rgba(31,107,58,0.1)', color: 'var(--ok)', fontWeight: 600 }}>Vérifié</span>
+              : <span style={{ fontSize: '12px', padding: '2px 7px', borderRadius: 'var(--r-control)', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', fontWeight: 600, border: '1px solid var(--ui-border)' }}>En attente</span>
             }
             {source.is_partner && <span>Partenaire AfriOne confirmé</span>}
-            {source.access_status && <span style={{fontSize:11}}>Accès : {source.access_status === 'blocked' ? 'automatisation bloquée' : source.access_status === 'unreachable' ? 'site non accessible au dernier contrôle' : source.access_status === 'available' ? 'site accessible au dernier contrôle' : 'à contrôler'}</span>}
+            {source.access_status && <span style={{fontSize: 12}}>Accès : {source.access_status === 'blocked' ? 'automatisation bloquée' : source.access_status === 'unreachable' ? 'site non accessible au dernier contrôle' : source.access_status === 'available' ? 'site accessible au dernier contrôle' : 'à contrôler'}</span>}
             {source.scraper_type && isWeb && (
-              <span style={{ fontSize: '10px', padding: '2px 7px', borderRadius: '10px', background: 'rgba(201,168,76,0.08)', color: '#C9A84C', border: '1px solid rgba(201,168,76,0.2)' }}>{source.scraper_type === 'public_catalogue' ? 'Fiches publiques' : source.scraper_type === 'manual' ? 'Relevé manuel' : source.scraper_type}</span>
+              <span style={{ fontSize: '12px', padding: '2px 7px', borderRadius: 'var(--r-control)', background: 'rgba(201,168,76,0.08)', color: 'var(--wait)', border: '1px solid rgba(201,168,76,0.2)' }}>{source.scraper_type === 'public_catalogue' ? 'Fiches publiques' : source.scraper_type === 'manual' ? 'Relevé manuel' : source.scraper_type}</span>
             )}
           </div>
           <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>
@@ -389,22 +389,22 @@ function SourceCard({
         <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }} onClick={e => e.stopPropagation()}>
           {isWeb && onScrape && (
             <button className="afrione-action" onClick={onScrape} disabled={scraping}
-              style={{ padding: '5px 10px', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.25)', borderRadius: '6px', color: '#C9A84C', fontSize: '11px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', opacity: scraping ? 0.6 : 1 }}>
+              style={{ padding: '5px 10px', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.25)', borderRadius: 'var(--r-control)', color: 'var(--wait)', fontSize: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', opacity: scraping ? 0.6 : 1 }}>
               <RefreshCw size={11} style={{ animation: scraping ? 'spin 1s linear infinite' : 'none' }} />
               {scraping ? 'Collecte…' : 'Actualiser les prix'}
             </button>
           )}
           {!source.verified && (
             <button className="afrione-action" onClick={onVerify}
-              style={{ padding: '5px 10px', background: 'rgba(43,107,62,0.08)', border: '1px solid rgba(43,107,62,0.25)', borderRadius: '6px', color: '#2B6B3E', fontSize: '11px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
+              style={{ padding: '5px 10px', background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.25)', borderRadius: 'var(--r-control)', color: 'var(--ok)', fontSize: '12px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <CheckCircle size={11} /> Valider
             </button>
           )}
           <button className="afrione-action" onClick={onDelete}
-            style={{ padding: '5px 8px', background: isConfirmingDelete ? 'rgba(239,68,68,0.12)' : 'rgba(239,68,68,0.05)', border: `1px solid ${isConfirmingDelete ? 'rgba(239,68,68,0.4)' : 'rgba(239,68,68,0.15)'}`, borderRadius: '6px', color: '#f87171', fontSize: '11px', cursor: 'pointer', fontWeight: isConfirmingDelete ? 700 : 400, whiteSpace: 'nowrap' }}>
+            style={{ padding: '5px 8px', background: isConfirmingDelete ? 'rgba(180,35,24,0.12)' : 'rgba(180,35,24,0.05)', border: `1px solid ${isConfirmingDelete ? 'rgba(180,35,24,0.4)' : 'rgba(180,35,24,0.15)'}`, borderRadius: 'var(--r-control)', color: 'var(--danger)', fontSize: '12px', cursor: 'pointer', fontWeight: isConfirmingDelete ? 700 : 400, whiteSpace: 'nowrap' }}>
             {isConfirmingDelete ? 'Confirmer ?' : <Trash2 size={11} />}
           </button>
-          {expanded ? <ChevronUp size={14} color="#8B95A5" /> : <ChevronDown size={14} color="#8B95A5" />}
+          {expanded ? <ChevronUp size={14} color="#6b615a" /> : <ChevronDown size={14} color="#6b615a" />}
         </div>
       </div>
 
@@ -416,7 +416,7 @@ function SourceCard({
           )}
           {source.url && (
             <a href={source.url} target="_blank" rel="noopener noreferrer"
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: '#C9A84C', marginBottom: '12px', textDecoration: 'none' }}>
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '12px', color: 'var(--wait)', marginBottom: '12px', textDecoration: 'none' }}>
               <ExternalLink size={11} /> {source.url}
             </a>
           )}
@@ -424,12 +424,12 @@ function SourceCard({
           {matLoading ? (
             <div style={{ color: 'var(--ui-muted)', fontSize: '12px' }}>Chargement…</div>
           ) : !materials || materials.length === 0 ? (
-            <div style={{ color: '#8B95A5', fontSize: '12px', fontStyle: 'italic' }}>
+            <div style={{ color: 'var(--ui-muted)', fontSize: '12px', fontStyle: 'italic' }}>
               <Package size={13} style={{ display: 'inline', marginRight: '6px' }} />
               Aucun article enregistré pour cette source.
             </div>
           ) : (
-            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', background: '#FFFFFF', borderRadius: '8px', overflow: 'hidden' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px', background: '#FFFFFF', borderRadius: 'var(--r-control)', overflow: 'hidden' }}>
               <thead>
                 <tr style={{ background: 'var(--ui-canvas)', borderBottom: '1px solid var(--ui-border)' }}>
                   <th style={{ textAlign: 'left', padding: '8px 10px', fontWeight: 600, color: 'var(--ui-muted)' }}>Article</th>
@@ -444,7 +444,7 @@ function SourceCard({
                   <tr key={mat.id} style={{ borderTop: '1px solid var(--ui-border)' }}>
                     <td style={{ padding: '8px 10px', color: 'var(--ui-ink)' }}>{mat.name}<small style={{display:'block'}}>Unité : {mat.unit} · {observationLabel(mat.price_provenance)} · {mat.observed_at ? new Date(mat.observed_at).toLocaleDateString('fr-FR') : 'date manquante'}</small>{(mat.evidence_url || mat.source_url) && <a href={mat.evidence_url || mat.source_url || ''} target="_blank" rel="noopener noreferrer">Voir le justificatif / produit</a>}</td>
                     <td style={{ padding: '8px 10px', color: 'var(--ui-muted)' }}>{mat.category}</td>
-                    <td style={{ padding: '8px 10px', textAlign: 'right', color: '#C9A84C', fontWeight: 600 }}>
+                    <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--wait)', fontWeight: 600 }}>
                       {mat.price_market?.toLocaleString('fr')} F
                     </td>
                     <td style={{ padding: '8px 10px', textAlign: 'right', color: 'var(--ui-muted)' }}>
@@ -452,10 +452,10 @@ function SourceCard({
                     </td>
                     <td style={{ padding: '8px 10px', textAlign: 'center' }}>
                       {mat.confirmed_at ? (
-                        <span style={{ fontSize: '10px', color: '#2B6B3E', fontWeight: 600 }}>✓ Confirmé</span>
+                        <span style={{ fontSize: '12px', color: 'var(--ok)', fontWeight: 600 }}>✓ Confirmé</span>
                       ) : (
                         <button className="afrione-action" onClick={() => onConfirmMaterial(mat.id)}
-                          style={{ fontSize: '10px', padding: '3px 10px', background: 'rgba(43,107,62,0.08)', border: '1px solid rgba(43,107,62,0.2)', borderRadius: '6px', color: '#2B6B3E', cursor: 'pointer' }}>
+                          style={{ fontSize: '12px', padding: '3px 10px', background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.2)', borderRadius: 'var(--r-control)', color: 'var(--ok)', cursor: 'pointer' }}>
                           Confirmer
                         </button>
                       )}

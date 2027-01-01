@@ -68,8 +68,8 @@ const FAQ_ITEMS = [
 ]
 
 const TRUST_PILLARS = [
-  { Icon: Shield,     title: 'Artisans vérifiés KYC', desc: "Chaque artisan passe une vérification d'identité et de compétence avant d'être admis sur la plateforme.",          stat: '100% contrôlés',   color: '#2B6B3E' },
-  { Icon: CreditCard, title: 'Paiement Jèko',          desc: "Le paiement passe par Jèko. Vous retrouvez sa confirmation dans votre mission.",                               stat: 'Confirmation en ligne', color: '#E85D26' },
+  { Icon: Shield,     title: 'Artisans vérifiés KYC', desc: "Chaque artisan passe une vérification d'identité et de compétence avant d'être admis sur la plateforme.",          stat: '100% contrôlés',   color: 'var(--ok)' },
+  { Icon: CreditCard, title: 'Paiement Jèko',          desc: "Le paiement passe par Jèko. Vous retrouvez sa confirmation dans votre mission.",                               stat: 'Confirmation en ligne', color: 'var(--accent)' },
   { Icon: Star,       title: 'Qualité garantie',       desc: 'Les avis disponibles permettent de comparer les profils avant de choisir.',                stat: 'Avis des clients',  color: '#C9A84C' },
   { Icon: Clock,      title: 'Mise en relation locale',      desc: 'Consultez les disponibilités et échangez avec les artisans de votre zone.',                 stat: 'Rapide et local',  color: '#C8B49A' },
 ]
@@ -84,7 +84,7 @@ const W   = '#FFFFFF'
 const W2  = 'var(--ui-canvas)'
 const T1  = 'var(--ui-ink)'
 const T2  = 'var(--ui-muted)'
-const T3  = '#8B95A5'
+const T3  = '#6b615a'
 const BO  = 'var(--ui-border)'
 
 const NEU_SHADOW    = 'var(--ui-shadow-card)'
@@ -118,7 +118,7 @@ export default function HomePage() {
     fetchArtisans()
   }, [])
 
-  const mono = { fontFamily: "'Tahoma', sans-serif" } as const
+  const mono = { fontFamily: 'var(--font-body)' } as const
   const syne = { fontFamily: "'Satoshi', sans-serif" }      as const
   const body = { fontFamily: "'Inter', sans-serif" } as const
 
@@ -132,13 +132,6 @@ export default function HomePage() {
           <div className="home-hero-content home-hero-centered">
             <motion.div variants={stagger} initial="hidden" animate="show" className="home-hero-copy">
 
-              {/* Badge */}
-              <motion.div variants={fadeUp}>
-                <div className="home-hero-badge" style={{ display: 'inline-flex', alignItems: 'center', padding: '6px 20px', borderRadius: '999px', background: 'rgba(255,255,255,0.18)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.3)', marginBottom: '22px' }}>
-                  <span style={{ ...mono, fontSize: '11px', color: 'rgba(255,255,255,0.9)', letterSpacing: '0.1em' }}>AFRIONE · ABIDJAN</span>
-                </div>
-              </motion.div>
-
               {/* Headline */}
               <h1 className="home-hero-title home-hero-centered-title" style={{ ...syne, fontWeight: 700, color: 'white' }}>
                 Trouvez le bon artisan au bon prix
@@ -146,7 +139,7 @@ export default function HomePage() {
 
               {/* Subtitle */}
               <motion.p variants={fadeUp} className="home-hero-subtitle"
-                style={{ ...body, fontSize: '16px', maxWidth: '52ch', color: 'rgba(255,255,255,0.82)', marginBottom: '24px', lineHeight: 1.65 }}>
+                style={{ ...body, fontSize: '16px', maxWidth: '52ch', color: 'rgba(255,255,255,0.95)', marginBottom: '24px', lineHeight: 1.65 }}>
                 Artisans vérifiés KYC, prix transparents, paiement sécurisé via Jèko.
                 Votre chantier, géré de bout en bout à Abidjan.
               </motion.p>
@@ -174,14 +167,14 @@ export default function HomePage() {
                   { Icon: CheckCircle, text: 'Paiement sécurisé Jèko' },
                 ].map(({ Icon, text }) => (
                   <div key={text} className="flex items-center gap-2">
-                    <Icon size={13} style={{ color: 'rgba(255,255,255,0.7)' }} />
-                    <span style={{ ...body, fontSize: '13px', color: 'rgba(255,255,255,0.7)' }}>{text}</span>
+                    <Icon size={13} style={{ color: 'rgba(255,255,255,0.92)' }} />
+                    <span style={{ ...body, fontSize: '13px', color: 'rgba(255,255,255,0.92)' }}>{text}</span>
                   </div>
                 ))}
               </motion.div>
 
               <motion.div variants={fadeIn} className="home-hero-trades">
-                <p style={{ ...mono, fontSize: '10px', color: 'rgba(255,255,255,0.55)', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '12px' }}>
+                <p style={{ ...mono, fontSize: '12px', color: 'rgba(255,255,255,0.92)', textTransform: 'none', letterSpacing: '0', marginBottom: '12px' }}>
                   Accès direct
                 </p>
                 <div className="home-trade-links">
@@ -271,26 +264,25 @@ export default function HomePage() {
         <div className="page-container">
           <figure className="home-featured-visual">
             <img src="/editorial/accueil-diagnostic-vocal-original.webp" alt="Illustration du concept de diagnostic vocal AfriOne, avec un artisan reçu à domicile" width={1440} height={810} loading="lazy" decoding="async" />
-            <figcaption>Aperçu du parcours vocal envisagé</figcaption>
+            <figcaption>Bientôt : décrivez votre panne à voix haute</figcaption>
           </figure>
           <div className="flex items-end justify-between mb-10">
             <div>
-              <span style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em' }}>ARTISANS EN VEDETTE</span>
               <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', color: T1, marginTop: '8px' }}>{topArtisans.some(a => a.rating_count > 0) ? 'Les mieux notés' : 'Artisans près de chez vous'}</h2>
               <p style={{ ...body, fontSize: '14px', color: T2, marginTop: '4px' }}>Tous vérifiés, tous fiables</p>
             </div>
             <Link href="/artisans"
               className="hidden sm:flex items-center gap-1 font-semibold hover:gap-2 transition-all"
-              style={{ fontSize: '14px', cursor: 'pointer', textDecoration: 'none', color: '#E85D26' }}>
+              style={{ fontSize: '14px', cursor: 'pointer', textDecoration: 'none', color: 'var(--accent)' }}>
               Voir tous <ChevronRight size={15} />
             </Link>
           </div>
 
           {loadingArtisans ? (
             <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-4">
-              <div style={{ background: W, borderRadius: '28px', padding: '24px', minHeight: '220px', boxShadow: NEU_SHADOW }} className="animate-pulse" />
+              <div style={{ background: W, borderRadius: 'var(--r-card)', padding: '24px', minHeight: '220px', boxShadow: NEU_SHADOW }} className="animate-pulse" />
               <div className="flex flex-col gap-4">
-                {[1, 2].map(i => <div key={i} style={{ background: W, borderRadius: '24px', height: '96px', boxShadow: NEU_SHADOW }} className="animate-pulse" />)}
+                {[1, 2].map(i => <div key={i} style={{ background: W, borderRadius: 'var(--r-card)', height: '96px', boxShadow: NEU_SHADOW }} className="animate-pulse" />)}
               </div>
             </div>
           ) : topArtisans.length > 0 ? (
@@ -302,14 +294,14 @@ export default function HomePage() {
                 const MetierIcon = METIER_ICON_MAP[a.metier] || Wrench
                 return (
                   <motion.div variants={fadeUp}
-                    style={{ background: W, borderRadius: '28px', padding: '24px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'default' }}
+                    style={{ background: W, borderRadius: 'var(--r-card)', padding: '24px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'default' }}
                     onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-2px)' }}
                     onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
                     <div className="flex items-start justify-between mb-5">
-                      <div style={{ width: '64px', height: '64px', borderRadius: '20px', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
+                      <div style={{ width: '64px', height: '64px', borderRadius: 'var(--r-card)', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
                         {a.users?.avatar_url
                           ? <img src={a.users.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-                          : <MetierIcon size={26} style={{ color: '#E85D26' }} />
+                          : <MetierIcon size={26} style={{ color: 'var(--accent)' }} />
                         }
                       </div>
                       <span className="badge-green">Vérifié</span>
@@ -327,7 +319,7 @@ export default function HomePage() {
                         <span style={{ ...syne, fontWeight: 600, fontSize: '14px', color: T1 }}>{a.rating_count > 0 ? a.rating_avg.toFixed(1) : 'Nouveau'}</span>
                       </div>
                       <div className="flex items-center gap-1" style={{ ...body, fontSize: '13px', color: T2 }}>
-                        <CheckCircle size={12} style={{ color: '#2B6B3E' }} />
+                        <CheckCircle size={12} style={{ color: 'var(--ok)' }} />
                         {a.mission_count || 0} missions
                       </div>
                       {a.tarif_min > 0 && (
@@ -349,14 +341,14 @@ export default function HomePage() {
                   const MetierIcon = METIER_ICON_MAP[a.metier] || Wrench
                   return (
                     <motion.div key={a.id} variants={fadeUp}
-                      style={{ background: W, borderRadius: '24px', padding: '16px 20px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'default' }}
+                      style={{ background: W, borderRadius: 'var(--r-card)', padding: '16px 20px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'default' }}
                       onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-1px)' }}
                       onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
                       <div className="flex items-center gap-3">
-                        <div style={{ width: '44px', height: '44px', borderRadius: '14px', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
+                        <div style={{ width: '44px', height: '44px', borderRadius: 'var(--r-card)', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
                           {a.users?.avatar_url
                             ? <img src={a.users.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
-                            : <MetierIcon size={18} style={{ color: '#E85D26' }} />
+                            : <MetierIcon size={18} style={{ color: 'var(--accent)' }} />
                           }
                         </div>
                         <div className="flex-1 min-w-0">
@@ -368,7 +360,7 @@ export default function HomePage() {
                             {a.users?.quartier && <><span style={{ color: BO }}>·</span><MapPin size={10} />{a.users.quartier}</>}
                           </div>
                         </div>
-                        <span className="badge-green flex-shrink-0" style={{ fontSize: '11px' }}>Vérifié</span>
+                        <span className="badge-green flex-shrink-0" style={{ fontSize: '12px' }}>Vérifié</span>
                       </div>
                       <div className="flex items-center gap-4 mt-3 pt-3" style={{ borderTop: `1px solid ${BO}` }}>
                         <div className="flex items-center gap-1">
@@ -378,7 +370,7 @@ export default function HomePage() {
                         {a.mission_count > 0 && <span style={{ ...body, fontSize: '12px', color: T2 }}>{a.mission_count || 0} missions</span>}
                         <Link href={`/artisans/${a.id}`}
                           className="ml-auto flex items-center gap-1 hover:gap-2 transition-all"
-                          style={{ fontSize: '12px', fontWeight: 600, color: '#E85D26', cursor: 'pointer', textDecoration: 'none' }}>
+                          style={{ fontSize: '12px', fontWeight: 600, color: 'var(--accent)', cursor: 'pointer', textDecoration: 'none' }}>
                           Voir <ChevronRight size={12} />
                         </Link>
                       </div>
@@ -405,7 +397,6 @@ export default function HomePage() {
       <section style={{ background: W, padding: '80px 16px' }}>
         <div className="page-container">
           <div className="mb-14">
-            <span style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em' }}>POURQUOI AFRIONE</span>
             <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 3.5vw, 42px)', lineHeight: 1.05, color: T1, marginTop: '8px', maxWidth: '20ch' }}>
               Construit pour que vous ayez confiance.
             </h2>
@@ -414,16 +405,16 @@ export default function HomePage() {
             className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {TRUST_PILLARS.map(({ Icon, title, desc, stat, color }) => (
               <motion.div key={title} variants={fadeUp}
-                style={{ background: W, borderRadius: '28px', padding: '28px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out' }}
+                style={{ background: W, borderRadius: 'var(--r-card)', padding: '28px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out' }}
                 onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-2px)' }}
                 onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
                 <div className="flex items-start gap-4 mb-4">
-                  <div style={{ width: '52px', height: '52px', borderRadius: '16px', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: '52px', height: '52px', borderRadius: 'var(--r-card)', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Icon size={20} style={{ color }} />
                   </div>
                   <div>
                     <h3 style={{ ...syne, fontWeight: 700, fontSize: '16px', color: T1, marginBottom: '4px' }}>{title}</h3>
-                    <span style={{ ...mono, fontSize: '10px', color, opacity: 0.9, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{stat}</span>
+                    <span style={{ ...mono, fontSize: '12px', color, opacity: 0.9, textTransform: 'none', letterSpacing: '0' }}>{stat}</span>
                   </div>
                 </div>
                 <p style={{ ...body, fontSize: '13px', color: T2, lineHeight: 1.65 }}>{desc}</p>
@@ -439,13 +430,12 @@ export default function HomePage() {
           <div className="page-container">
             <div className="flex items-end justify-between mb-10">
               <div>
-                <span style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em' }}>STRUCTURES PARTENAIRES</span>
                 <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 3vw, 40px)', color: T1, marginTop: '8px' }}>Entreprises multi-corps</h2>
                 <p style={{ ...body, fontSize: '14px', color: T2, marginTop: '4px' }}>Des équipes complètes pour vos grands travaux</p>
               </div>
               <Link href="/entreprises"
                 className="hidden sm:flex items-center gap-1 font-semibold hover:gap-2 transition-all"
-                style={{ fontSize: '14px', cursor: 'pointer', textDecoration: 'none', color: '#E85D26' }}>
+                style={{ fontSize: '14px', cursor: 'pointer', textDecoration: 'none', color: 'var(--accent)' }}>
                 Voir tout <ChevronRight size={15} />
               </Link>
             </div>
@@ -456,7 +446,7 @@ export default function HomePage() {
                   <motion.div key={e.id} variants={fadeUp}>
                     <Link href={`/entreprise-space/dashboard?id=${e.id}`} style={{ textDecoration: 'none' }}>
                       <div
-                        style={{ background: W, borderRadius: '28px', overflow: 'hidden', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'pointer' }}
+                        style={{ background: W, borderRadius: 'var(--r-card)', overflow: 'hidden', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out', cursor: 'pointer' }}
                         onMouseEnter={el => { (el.currentTarget as HTMLElement).style.boxShadow = NEU_HOVER; (el.currentTarget as HTMLElement).style.transform = 'translateY(-2px)' }}
                         onMouseLeave={el => { (el.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW; (el.currentTarget as HTMLElement).style.transform = '' }}>
                         <div style={{ height: '110px', overflow: 'hidden', background: e.banner_url ? W : `linear-gradient(135deg, ${W2}, ${W})`, position: 'relative' }}>
@@ -470,7 +460,7 @@ export default function HomePage() {
                         <div style={{ padding: '16px 20px 20px' }}>
                           <div className="flex items-start justify-between mb-2">
                             <h3 style={{ ...syne, fontWeight: 700, fontSize: '15px', color: T1 }}>{e.name}</h3>
-                            <span className="badge-green" style={{ flexShrink: 0, marginLeft: '8px', fontSize: '11px' }}>Vérifié</span>
+                            <span className="badge-green" style={{ flexShrink: 0, marginLeft: '8px', fontSize: '12px' }}>Vérifié</span>
                           </div>
                           {e.description && (
                             <p style={{ ...body, fontSize: '12px', color: T2, marginBottom: '10px', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as any }}>
@@ -479,13 +469,13 @@ export default function HomePage() {
                           )}
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginBottom: '12px' }}>
                             {(e.secteurs || []).slice(0, 3).map((s: string) => (
-                              <span key={s} style={{ ...body, fontSize: '11px', background: W, boxShadow: NEU_SMALL, padding: '2px 10px', borderRadius: '10px', color: T2 }}>{s}</span>
+                              <span key={s} style={{ ...body, fontSize: '12px', background: W, boxShadow: NEU_SMALL, padding: '2px 10px', borderRadius: 'var(--r-control)', color: T2 }}>{s}</span>
                             ))}
-                            {(e.secteurs || []).length > 3 && <span style={{ ...body, fontSize: '11px', color: T3 }}>+{e.secteurs.length - 3}</span>}
+                            {(e.secteurs || []).length > 3 && <span style={{ ...body, fontSize: '12px', color: T3 }}>+{e.secteurs.length - 3}</span>}
                           </div>
                           <div className="flex items-center justify-between pt-3" style={{ borderTop: `1px solid ${BO}` }}>
                             <span style={{ ...body, fontSize: '12px', color: T2 }}>{(e.artisan_pros || []).length} artisan{(e.artisan_pros || []).length !== 1 ? 's' : ''}</span>
-                            <span style={{ ...syne, fontSize: '12px', fontWeight: 600, color: '#E85D26' }}>Voir l'équipe →</span>
+                            <span style={{ ...syne, fontSize: '12px', fontWeight: 600, color: 'var(--accent)' }}>Voir l'équipe →</span>
                           </div>
                         </div>
                       </div>
@@ -498,10 +488,10 @@ export default function HomePage() {
                 <motion.div variants={fadeUp}>
                   <Link href={`/entreprise-space/dashboard?id=${topEntreprises[2].id}`} style={{ textDecoration: 'none' }}>
                     <div
-                      style={{ background: W, borderRadius: '24px', display: 'flex', alignItems: 'center', gap: '16px', padding: '14px 20px', cursor: 'pointer', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out' }}
+                      style={{ background: W, borderRadius: 'var(--r-card)', display: 'flex', alignItems: 'center', gap: '16px', padding: '14px 20px', cursor: 'pointer', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out' }}
                       onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-1px)' }}
                       onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
-                      <div style={{ width: '48px', height: '48px', flexShrink: 0, borderRadius: '12px', overflow: 'hidden', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ width: '48px', height: '48px', flexShrink: 0, borderRadius: 'var(--r-control)', overflow: 'hidden', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {topEntreprises[2].banner_url
                           ? <img src={topEntreprises[2].banner_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                           : <Building2 size={18} style={{ color: T3 }} />
@@ -514,7 +504,7 @@ export default function HomePage() {
                           {(topEntreprises[2].secteurs || []).length > 0 && ` · ${(topEntreprises[2].secteurs || []).slice(0, 2).join(', ')}`}
                         </div>
                       </div>
-                      <span className="badge-green flex-shrink-0" style={{ fontSize: '11px' }}>Vérifié</span>
+                      <span className="badge-green flex-shrink-0" style={{ fontSize: '12px' }}>Vérifié</span>
                       <ChevronRight size={14} style={{ color: T3, flexShrink: 0 }} />
                     </div>
                   </Link>
@@ -532,10 +522,10 @@ export default function HomePage() {
             style={{ background: W, boxShadow: NEU_SHADOW }}>
             <div style={{ flex: 1, minWidth: '260px' }}>
               <div className="flex items-center gap-3 mb-4">
-                <div style={{ width: '44px', height: '44px', borderRadius: '14px', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Building2 size={18} style={{ color: '#E85D26' }} />
+                <div style={{ width: '44px', height: '44px', borderRadius: 'var(--r-card)', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <Building2 size={18} style={{ color: 'var(--accent)' }} />
                 </div>
-                <span style={{ ...mono, fontSize: '11px', color: '#E85D26', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
+                <span style={{ ...mono, fontSize: '12px', color: 'var(--accent)', textTransform: 'none', letterSpacing: '0', fontWeight: 700 }}>
                   Structures professionnelles
                 </span>
               </div>
@@ -552,7 +542,7 @@ export default function HomePage() {
                 style={{ whiteSpace: 'nowrap', ...syne, display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                 <Building2 size={15} /> Créer mon espace entreprise
               </Link>
-              <p style={{ ...mono, fontSize: '11px', color: T3, textAlign: 'center' }}>Validation sous 24h · Gratuit</p>
+              <p style={{ ...mono, fontSize: '12px', color: T3, textAlign: 'center' }}>Validation sous 24h · Gratuit</p>
             </div>
           </div>
         </div>
@@ -566,7 +556,7 @@ export default function HomePage() {
             {/* Orange animated CTA card */}
             <div className="afrione-gradient rounded-[32px] py-16 px-10 flex flex-col justify-center items-center text-center"
               style={{ boxShadow: '0 20px 60px rgba(232,93,38,0.3)' }}>
-              <p style={{ ...mono, fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.1em', color: 'rgba(255,255,255,0.65)', marginBottom: '16px' }}>
+              <p style={{ ...mono, fontSize: '12px', textTransform: 'none', letterSpacing: '0', color: 'rgba(255,255,255,0.65)', marginBottom: '16px' }}>
                 Pour les artisans
               </p>
               <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(28px, 3.5vw, 46px)', lineHeight: 1, letterSpacing: '-0.03em', color: 'white', marginBottom: '16px' }}>
@@ -578,7 +568,7 @@ export default function HomePage() {
               <Link className="afrione-action" href="/auth?tab=signup&role=artisan&redirect=%2Fartisan-space%2Fregister"
                 style={{
                   display: 'inline-flex', alignItems: 'center', gap: '8px',
-                  padding: '13px 28px', background: W, borderRadius: '16px',
+                  padding: '13px 28px', background: W, borderRadius: 'var(--r-card)',
                   color: T1, fontSize: '14px', fontWeight: 700, ...syne,
                   textDecoration: 'none', cursor: 'pointer',
                   boxShadow: NEU_SHADOW, transition: 'transform 0.15s, box-shadow 0.15s',
@@ -591,7 +581,7 @@ export default function HomePage() {
 
             {/* FAQ accordion */}
             <div className="flex flex-col justify-center gap-2">
-              <p style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '16px' }}>
+              <p style={{ ...mono, fontSize: '12px', color: T3, textTransform: 'none', letterSpacing: '0', marginBottom: '16px' }}>
                 Questions fréquentes
               </p>
               {FAQ_ITEMS.map((item, i) => {
@@ -601,7 +591,7 @@ export default function HomePage() {
                     onClick={() => setFaqOpen(isOpen ? null : i)}
                     style={{
                       background: W,
-                      borderRadius: '20px',
+                      borderRadius: 'var(--r-card)',
                       padding: '14px 16px',
                       cursor: 'pointer',
                       boxShadow: isOpen ? NEU_INSET_DEEP : NEU_SHADOW,
@@ -610,7 +600,7 @@ export default function HomePage() {
                     <div className="flex items-center justify-between gap-3">
                       <span style={{ ...syne, fontWeight: 700, fontSize: '14px', color: T1, lineHeight: 1.35 }}>{item.q}</span>
                       {isOpen
-                        ? <ChevronUp size={16} style={{ color: '#E85D26', flexShrink: 0 }} />
+                        ? <ChevronUp size={16} style={{ color: 'var(--accent)', flexShrink: 0 }} />
                         : <ChevronDown size={16} style={{ color: T3, flexShrink: 0 }} />
                       }
                     </div>
@@ -685,16 +675,16 @@ export default function HomePage() {
               <h4 style={{ ...syne, fontWeight: 700, fontSize: '13px', color: T1, marginBottom: '16px', letterSpacing: '-0.01em' }}>Votre espace</h4>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <Link className="afrione-action" href="/artisan-space/dashboard"
-                  style={{ background: W, borderRadius: '10px', boxShadow: NEU_SMALL, display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '9px 14px', fontSize: '13px', color: T1, textDecoration: 'none', cursor: 'pointer', ...syne, fontWeight: 600, transition: 'box-shadow 0.2s' }}
+                  style={{ background: W, borderRadius: 'var(--r-control)', boxShadow: NEU_SMALL, display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '9px 14px', fontSize: '13px', color: T1, textDecoration: 'none', cursor: 'pointer', ...syne, fontWeight: 600, transition: 'box-shadow 0.2s' }}
                   onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW}
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SMALL}>
-                  <Wrench size={13} style={{ color: '#E85D26' }} /> Espace artisan
+                  <Wrench size={13} style={{ color: 'var(--accent)' }} /> Espace artisan
                 </Link>
                 <Link className="afrione-action" href="/entreprise-space/register"
-                  style={{ background: W, borderRadius: '10px', boxShadow: NEU_SMALL, display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '9px 14px', fontSize: '13px', color: T1, textDecoration: 'none', cursor: 'pointer', ...syne, fontWeight: 600, transition: 'box-shadow 0.2s' }}
+                  style={{ background: W, borderRadius: 'var(--r-control)', boxShadow: NEU_SMALL, display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '9px 14px', fontSize: '13px', color: T1, textDecoration: 'none', cursor: 'pointer', ...syne, fontWeight: 600, transition: 'box-shadow 0.2s' }}
                   onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW}
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SMALL}>
-                  <Building2 size={13} style={{ color: '#C9A84C' }} /> Espace entreprise
+                  <Building2 size={13} style={{ color: 'var(--wait)' }} /> Espace entreprise
                 </Link>
               </div>
             </div>
@@ -702,10 +692,10 @@ export default function HomePage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4"
             style={{ borderTop: `1px solid ${BO}`, paddingTop: '20px', paddingBottom: '8px' }}>
-            <p style={{ ...mono, fontSize: '11px', color: T3 }}>
+            <p style={{ ...mono, fontSize: '12px', color: T3 }}>
               © 2025 AFRIONE · Abidjan, Côte d'Ivoire · Tous droits réservés
             </p>
-            <p style={{ ...mono, fontSize: '11px', color: T3 }}>
+            <p style={{ ...mono, fontSize: '12px', color: T3 }}>
               Artisans vérifiés · Paiement sécurisé par Jèko · KYC
             </p>
           </div>

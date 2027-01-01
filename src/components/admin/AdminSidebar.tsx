@@ -57,9 +57,9 @@ export default function AdminSidebar({
 
     const badge = item.id === 'litiges' && litigeCount > 0 ? (
       <span style={{
-        marginLeft: 'auto', minWidth: '18px', height: '18px', borderRadius: '9px',
-        background: litigeNotif ? '#ef4444' : 'rgba(239,68,68,0.4)',
-        color: 'white', fontSize: '10px', fontWeight: 700,
+        marginLeft: 'auto', minWidth: '18px', height: '18px', borderRadius: 'var(--r-control)',
+        background: litigeNotif ? '#b42318' : 'rgba(180,35,24,0.4)',
+        color: 'white', fontSize: '12px', fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px',
         flexShrink: 0,
       }}>
@@ -67,9 +67,9 @@ export default function AdminSidebar({
       </span>
     ) : item.id === 'questionnaire' && questionnaireCount > 0 ? (
       <span style={{
-        marginLeft: 'auto', minWidth: '18px', height: '18px', borderRadius: '9px',
-        background: '#E85D26',
-        color: 'white', fontSize: '10px', fontWeight: 700,
+        marginLeft: 'auto', minWidth: '18px', height: '18px', borderRadius: 'var(--r-control)',
+        background: 'var(--accent)',
+        color: 'white', fontSize: '12px', fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px',
         flexShrink: 0,
       }}>
@@ -77,9 +77,9 @@ export default function AdminSidebar({
       </span>
     ) : item.id === 'cas-c' && casCCount > 0 ? (
       <span style={{
-        marginLeft: 'auto', minWidth: '18px', height: '18px', borderRadius: '9px',
+        marginLeft: 'auto', minWidth: '18px', height: '18px', borderRadius: 'var(--r-control)',
         background: '#C9A84C',
-        color: 'white', fontSize: '10px', fontWeight: 700,
+        color: 'white', fontSize: '12px', fontWeight: 700,
         display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 4px',
         flexShrink: 0,
       }}>
@@ -90,14 +90,15 @@ export default function AdminSidebar({
     const sharedStyle: React.CSSProperties = {
       display: 'flex',
       alignItems: 'center',
+      justifyContent: compact ? 'center' : 'flex-start',
       gap: compact ? '0' : '10px',
       flexDirection: compact ? 'column' : 'row',
       padding: compact ? '8px 10px' : '10px 14px',
-      borderRadius: '10px',
-      fontSize: compact ? '10px' : '13px',
+      borderRadius: 'var(--r-control)',
+      fontSize: compact ? '12px' : '14px',
       fontWeight: isActive ? 600 : 400,
-      color: isActive ? '#FF9A6C' : '#BBC5BE',
-      background: isActive ? 'rgba(232,93,38,0.12)' : 'transparent',
+      color: isActive ? '#ffb08a' : '#cfc7c0',
+      background: isActive ? 'rgba(232,93,38,0.2)' : 'transparent',
       border: 'none',
       cursor: 'pointer',
       textDecoration: 'none',
@@ -118,14 +119,14 @@ export default function AdminSidebar({
           <span style={{
             position: 'absolute', top: '4px', right: '4px',
             width: '8px', height: '8px', borderRadius: '50%',
-            background: litigeNotif ? '#ef4444' : 'rgba(239,68,68,0.6)',
+            background: litigeNotif ? '#b42318' : 'rgba(180,35,24,0.6)',
           }} />
         )}
         {compact && questionnaireCount > 0 && item.id === 'questionnaire' && (
           <span style={{
             position: 'absolute', top: '4px', right: '4px',
             width: '8px', height: '8px', borderRadius: '50%',
-            background: '#E85D26',
+            background: 'var(--accent)',
           }} />
         )}
         {compact && casCCount > 0 && item.id === 'cas-c' && (
@@ -156,7 +157,7 @@ export default function AdminSidebar({
         flexDirection: 'column',
         width: '220px',
         flexShrink: 0,
-        background: '#151C18',
+        background: 'var(--ui-ink)',
         borderRight: '1px solid rgba(255,255,255,0.07)',
         minHeight: '100vh',
         padding: '24px 12px',
@@ -177,12 +178,12 @@ export default function AdminSidebar({
 
         {/* Admin info */}
         <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(255,255,255,0.07)', display: 'flex', alignItems: 'center', gap: '10px', marginTop: '8px' }}>
-          <div style={{ width: '30px', height: '30px', background: '#E85D26', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px', color: 'white', flexShrink: 0 }}>
+          <div style={{ width: '30px', height: '30px', background: 'var(--accent)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '13px', color: 'white', flexShrink: 0 }}>
             {adminName[0]?.toUpperCase()}
           </div>
           <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: '12px', fontWeight: 600, color: '#FAFAF5', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{adminName}</div>
-            <div style={{ fontSize: '10px', color: '#7A7A6E' }}>Admin AfriOne</div>
+            <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ui-canvas)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{adminName}</div>
+            <div style={{ fontSize: '12px', color: '#cfc7c0' }}>Administrateur</div>
           </div>
         </div>
       </aside>
@@ -192,7 +193,7 @@ export default function AdminSidebar({
         alignItems: 'center',
         gap: '4px',
         padding: '8px 12px',
-        background: '#0F1410',
+        background: 'var(--ui-ink)',
         borderBottom: '1px solid rgba(255,255,255,0.07)',
         position: 'sticky',
         top: 0,
@@ -200,7 +201,7 @@ export default function AdminSidebar({
         overflowX: 'auto',
         flexShrink: 0,
       }} className="flex lg:hidden">
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '36px', background: 'transparent', borderRadius: '8px', marginRight: '8px', flexShrink: 0 }}>
+        <Link href="/" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '36px', background: 'transparent', borderRadius: 'var(--r-control)', marginRight: '8px', flexShrink: 0 }}>
           <img src="/afrione-logo-official.png" alt="AfriOne" width={30} height={24} style={{objectFit:"contain"}} />
         </Link>
         {ADMIN_NAV.map(item => renderItem(item, true))}

@@ -135,7 +135,7 @@ export default function AdminDashboard() {
             setLitigeNotif(true)
             toast('Nouveau litige ouvert !', {
               duration: 6000,
-              style: { background: '#FFFFFF', color: 'var(--ui-ink)', border: '1px solid rgba(239,68,68,0.4)' },
+              style: { background: '#FFFFFF', color: 'var(--ui-ink)', border: '1px solid rgba(180,35,24,0.4)' },
             })
             loadAll()
           }
@@ -243,31 +243,31 @@ export default function AdminDashboard() {
       <main className="afrione-admin-content" style={{ flex: 1, padding: '24px 32px', maxWidth: '1200px', minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '32px' }}>
           <div>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 700, color: 'var(--ui-ink)' }}>Dashboard Admin</h1>
+            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '28px', fontWeight: 700, color: 'var(--ui-ink)' }}>Administration</h1>
             <p style={{ fontSize: '13px', color: 'var(--ui-muted)', marginTop: '4px' }}>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</p>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            {actionMsg && <span style={{ fontSize: '12px', color: '#2B6B3E', background: 'rgba(43,107,62,0.1)', padding: '6px 14px', borderRadius: '20px' }}>{actionMsg}</span>}
+            {actionMsg && <span style={{ fontSize: '12px', color: 'var(--ok)', background: 'rgba(31,107,58,0.1)', padding: '6px 14px', borderRadius: 'var(--r-pill)' }}>{actionMsg}</span>}
             {litigeNotif && (
               <button className="afrione-action" onClick={() => { setTab('litiges'); setLitigeNotif(false) }} style={{
                 display: 'flex', alignItems: 'center', gap: '8px',
-                background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.35)',
-                padding: '6px 14px', borderRadius: '20px', cursor: 'pointer',
+                background: 'rgba(180,35,24,0.08)', border: '1px solid rgba(180,35,24,0.35)',
+                padding: '6px 14px', borderRadius: 'var(--r-pill)', cursor: 'pointer',
               }}>
-                <Bell size={13} color="#ef4444" />
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#ef4444' }}>Nouveau litige</span>
+                <Bell size={13} color="#b42318" />
+                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--danger)' }}>Nouveau litige</span>
               </button>
             )}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(43,107,62,0.08)', border: '1px solid rgba(43,107,62,0.2)', padding: '6px 14px', borderRadius: '20px' }}>
-              <span style={{ width: '8px', height: '8px', background: '#2B6B3E', borderRadius: '50%', display: 'inline-block' }} />
-              <span style={{ fontSize: '11px', fontFamily: 'var(--font-body)', color: '#2B6B3E' }}>SYSTÈME OPÉRATIONNEL</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.2)', padding: '6px 14px', borderRadius: 'var(--r-pill)' }}>
+              <span style={{ width: '8px', height: '8px', background: 'var(--ok)', borderRadius: '50%', display: 'inline-block' }} />
+              <span style={{ fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ok)' }}>Système opérationnel</span>
             </div>
           </div>
         </div>
 
         {loading ? (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '200px' }}>
-            <div style={{ width: '40px', height: '40px', border: '4px solid rgba(232,93,38,0.2)', borderTop: '4px solid #E85D26', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+            <div style={{ width: '40px', height: '40px', border: '4px solid rgba(232,93,38,0.2)', borderTop: '4px solid var(--accent)', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
           </div>
         ) : (
           <>
@@ -279,19 +279,19 @@ export default function AdminDashboard() {
                 {litiges.length > 0 && (
                   <button className="afrione-action" onClick={() => { setTab('litiges'); setLitigeNotif(false) }} style={{
                     display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 20px',
-                    background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.25)',
-                    borderRadius: '16px', cursor: 'pointer', textAlign: 'left', width: '100%',
+                    background: 'rgba(180,35,24,0.06)', border: '1px solid rgba(180,35,24,0.25)',
+                    borderRadius: 'var(--r-card)', cursor: 'pointer', textAlign: 'left', width: '100%',
                   }}>
-                    <AlertCircle size={20} color="#ef4444" style={{ flexShrink: 0 }} />
+                    <AlertCircle size={20} color="#b42318" style={{ flexShrink: 0 }} />
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontWeight: 700, fontSize: '14px', color: '#ef4444' }}>
+                      <div style={{ fontWeight: 700, fontSize: '14px', color: 'var(--danger)' }}>
                         {litiges.length} litige{litiges.length > 1 ? 's' : ''} ouvert{litiges.length > 1 ? 's' : ''} — intervention requise
                       </div>
-                      <div style={{ fontSize: '12px', color: 'rgba(239,68,68,0.7)', marginTop: '2px' }}>
+                      <div style={{ fontSize: '12px', color: 'rgba(180,35,24,0.7)', marginTop: '2px' }}>
                         Cliquez pour examiner et arbitrer
                       </div>
                     </div>
-                    <span style={{ fontSize: '13px', color: '#ef4444', fontWeight: 600 }}>Voir →</span>
+                    <span style={{ fontSize: '13px', color: 'var(--danger)', fontWeight: 600 }}>Voir →</span>
                   </button>
                 )}
 
@@ -313,21 +313,21 @@ export default function AdminDashboard() {
                   ]
                   const todoCount = stages.filter(x => x.todo).length
                   return (
-                    <section style={{ background: '#fff', border: '1px solid var(--ui-border)', borderRadius: '20px', padding: '20px' }}>
+                    <section style={{ background: '#fff', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '20px' }}>
                       <h2 style={{ margin: 0, fontSize: '17px', fontWeight: 700, color: 'var(--ui-ink)' }}>Parcours des artisans</h2>
                       <p style={{ margin: '4px 0 16px', fontSize: '13px', color: 'var(--ui-muted)', lineHeight: 1.5 }}>
                         Inscription, puis carte d’identité (KYC), puis questionnaire. {todoCount ? `${todoCount} file${todoCount > 1 ? 's' : ''} à traiter ci-dessous.` : 'Rien à traiter pour le moment.'}
                       </p>
                       <div style={{ display: 'grid', gap: '10px' }}>
                         {stages.map((st, i) => (
-                          <div key={st.label} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', borderRadius: '14px', background: st.todo ? '#fff1e8' : 'var(--ui-canvas)', border: st.todo ? '1px solid rgba(194,65,12,0.3)' : '1px solid transparent', flexWrap: 'wrap' }}>
-                            <span style={{ width: 28, height: 28, borderRadius: 999, display: 'grid', placeItems: 'center', background: st.todo ? '#c2410c' : '#e9e1d9', color: st.todo ? '#fff' : '#4a3d33', fontWeight: 700, fontSize: 13 }}>{i + 1}</span>
+                          <div key={st.label} style={{ display: 'flex', alignItems: 'center', gap: '14px', padding: '12px 14px', borderRadius: 'var(--r-card)', background: st.todo ? '#fff1e8' : 'var(--ui-canvas)', border: st.todo ? '1px solid rgba(207,69,13,0.3)' : '1px solid transparent', flexWrap: 'wrap' }}>
+                            <span style={{ width: 28, height: 28, borderRadius: 'var(--r-pill)', display: 'grid', placeItems: 'center', background: st.todo ? '#cf450d' : '#e7e2dd', color: st.todo ? '#fff' : '#1f1a17', fontWeight: 700, fontSize: 13 }}>{i + 1}</span>
                             <div style={{ flex: '1 1 220px', minWidth: 0 }}>
                               <div style={{ fontWeight: 700, fontSize: '14px', color: 'var(--ui-ink)' }}>{st.label} <span style={{ color: st.todo ? '#9a3412' : 'var(--ui-muted)' }}>· {st.value}</span></div>
                               <div style={{ fontSize: '12.5px', color: 'var(--ui-muted)', marginTop: 2, lineHeight: 1.45 }}>{st.text}</div>
                             </div>
                             {st.go && st.todo && (
-                              <button type="button" className="afrione-action" onClick={st.go} style={{ minHeight: 40, padding: '0 16px', border: 0, borderRadius: 999, background: '#c2410c', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
+                              <button type="button" className="afrione-action" onClick={st.go} style={{ minHeight: 40, padding: '0 16px', border: 0, borderRadius: 'var(--r-pill)', background: 'var(--accent)', color: '#fff', fontWeight: 700, fontSize: 13, cursor: 'pointer' }}>
                                 {st.cta} →
                               </button>
                             )}
@@ -338,68 +338,68 @@ export default function AdminDashboard() {
                   )
                 })()}
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '16px' }}>
                   {[
-                    { label: 'Total missions',  value: stats.missions,                icon: Activity,   color: '#E85D26' },
-                    { label: 'Artisans actifs', value: stats.artisans,                icon: Users,      color: '#2B6B3E' },
-                    { label: 'CA total (FCFA)', value: stats.revenue.toLocaleString(), icon: DollarSign, color: '#C9A84C' },
+                    { label: 'Total missions',  value: stats.missions,                icon: Activity,   color: 'var(--accent)' },
+                    { label: 'Artisans actifs', value: stats.artisans,                icon: Users,      color: 'var(--ok)' },
+                    { label: 'CA total (FCFA)', value: stats.revenue.toLocaleString(), icon: DollarSign, color: 'var(--wait)' },
                     { label: 'KYC en attente',  value: kycAll.filter(k => k.kyc_status === 'pending' && !!k.kyc_security?.[0]?.submitted_at).length, icon: Shield, color: 'var(--ui-muted)' },
                   ].map(k => (
-                    <div key={k.label} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '16px', padding: '20px', boxShadow: NEU_SMALL }}>
+                    <div key={k.label} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '20px', boxShadow: NEU_SMALL }}>
                       <k.icon size={20} style={{ color: k.color, marginBottom: '12px' }} />
                       <div style={{ fontSize: '28px', fontWeight: 700, color: 'var(--ui-ink)', fontFamily: 'var(--font-display)' }}>{k.value}</div>
-                      <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'uppercase' }}>{k.label}</div>
+                      <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'none' }}>{k.label}</div>
                     </div>
                   ))}
                 </div>
 
                 {/* ── Mode breakdown + Cas C ── */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '16px' }}>
                   {/* Missions by mode */}
                   {[
-                    { mode: 'urgent',   label: 'Mode Urgent',   color: '#E85D26', icon: <UiZap className="ui-glyph" aria-hidden="true" /> },
-                    { mode: 'standard', label: 'Mode Standard', color: '#2B6B3E', icon: <UiClipboardList className="ui-glyph" aria-hidden="true" /> },
+                    { mode: 'urgent',   label: 'Mode Urgent',   color: 'var(--accent)', icon: <UiZap className="ui-glyph" aria-hidden="true" /> },
+                    { mode: 'standard', label: 'Mode Standard', color: 'var(--ok)', icon: <UiClipboardList className="ui-glyph" aria-hidden="true" /> },
                     { mode: 'libre',    label: 'Mode Libre',    color: 'var(--ui-muted)', icon: <UiSearch className="ui-glyph" aria-hidden="true" /> },
                   ].map(m => (
-                    <div key={m.mode} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '16px', padding: '18px', boxShadow: NEU_SMALL }}>
+                    <div key={m.mode} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '18px', boxShadow: NEU_SMALL }}>
                       <div style={{ fontSize: '20px', marginBottom: '8px' }}>{m.icon}</div>
                       <div style={{ fontSize: '24px', fontWeight: 700, color: m.color, fontFamily: 'var(--font-display)' }}>
                         {missions.filter(ms => ms.mode === m.mode).length}
                       </div>
-                      <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'uppercase' }}>{m.label}</div>
+                      <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'none' }}>{m.label}</div>
                     </div>
                   ))}
                 </div>
 
                 {/* Cas C + insurance metrics */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '16px' }}>
-                  <div style={{ background: '#FFFFFF', border: '1px solid rgba(201,168,76,0.3)', borderRadius: '16px', padding: '18px', boxShadow: NEU_SMALL }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '16px' }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid rgba(201,168,76,0.3)', borderRadius: 'var(--r-card)', padding: '18px', boxShadow: NEU_SMALL }}>
                     <div style={{ fontSize: '20px', marginBottom: '8px' }}><UiClapperboard className="ui-glyph" aria-hidden="true" /></div>
-                    <div style={{ fontSize: '24px', fontWeight: 700, color: '#C9A84C', fontFamily: 'var(--font-display)' }}>
+                    <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--wait)', fontFamily: 'var(--font-display)' }}>
                       {casCReports.filter(r => !r.reviewed_by_admin).length}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'uppercase' }}>Cas C en attente</div>
+                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'none' }}>Cas C en attente</div>
                   </div>
-                  <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '16px', padding: '18px', boxShadow: NEU_SMALL }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '18px', boxShadow: NEU_SMALL }}>
                     <div style={{ fontSize: '20px', marginBottom: '8px' }}><UiShieldCheck className="ui-glyph" aria-hidden="true" /></div>
                     <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--ui-ink)', fontFamily: 'var(--font-display)' }}>
                       {missions.filter(m => m.insurance_taken).length}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'uppercase' }}>Missions assurées</div>
+                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'none' }}>Missions assurées</div>
                   </div>
-                  <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '16px', padding: '18px', boxShadow: NEU_SMALL }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '18px', boxShadow: NEU_SMALL }}>
                     <div style={{ fontSize: '20px', marginBottom: '8px' }}><UiWallet className="ui-glyph" aria-hidden="true" /></div>
                     <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--ui-ink)', fontFamily: 'var(--font-display)' }}>
                       {(missions.filter(m => m.insurance_taken).length * 500).toLocaleString()}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'uppercase' }}>FCFA assurance</div>
+                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'none' }}>FCFA assurance</div>
                   </div>
-                  <div style={{ background: '#FFFFFF', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '16px', padding: '18px', boxShadow: NEU_SMALL }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid rgba(180,35,24,0.2)', borderRadius: 'var(--r-card)', padding: '18px', boxShadow: NEU_SMALL }}>
                     <div style={{ fontSize: '20px', marginBottom: '8px' }}><UiCircle className="ui-glyph" aria-hidden="true" /></div>
-                    <div style={{ fontSize: '24px', fontWeight: 700, color: '#ef4444', fontFamily: 'var(--font-display)' }}>
+                    <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--danger)', fontFamily: 'var(--font-display)' }}>
                       {artisans.filter((a: any) => (a.cas_c_count || 0) / Math.max(a.total_missions || 1, 1) > 0.1).length}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'uppercase' }}>Artisans à risque (&gt;10%)</div>
+                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px', fontFamily: 'var(--font-body)', textTransform: 'none' }}>Artisans à risque (&gt;10%)</div>
                   </div>
                 </div>
 
@@ -407,7 +407,7 @@ export default function AdminDashboard() {
                 <button className="afrione-action" onClick={triggerScrape} disabled={scraping} style={{
                   display: 'flex', alignItems: 'center', gap: '10px', padding: '14px 20px', width: '100%',
                   background: 'rgba(232,93,38,0.06)', border: '1.5px dashed rgba(232,93,38,0.35)',
-                  borderRadius: '16px', cursor: scraping ? 'default' : 'pointer', textAlign: 'left',
+                  borderRadius: 'var(--r-card)', cursor: scraping ? 'default' : 'pointer', textAlign: 'left',
                   opacity: scraping ? 0.7 : 1, transition: 'all 0.15s',
                 }}>
                   <span style={{ fontSize: '20px' }}>{scraping ? '' : ''}</span>
@@ -415,46 +415,46 @@ export default function AdminDashboard() {
                     <div className="afrione-gradient-text" style={{ fontWeight: 700, fontSize: '14px' }}>
                       {scraping ? 'Synchronisation Jumia CI en cours…' : 'Synchroniser les prix Jumia CI'}
                     </div>
-                    <div style={{ fontSize: '11px', color: 'rgba(232,93,38,0.55)', marginTop: '2px' }}>
+                    <div style={{ fontSize: '12px', color: 'rgba(232,93,38,0.55)', marginTop: '2px' }}>
                       Met à jour les prix + photos depuis Jumia CI pour tous les matériaux
                     </div>
                   </div>
                   {!scraping && <span className="afrione-gradient-text" style={{ fontSize: '12px', fontWeight: 600 }}>Lancer →</span>}
                 </button>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' }}>
-                  <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '16px', padding: '24px', boxShadow: NEU_SMALL }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: '24px' }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '24px', boxShadow: NEU_SMALL }}>
                     <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '16px' }}>Missions récentes</h2>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {missions.slice(0, 5).map(m => (
-                        <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: 'var(--ui-canvas)', borderRadius: '10px', border: '1px solid var(--ui-border)' }}>
+                        <div key={m.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: 'var(--ui-canvas)', borderRadius: 'var(--r-control)', border: '1px solid var(--ui-border)' }}>
                           <div style={{ flex: 1 }}>
                             <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--ui-ink)' }}>{m.users?.name || 'Client'} → {m.artisan_pros?.users?.name || '—'}</div>
-                            <div style={{ fontSize: '11px', color: 'var(--ui-muted)' }}>{m.category || '—'} · {m.quartier || 'Abidjan'}</div>
+                            <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{m.category || '—'} · {m.quartier || 'Abidjan'}</div>
                           </div>
-                          <span style={{ fontSize: '10px', padding: '3px 8px', borderRadius: '20px', fontWeight: 500, background: 'rgba(232,93,38,0.1)', color: '#E85D26' }}>{m.status}</span>
+                          <span style={{ fontSize: '12px', padding: '3px 8px', borderRadius: 'var(--r-pill)', fontWeight: 500, background: 'rgba(232,93,38,0.1)', color: 'var(--accent)' }}>{m.status}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '16px', padding: '24px', boxShadow: NEU_SMALL }}>
+                  <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '24px', boxShadow: NEU_SMALL }}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
                       <h2 style={{ fontSize: '16px', fontWeight: 700, color: 'var(--ui-ink)' }}>KYC en attente</h2>
-                      <span style={{ fontSize: '11px', color: '#E85D26', background: 'rgba(232,93,38,0.1)', padding: '3px 10px', borderRadius: '20px' }}>{kycAll.filter(k => k.kyc_status === 'pending' && !!k.kyc_security?.[0]?.submitted_at).length} en attente</span>
+                      <span style={{ fontSize: '12px', color: 'var(--accent)', background: 'rgba(232,93,38,0.1)', padding: '3px 10px', borderRadius: 'var(--r-pill)' }}>{kycAll.filter(k => k.kyc_status === 'pending' && !!k.kyc_security?.[0]?.submitted_at).length} en attente</span>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                       {kycAll.filter(k => k.kyc_status === 'pending' && !!k.kyc_security?.[0]?.submitted_at).slice(0, 5).map(k => (
-                        <div key={k.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: 'var(--ui-canvas)', borderRadius: '10px', border: '1px solid var(--ui-border)' }}>
+                        <div key={k.id} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', background: 'var(--ui-canvas)', borderRadius: 'var(--r-control)', border: '1px solid var(--ui-border)' }}>
                           <div style={{ flex: 1 }}>
                             <div style={{ fontSize: '13px', fontWeight: 500, color: 'var(--ui-ink)' }}>{k.users?.name || '—'}</div>
-                            <div style={{ fontSize: '11px', color: 'var(--ui-muted)' }}>{metierDisplay(k.metier).label} · {new Date(k.created_at).toLocaleDateString('fr-FR')}</div>
+                            <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{metierDisplay(k.metier).label} · {new Date(k.created_at).toLocaleDateString('fr-FR')}</div>
                           </div>
                           <div style={{ display: 'flex', gap: '6px' }}>
-                            <button className="afrione-action afrione-action--icon" onClick={() => approveKyc(k.id, k.kyc_security?.[0]?.id)} style={{ width: '28px', height: '28px', background: 'rgba(43,107,62,0.15)', border: '1px solid rgba(43,107,62,0.3)', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2B6B3E' }}>
+                            <button className="afrione-action afrione-action--icon" onClick={() => approveKyc(k.id, k.kyc_security?.[0]?.id)} style={{ width: '28px', height: '28px', background: 'rgba(31,107,58,0.15)', border: '1px solid rgba(31,107,58,0.3)', borderRadius: 'var(--r-control)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ok)' }}>
                               <CheckCircle size={14} />
                             </button>
-                            <button className="afrione-action afrione-action--icon" onClick={() => rejectKyc(k.id, k.kyc_security?.[0]?.id)} style={{ width: '28px', height: '28px', background: 'rgba(220,38,38,0.12)', border: '1px solid rgba(220,38,38,0.25)', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ef4444' }}>
+                            <button className="afrione-action afrione-action--icon" onClick={() => rejectKyc(k.id, k.kyc_security?.[0]?.id)} style={{ width: '28px', height: '28px', background: 'rgba(180,35,24,0.12)', border: '1px solid rgba(180,35,24,0.25)', borderRadius: 'var(--r-control)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--danger)' }}>
                               <X size={14} />
                             </button>
                           </div>
@@ -473,9 +473,9 @@ export default function AdminDashboard() {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                   <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ui-ink)', margin: 0 }}>Litiges & Arbitrage</h2>
                   <span style={{
-                    fontSize: '12px', padding: '4px 12px', borderRadius: '20px', fontWeight: 700,
-                    background: litiges.length > 0 ? 'rgba(239,68,68,0.1)' : 'rgba(43,107,62,0.1)',
-                    color: litiges.length > 0 ? '#ef4444' : '#2B6B3E',
+                    fontSize: '12px', padding: '4px 12px', borderRadius: 'var(--r-pill)', fontWeight: 700,
+                    background: litiges.length > 0 ? 'rgba(180,35,24,0.1)' : 'rgba(31,107,58,0.1)',
+                    color: litiges.length > 0 ? '#b42318' : '#1f6b3a',
                   }}>
                     {litiges.length > 0 ? `${litiges.length} ouvert${litiges.length > 1 ? 's' : ''}` : '✓ Aucun litige'}
                   </span>
@@ -488,7 +488,7 @@ export default function AdminDashboard() {
                     <p style={{ fontSize: '13px' }}>Tous les litiges ont été résolus.</p>
                   </div>
                 ) : (
-                  <div style={{ display: 'grid', gridTemplateColumns: '300px 1fr', gap: '16px', minHeight: '600px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,300px),1fr))', gap: '16px', minHeight: '600px' }}>
 
                     {/* ── Colonne gauche : liste ── */}
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', overflowY: 'auto' }}>
@@ -496,31 +496,31 @@ export default function AdminDashboard() {
                         const active = selectedLitige?.id === l.id
                         return (
                           <button className="afrione-action" key={l.id} onClick={() => selectLitige(l)} style={{
-                            width: '100%', textAlign: 'left', padding: '14px 16px', borderRadius: '14px', cursor: 'pointer',
-                            background: active ? 'rgba(239,68,68,0.06)' : '#FFFFFF',
-                            border: `1.5px solid ${active ? '#ef4444' : 'var(--ui-border)'}`,
+                            width: '100%', textAlign: 'left', padding: '14px 16px', borderRadius: 'var(--r-card)', cursor: 'pointer',
+                            background: active ? 'rgba(180,35,24,0.06)' : '#FFFFFF',
+                            border: `1.5px solid ${active ? '#b42318' : 'var(--ui-border)'}`,
                             boxShadow: active ? 'none' : NEU_SMALL,
                             transition: 'all 0.12s',
                           }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
                               <div style={{
                                 width: '8px', height: '8px', borderRadius: '50%', flexShrink: 0,
-                                background: '#ef4444',
-                                boxShadow: active ? '0 0 8px rgba(239,68,68,0.6)' : '0 0 4px rgba(239,68,68,0.3)',
+                                background: 'var(--danger)',
+                                boxShadow: active ? '0 0 8px rgba(180,35,24,0.6)' : '0 0 4px rgba(180,35,24,0.3)',
                               }} />
                               <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ui-ink)', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                 {l.users?.name || 'Client'}
                               </span>
                             </div>
-                            <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '6px', paddingLeft: '18px' }}>
+                            <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '6px', paddingLeft: '18px' }}>
                               vs {l.artisan_pros?.users?.name || '—'} · {l.artisan_pros?.metier || l.category || '—'}
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingLeft: '18px' }}>
-                              <span style={{ fontSize: '10px', color: 'rgba(239,68,68,0.6)' }}>
+                              <span style={{ fontSize: '12px', color: 'rgba(180,35,24,0.6)' }}>
                                 {l.updated_at ? new Date(l.updated_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '—'}
                               </span>
                               {l.total_price > 0 && (
-                                <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--ui-ink)', fontFamily: 'var(--font-body)' }}>
+                                <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-ink)', fontFamily: 'var(--font-body)' }}>
                                   {l.total_price.toLocaleString()} F
                                 </span>
                               )}
@@ -534,7 +534,7 @@ export default function AdminDashboard() {
                     {selectedLitige && (
                       <div style={{
                         background: '#FFFFFF', border: '1px solid var(--ui-border)',
-                        borderRadius: '20px', padding: '28px', overflowY: 'auto',
+                        borderRadius: 'var(--r-card)', padding: '28px', overflowY: 'auto',
                         display: 'flex', flexDirection: 'column', gap: '20px',
                         boxShadow: NEU_SHADOW,
                       }}>
@@ -544,15 +544,15 @@ export default function AdminDashboard() {
                           <div>
                             <div style={{
                               display: 'inline-flex', alignItems: 'center', gap: '6px',
-                              background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)',
-                              padding: '3px 10px', borderRadius: '20px', marginBottom: '10px',
+                              background: 'rgba(180,35,24,0.08)', border: '1px solid rgba(180,35,24,0.2)',
+                              padding: '3px 10px', borderRadius: 'var(--r-pill)', marginBottom: '10px',
                             }}>
-                              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#ef4444', display: 'inline-block' }} />
-                              <span style={{ fontSize: '10px', fontWeight: 700, color: '#ef4444', letterSpacing: '0.08em' }}>LITIGE OUVERT</span>
+                              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--danger)', display: 'inline-block' }} />
+                              <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--danger)', letterSpacing: '0' }}>Litige ouvert</span>
                             </div>
                             <div style={{ fontSize: '19px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '4px' }}>
                               {selectedLitige.users?.name || 'Client'}
-                              <span style={{ color: '#8B95A5', fontWeight: 400, margin: '0 8px' }}>vs</span>
+                              <span style={{ color: 'var(--ui-muted)', fontWeight: 400, margin: '0 8px' }}>vs</span>
                               {selectedLitige.artisan_pros?.users?.name || 'Artisan'}
                             </div>
                             <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>
@@ -562,25 +562,25 @@ export default function AdminDashboard() {
                           {selectedLitige.total_price > 0 && (
                             <div style={{
                               textAlign: 'right', flexShrink: 0, padding: '12px 16px',
-                              background: 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.15)',
-                              borderRadius: '14px',
+                              background: 'rgba(180,35,24,0.05)', border: '1px solid rgba(180,35,24,0.15)',
+                              borderRadius: 'var(--r-card)',
                             }}>
                               <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--ui-ink)', fontFamily: 'var(--font-body)', lineHeight: 1 }}>
                                 {selectedLitige.total_price.toLocaleString()}
                               </div>
-                              <div style={{ fontSize: '10px', color: '#ef4444', marginTop: '4px', fontWeight: 600 }}>FCFA EN LITIGE</div>
+                              <div style={{ fontSize: '12px', color: 'var(--danger)', marginTop: '4px', fontWeight: 600 }}>FCFA en litige</div>
                             </div>
                           )}
                         </div>
 
                         {/* Raison du litige */}
-                        <div style={{ background: 'rgba(239,68,68,0.04)', border: '1px solid rgba(239,68,68,0.15)', borderRadius: '14px', padding: '16px' }}>
-                          <div style={{ fontSize: '10px', fontWeight: 700, color: '#ef4444', letterSpacing: '0.1em', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        <div style={{ background: 'rgba(180,35,24,0.04)', border: '1px solid rgba(180,35,24,0.15)', borderRadius: 'var(--r-card)', padding: '16px' }}>
+                          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--danger)', letterSpacing: '0', marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '5px' }}>
                             <AlertCircle size={11} /> RAISON DU LITIGE
                           </div>
                           {litigeMessages.length === 0 ? (
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--ui-muted)', fontSize: '13px' }}>
-                              <div style={{ width: '14px', height: '14px', border: '2px solid rgba(239,68,68,0.2)', borderTop: '2px solid #ef4444', borderRadius: '50%', animation: 'spin 1s linear infinite', flexShrink: 0 }} />
+                              <div style={{ width: '14px', height: '14px', border: '2px solid rgba(180,35,24,0.2)', borderTop: '2px solid var(--danger)', borderRadius: '50%', animation: 'spin 1s linear infinite', flexShrink: 0 }} />
                               Chargement…
                             </div>
                           ) : (
@@ -593,7 +593,7 @@ export default function AdminDashboard() {
                         {/* Conversation */}
                         {litigeMessages.length > 0 && (
                           <div>
-                            <div style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.1em', marginBottom: '10px' }}>CONVERSATION</div>
+                            <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', letterSpacing: '0', marginBottom: '10px' }}>Conversation</div>
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', maxHeight: '220px', overflowY: 'auto', paddingRight: '4px' }}>
                               {litigeMessages.slice(-8).map((msg: any, i: number) => {
                                 const isArtisan = msg.sender_role === 'artisan'
@@ -602,16 +602,16 @@ export default function AdminDashboard() {
                                 if (isSystem && !isLitigeMsg) return null
                                 return (
                                   <div key={i} style={{
-                                    padding: '10px 12px', borderRadius: '10px',
+                                    padding: '10px 12px', borderRadius: 'var(--r-control)',
                                     background: isLitigeMsg
-                                      ? 'rgba(239,68,68,0.05)'
+                                      ? 'rgba(180,35,24,0.05)'
                                       : isArtisan
                                         ? 'rgba(232,93,38,0.05)'
-                                        : 'rgba(43,107,62,0.05)',
-                                    border: `1px solid ${isLitigeMsg ? 'rgba(239,68,68,0.15)' : 'var(--ui-border)'}`,
+                                        : 'rgba(31,107,58,0.05)',
+                                    border: `1px solid ${isLitigeMsg ? 'rgba(180,35,24,0.15)' : 'var(--ui-border)'}`,
                                   }}>
-                                    <div className={!isLitigeMsg && isArtisan ? 'afrione-gradient-text' : ''} style={{ fontSize: '10px', fontWeight: 700, marginBottom: '4px',
-                                      color: isLitigeMsg ? '#ef4444' : isArtisan ? undefined : '#2B6B3E',
+                                    <div className={!isLitigeMsg && isArtisan ? 'afrione-gradient-text' : ''} style={{ fontSize: '12px', fontWeight: 700, marginBottom: '4px',
+                                      color: isLitigeMsg ? '#b42318' : isArtisan ? undefined : '#1f6b3a',
                                     }}>
                                       {isArtisan ? 'ARTISAN' : 'CLIENT'}
                                     </div>
@@ -624,7 +624,7 @@ export default function AdminDashboard() {
                             </div>
                             <Link href={`/warroom/${selectedLitige.id}`} target="_blank" style={{
                               display: 'flex', alignItems: 'center', gap: '6px', marginTop: '10px',
-                              color: '#8B95A5', textDecoration: 'none', fontSize: '12px',
+                              color: 'var(--ui-muted)', textDecoration: 'none', fontSize: '12px',
                             }}>
                               <ExternalLink size={12} /> Voir toute la conversation
                             </Link>
@@ -633,7 +633,7 @@ export default function AdminDashboard() {
 
                         {/* ── DÉCISION ── */}
                         <div style={{ borderTop: '1px solid var(--ui-border)', paddingTop: '20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                          <div style={{ fontSize: '11px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.1em', marginBottom: '2px' }}>DÉCISION DE L'ARBITRE</div>
+                          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', letterSpacing: '0', marginBottom: '2px' }}>Décision de l'arbitre</div>
 
                           {/* Revenir en arrière */}
                           <button className="afrione-action"
@@ -641,9 +641,9 @@ export default function AdminDashboard() {
                             disabled={actingLitige}
                             style={{
                               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px',
-                              width: '100%', padding: '16px', borderRadius: '14px', cursor: 'pointer',
+                              width: '100%', padding: '16px', borderRadius: 'var(--r-card)', cursor: 'pointer',
                               background: '#C9A84C', color: '#FFFFFF',
-                              border: 'none', fontWeight: 800, fontSize: '15px',
+                              border: 'none', fontWeight: 700, fontSize: '15px',
                               opacity: actingLitige ? 0.5 : 1,
                               boxShadow: '0 4px 20px rgba(201,168,76,0.3)',
                               transition: 'all 0.15s',
@@ -659,9 +659,9 @@ export default function AdminDashboard() {
                               disabled={actingLitige}
                               style={{
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                                padding: '13px', borderRadius: '12px', cursor: 'pointer',
-                                background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)',
-                                color: '#ef4444', fontWeight: 700, fontSize: '13px',
+                                padding: '13px', borderRadius: 'var(--r-control)', cursor: 'pointer',
+                                background: 'rgba(180,35,24,0.08)', border: '1px solid rgba(180,35,24,0.25)',
+                                color: 'var(--danger)', fontWeight: 700, fontSize: '13px',
                                 opacity: actingLitige ? 0.5 : 1,
                               }}
                             >
@@ -672,9 +672,9 @@ export default function AdminDashboard() {
                               disabled={actingLitige}
                               style={{
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
-                                padding: '13px', borderRadius: '12px', cursor: 'pointer',
-                                background: 'rgba(43,107,62,0.08)', border: '1px solid rgba(43,107,62,0.25)',
-                                color: '#2B6B3E', fontWeight: 700, fontSize: '13px',
+                                padding: '13px', borderRadius: 'var(--r-control)', cursor: 'pointer',
+                                background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.25)',
+                                color: 'var(--ok)', fontWeight: 700, fontSize: '13px',
                                 opacity: actingLitige ? 0.5 : 1,
                               }}
                             >
@@ -684,7 +684,7 @@ export default function AdminDashboard() {
 
                           <div style={{
                             display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px',
-                            padding: '12px', background: 'var(--ui-canvas)', borderRadius: '12px',
+                            padding: '12px', background: 'var(--ui-canvas)', borderRadius: 'var(--r-control)',
                             border: '1px solid var(--ui-border)',
                           }}>
                             {[
@@ -693,8 +693,8 @@ export default function AdminDashboard() {
                               { label: 'Payer artisan', desc: 'Escrow → artisan, mission terminée' },
                             ].map(h => (
                               <div key={h.label} style={{ textAlign: 'center' }}>
-                                <div style={{ fontSize: '10px', fontWeight: 700, color: 'var(--ui-muted)', marginBottom: '2px' }}>{h.label}</div>
-                                <div style={{ fontSize: '9px', color: '#8B95A5', lineHeight: '1.4' }}>{h.desc}</div>
+                                <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', marginBottom: '2px' }}>{h.label}</div>
+                                <div style={{ fontSize: '12px', color: 'var(--ui-muted)', lineHeight: '1.4' }}>{h.desc}</div>
                               </div>
                             ))}
                           </div>
@@ -714,9 +714,9 @@ export default function AdminDashboard() {
               const shown    = kycFilter === 'pending' ? pending : kycFilter === 'approved' ? approved : rejected
 
               const FILTERS: { id: 'pending'|'approved'|'rejected'; label: string; count: number; color: string; bg: string }[] = [
-                { id: 'pending',  label: 'À valider',  count: pending.length,  color: '#C9A84C', bg: 'rgba(201,168,76,0.1)'  },
-                { id: 'approved', label: 'Validés',    count: approved.length, color: '#2B6B3E', bg: 'rgba(43,107,62,0.1)'   },
-                { id: 'rejected', label: 'Rejetés',    count: rejected.length, color: '#ef4444', bg: 'rgba(239,68,68,0.1)'   },
+                { id: 'pending',  label: 'À valider',  count: pending.length,  color: 'var(--wait)', bg: 'rgba(201,168,76,0.1)'  },
+                { id: 'approved', label: 'Validés',    count: approved.length, color: 'var(--ok)', bg: 'rgba(31,107,58,0.1)'   },
+                { id: 'rejected', label: 'Rejetés',    count: rejected.length, color: 'var(--danger)', bg: 'rgba(180,35,24,0.1)'   },
               ]
 
               return (
@@ -728,7 +728,7 @@ export default function AdminDashboard() {
                       {FILTERS.map(f => (
                         <button className="afrione-action" key={f.id} onClick={() => setKycFilter(f.id)} style={{
                           display: 'flex', alignItems: 'center', gap: '6px',
-                          padding: '6px 14px', borderRadius: '20px', cursor: 'pointer',
+                          padding: '6px 14px', borderRadius: 'var(--r-pill)', cursor: 'pointer',
                           border: kycFilter === f.id ? `1.5px solid ${f.color}` : '1.5px solid var(--ui-border)',
                           background: kycFilter === f.id ? f.bg : '#FFFFFF',
                           color: kycFilter === f.id ? f.color : 'var(--ui-muted)',
@@ -737,10 +737,10 @@ export default function AdminDashboard() {
                         }}>
                           {f.label}
                           <span style={{
-                            minWidth: '18px', height: '18px', borderRadius: '9px', padding: '0 4px',
+                            minWidth: '18px', height: '18px', borderRadius: 'var(--r-control)', padding: '0 4px',
                             background: kycFilter === f.id ? f.color : 'var(--ui-border)',
                             color: kycFilter === f.id ? 'white' : 'var(--ui-muted)',
-                            fontSize: '10px', fontWeight: 700,
+                            fontSize: '12px', fontWeight: 700,
                             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                           }}>{f.count}</span>
                         </button>
@@ -763,16 +763,16 @@ export default function AdminDashboard() {
                       const kycDoc = k.kyc_security?.[0] || null
                       const hasCni = !!(kycDoc?.cni_front_url || kycDoc?.cni_back_url)
                       const hasDiploma = (kycDoc?.diploma_urls || []).length > 0
-                      const statusColor = k.kyc_status === 'approved' ? '#2B6B3E' : k.kyc_status === 'rejected' ? '#ef4444' : '#C9A84C'
-                      const statusBg    = k.kyc_status === 'approved' ? 'rgba(43,107,62,0.1)' : k.kyc_status === 'rejected' ? 'rgba(239,68,68,0.1)' : 'rgba(201,168,76,0.1)'
+                      const statusColor = k.kyc_status === 'approved' ? '#1f6b3a' : k.kyc_status === 'rejected' ? '#b42318' : '#7a5200'
+                      const statusBg    = k.kyc_status === 'approved' ? 'rgba(31,107,58,0.1)' : k.kyc_status === 'rejected' ? 'rgba(180,35,24,0.1)' : 'rgba(201,168,76,0.1)'
                       const statusLabel = k.kyc_status === 'approved' ? '✓ Validé' : k.kyc_status === 'rejected' ? '✗ Rejeté' : hasCni ? 'Docs envoyés' : 'Sans documents'
-                      const borderColor = k.kyc_status === 'approved' ? 'rgba(43,107,62,0.3)' : k.kyc_status === 'rejected' ? 'rgba(239,68,68,0.2)' : hasCni ? 'rgba(232,93,38,0.2)' : 'var(--ui-border)'
+                      const borderColor = k.kyc_status === 'approved' ? 'rgba(31,107,58,0.3)' : k.kyc_status === 'rejected' ? 'rgba(180,35,24,0.2)' : hasCni ? 'rgba(232,93,38,0.2)' : 'var(--ui-border)'
 
                       return (
-                        <div key={k.id} style={{ background: '#FFFFFF', border: `1px solid ${borderColor}`, borderRadius: '16px', padding: '18px 20px', boxShadow: NEU_SMALL }}>
+                        <div key={k.id} style={{ background: '#FFFFFF', border: `1px solid ${borderColor}`, borderRadius: 'var(--r-card)', padding: '18px 20px', boxShadow: NEU_SMALL }}>
                           <div style={{ display: 'flex', alignItems: 'flex-start', gap: '14px', flexWrap: 'wrap' }}>
                             {/* Avatar */}
-                            <div style={{ width: '44px', height: '44px', background: 'rgba(232,93,38,0.08)', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', flexShrink: 0, overflow: 'hidden' }}>
+                            <div style={{ width: '44px', height: '44px', background: 'rgba(232,93,38,0.08)', borderRadius: 'var(--r-control)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px', flexShrink: 0, overflow: 'hidden' }}>
                               {k.users?.avatar_url ? <img src={k.users.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" /> : ''}
                             </div>
 
@@ -780,14 +780,14 @@ export default function AdminDashboard() {
                             <div style={{ flex: 1, minWidth: '180px' }}>
                               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px', flexWrap: 'wrap' }}>
                                 <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ui-ink)' }}>{k.users?.name || '—'}</span>
-                                <span style={{ fontSize: '10px', padding: '2px 8px', borderRadius: '20px', background: statusBg, color: statusColor, fontWeight: 700 }}>
+                                <span style={{ fontSize: '12px', padding: '2px 8px', borderRadius: 'var(--r-pill)', background: statusBg, color: statusColor, fontWeight: 700 }}>
                                   {statusLabel}
                                 </span>
                               </div>
                               <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '8px' }}>
                                 {metierDisplay(k.metier).label} · {k.users?.email || '—'} · Inscrit le {new Date(k.created_at).toLocaleDateString('fr-FR')}
                                 {kycDoc?.reviewed_at && (
-                                  <span style={{ marginLeft: '8px', color: '#8B95A5' }}>
+                                  <span style={{ marginLeft: '8px', color: 'var(--ui-muted)' }}>
                                     · Traité le {new Date(kycDoc.reviewed_at).toLocaleDateString('fr-FR')}
                                   </span>
                                 )}
@@ -795,22 +795,22 @@ export default function AdminDashboard() {
                               {/* Documents */}
                               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                                 {kycDoc?.cni_front_url && (
-                                  <a href={kycDoc.cni_front_url} target="_blank" rel="noreferrer"  style={{color:'#9a3412', fontSize: '11px', textDecoration: 'none', background: 'rgba(232,93,38,0.07)', border: '1px solid rgba(232,93,38,0.2)', padding: '3px 10px', borderRadius: '20px' }}>
+                                  <a href={kycDoc.cni_front_url} target="_blank" rel="noreferrer"  style={{color: 'var(--accent-ink)', fontSize: '12px', textDecoration: 'none', background: 'rgba(232,93,38,0.07)', border: '1px solid rgba(232,93,38,0.2)', padding: '3px 10px', borderRadius: 'var(--r-pill)' }}>
                                      CNI Recto
                                   </a>
                                 )}
                                 {kycDoc?.cni_back_url && (
-                                  <a href={kycDoc.cni_back_url} target="_blank" rel="noreferrer"  style={{color:'#9a3412', fontSize: '11px', textDecoration: 'none', background: 'rgba(232,93,38,0.07)', border: '1px solid rgba(232,93,38,0.2)', padding: '3px 10px', borderRadius: '20px' }}>
+                                  <a href={kycDoc.cni_back_url} target="_blank" rel="noreferrer"  style={{color: 'var(--accent-ink)', fontSize: '12px', textDecoration: 'none', background: 'rgba(232,93,38,0.07)', border: '1px solid rgba(232,93,38,0.2)', padding: '3px 10px', borderRadius: 'var(--r-pill)' }}>
                                      CNI Verso
                                   </a>
                                 )}
                                 {hasDiploma && (
-                                  <a href={kycDoc.diploma_urls[0]} target="_blank" rel="noreferrer" style={{ fontSize: '11px', color: '#C9A84C', textDecoration: 'none', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.2)', padding: '3px 10px', borderRadius: '20px' }}>
+                                  <a href={kycDoc.diploma_urls[0]} target="_blank" rel="noreferrer" style={{ fontSize: '12px', color: 'var(--wait)', textDecoration: 'none', background: 'rgba(201,168,76,0.08)', border: '1px solid rgba(201,168,76,0.2)', padding: '3px 10px', borderRadius: 'var(--r-pill)' }}>
                                      Diplôme
                                   </a>
                                 )}
                                 {!hasCni && !hasDiploma && (
-                                  <span style={{ fontSize: '11px', color: '#8B95A5', fontStyle: 'italic' }}>Aucun document uploadé</span>
+                                  <span style={{ fontSize: '12px', color: 'var(--ui-muted)', fontStyle: 'italic' }}>Aucun document uploadé</span>
                                 )}
                               </div>
                             </div>
@@ -821,22 +821,22 @@ export default function AdminDashboard() {
                                 <>
                                   <input value={kycReason[k.id] || ''} onChange={e => setKycReason(m => ({ ...m, [k.id]: e.target.value }))}
                                     placeholder="Motif si refus (ex. photo floue) : l’artisan le verra" aria-label="Motif du refus"
-                                    style={{ flex: '1 1 100%', minHeight: 38, padding: '0 12px', border: '1px solid var(--ui-border)', borderRadius: 10, fontSize: 13 }} />
-                                  <button className="afrione-action" onClick={() => approveKyc(k.id, kycDoc?.id)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'rgba(43,107,62,0.1)', border: '1px solid rgba(43,107,62,0.3)', borderRadius: '10px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: '#2B6B3E' }}>
+                                    style={{ flex: '1 1 100%', minHeight: 38, padding: '0 12px', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', fontSize: 13 }} />
+                                  <button className="afrione-action" onClick={() => approveKyc(k.id, kycDoc?.id)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'rgba(31,107,58,0.1)', border: '1px solid rgba(31,107,58,0.3)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: 'var(--ok)' }}>
                                     <CheckCircle size={13} /> Approuver
                                   </button>
-                                  <button className="afrione-action" onClick={() => rejectKyc(k.id, kycDoc?.id)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'rgba(220,38,38,0.08)', border: '1px solid rgba(220,38,38,0.2)', borderRadius: '10px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: '#ef4444' }}>
+                                  <button className="afrione-action" onClick={() => rejectKyc(k.id, kycDoc?.id)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'rgba(180,35,24,0.08)', border: '1px solid rgba(180,35,24,0.2)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: 'var(--danger)' }}>
                                     <X size={13} /> Rejeter
                                   </button>
                                 </>
                               )}
                               {k.kyc_status === 'approved' && (
-                                <button className="afrione-action" onClick={() => revokeKyc(k.id)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'var(--ui-canvas)', border: '1px solid var(--ui-border)', borderRadius: '10px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: 'var(--ui-muted)' }}>
+                                <button className="afrione-action" onClick={() => revokeKyc(k.id)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'var(--ui-canvas)', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: 'var(--ui-muted)' }}>
                                   <RotateCcw size={13} /> Révoquer
                                 </button>
                               )}
                               {k.kyc_status === 'rejected' && (
-                                <button className="afrione-action" onClick={() => approveKyc(k.id, kycDoc?.id)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'rgba(43,107,62,0.08)', border: '1px solid rgba(43,107,62,0.25)', borderRadius: '10px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: '#2B6B3E' }}>
+                                <button className="afrione-action" onClick={() => approveKyc(k.id, kycDoc?.id)} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.25)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: 'var(--ok)' }}>
                                   <CheckCircle size={13} /> Réhabiliter
                                 </button>
                               )}
@@ -856,12 +856,12 @@ export default function AdminDashboard() {
                 <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '20px' }}>Toutes les missions ({missions.length})</h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {missions.map(m => (
-                    <div key={m.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '12px', padding: '16px', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: NEU_SMALL }}>
+                    <div key={m.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', padding: '16px', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: NEU_SMALL }}>
                       <div style={{ flex: 1 }}>
                         <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--ui-ink)' }}>{m.users?.name || 'Client'} → {m.artisan_pros?.users?.name || 'Non assigné'}</div>
                         <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{m.category || '—'} · {m.quartier || 'Abidjan'} · {new Date(m.created_at).toLocaleDateString('fr-FR')}</div>
                       </div>
-                      <span style={{ fontSize: '11px', padding: '4px 10px', borderRadius: '20px', fontWeight: 500, background: 'rgba(232,93,38,0.1)', color: '#E85D26' }}>{m.status}</span>
+                      <span style={{ fontSize: '12px', padding: '4px 10px', borderRadius: 'var(--r-pill)', fontWeight: 500, background: 'rgba(232,93,38,0.1)', color: 'var(--accent)' }}>{m.status}</span>
                     </div>
                   ))}
                   {missions.length === 0 && <p style={{ textAlign: 'center', color: 'var(--ui-muted)', padding: '48px' }}>Aucune mission</p>}
@@ -875,8 +875,8 @@ export default function AdminDashboard() {
                 <h2 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '20px' }}>Tous les artisans ({artisans.length})</h2>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {artisans.map(a => (
-                    <div key={a.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '12px', padding: '16px', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: NEU_SMALL }}>
-                      <div style={{ width: '40px', height: '40px', borderRadius: '10px', overflow: 'hidden', background: 'rgba(232,93,38,0.08)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div key={a.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', padding: '16px', display: 'flex', alignItems: 'center', gap: '16px', boxShadow: NEU_SMALL }}>
+                      <div style={{ width: '40px', height: '40px', borderRadius: 'var(--r-control)', overflow: 'hidden', background: 'rgba(232,93,38,0.08)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         {a.users?.avatar_url ? <img src={a.users.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <span><UiCircle className="ui-glyph" aria-hidden="true" /></span>}
                       </div>
                       <div style={{ flex: 1 }}>
@@ -884,14 +884,14 @@ export default function AdminDashboard() {
                         <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{metierDisplay(a.metier).label} · {a.rating_avg?.toFixed(1) || '0.0'} · {a.mission_count || 0} missions</div>
                       </div>
                       <span style={{
-                        fontSize: '11px', padding: '3px 10px', borderRadius: '20px',
-                        background: a.kyc_status === 'approved' ? 'rgba(43,107,62,0.1)' : 'rgba(201,168,76,0.1)',
-                        color: a.kyc_status === 'approved' ? '#2B6B3E' : '#C9A84C',
+                        fontSize: '12px', padding: '3px 10px', borderRadius: 'var(--r-pill)',
+                        background: a.kyc_status === 'approved' ? 'rgba(31,107,58,0.1)' : 'rgba(201,168,76,0.1)',
+                        color: a.kyc_status === 'approved' ? '#1f6b3a' : '#7a5200',
                       }}>{a.kyc_status}</span>
                       <button className="afrione-action" onClick={() => toggleArtisan(a.id, a.is_available)} style={{
-                        padding: '6px 14px', borderRadius: '8px', border: '1px solid var(--ui-border)', cursor: 'pointer', fontSize: '12px', fontWeight: 500,
-                        background: a.is_available ? 'rgba(43,107,62,0.1)' : 'rgba(220,38,38,0.08)',
-                        color: a.is_available ? '#2B6B3E' : '#ef4444',
+                        padding: '6px 14px', borderRadius: 'var(--r-control)', border: '1px solid var(--ui-border)', cursor: 'pointer', fontSize: '12px', fontWeight: 500,
+                        background: a.is_available ? 'rgba(31,107,58,0.1)' : 'rgba(180,35,24,0.08)',
+                        color: a.is_available ? '#1f6b3a' : '#b42318',
                       }}>
                         {a.is_available ? '● Actif' : '● Inactif'}
                       </button>
@@ -910,10 +910,10 @@ export default function AdminDashboard() {
               const escrow        = transactions.filter(t => t.status === 'escrow').length
 
               const STATUS_TX: Record<string, { label: string; color: string; bg: string }> = {
-                pending:   { label: 'En attente',  color: '#C9A84C', bg: 'rgba(201,168,76,0.1)'   },
-                escrow:    { label: 'Escrow',       color: '#3B82F6', bg: 'rgba(59,130,246,0.1)'   },
-                released:  { label: 'Libéré',       color: '#2B6B3E', bg: 'rgba(43,107,62,0.1)'    },
-                refunded:  { label: 'Remboursé',    color: '#ef4444', bg: 'rgba(239,68,68,0.1)'    },
+                pending:   { label: 'En attente',  color: 'var(--wait)', bg: 'rgba(201,168,76,0.1)'   },
+                escrow:    { label: 'Escrow',       color: 'var(--ui-muted)', bg: 'rgba(107,97,90,0.1)'   },
+                released:  { label: 'Libéré',       color: 'var(--ok)', bg: 'rgba(31,107,58,0.1)'    },
+                refunded:  { label: 'Remboursé',    color: 'var(--danger)', bg: 'rgba(180,35,24,0.1)'    },
               }
 
               return (
@@ -923,22 +923,22 @@ export default function AdminDashboard() {
                       Transactions <span style={{ fontSize: '14px', fontWeight: 400, color: 'var(--ui-muted)' }}>({transactions.length})</span>
                     </h2>
                     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                      <span style={{ fontSize: '11px', padding: '4px 12px', borderRadius: '20px', background: 'rgba(43,107,62,0.1)', color: '#2B6B3E', fontWeight: 600 }}>{released} libérées</span>
-                      <span style={{ fontSize: '11px', padding: '4px 12px', borderRadius: '20px', background: 'rgba(59,130,246,0.1)', color: '#3B82F6', fontWeight: 600 }}>{escrow} en escrow</span>
+                      <span style={{ fontSize: '12px', padding: '4px 12px', borderRadius: 'var(--r-pill)', background: 'rgba(31,107,58,0.1)', color: 'var(--ok)', fontWeight: 600 }}>{released} libérées</span>
+                      <span style={{ fontSize: '12px', padding: '4px 12px', borderRadius: 'var(--r-pill)', background: 'rgba(107,97,90,0.1)', color: 'var(--ui-muted)', fontWeight: 600 }}>{escrow} en escrow</span>
                     </div>
                   </div>
 
                   {/* Stats rapides */}
                   {transactions.length > 0 && (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '12px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '12px' }}>
                       {[
                         { label: 'Volume total',   value: totalVolume.toLocaleString()  + ' FCFA', color: 'var(--ui-ink)' },
-                        { label: 'Commissions',    value: totalFees.toLocaleString()    + ' FCFA', color: '#C9A84C' },
-                        { label: 'Payé artisans',  value: totalArtisan.toLocaleString() + ' FCFA', color: '#2B6B3E' },
+                        { label: 'Commissions',    value: totalFees.toLocaleString()    + ' FCFA', color: 'var(--wait)' },
+                        { label: 'Payé artisans',  value: totalArtisan.toLocaleString() + ' FCFA', color: 'var(--ok)' },
                       ].map(s => (
-                        <div key={s.label} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '14px', padding: '16px', boxShadow: NEU_SMALL }}>
+                        <div key={s.label} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '16px', boxShadow: NEU_SMALL }}>
                           <div style={{ fontSize: '20px', fontWeight: 700, color: s.color, fontFamily: 'var(--font-body)' }}>{s.value}</div>
-                          <div style={{ fontSize: '10px', color: 'var(--ui-muted)', marginTop: '4px', textTransform: 'uppercase', letterSpacing: '0.07em' }}>{s.label}</div>
+                          <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px', textTransform: 'none', letterSpacing: '0' }}>{s.label}</div>
                         </div>
                       ))}
                     </div>
@@ -948,25 +948,25 @@ export default function AdminDashboard() {
                     {transactions.map(t => {
                       const st = STATUS_TX[t.status] || STATUS_TX.pending
                       return (
-                        <div key={t.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', boxShadow: NEU_SMALL }}>
+                        <div key={t.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap', boxShadow: NEU_SMALL }}>
                           <div style={{ flex: 1, minWidth: '180px' }}>
                             <div style={{ fontSize: '14px', fontWeight: 500, color: 'var(--ui-ink)' }}>
                               {t.missions?.users?.name || 'Client'} · <span style={{ color: 'var(--ui-muted)', fontSize: '13px' }}>{t.missions?.category || '—'}</span>
                             </div>
-                            <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '2px' }}>
+                            <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>
                               {new Date(t.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
                               {' · '}{t.payment_method || 'Wave'}
-                              {t.wave_transaction_id && <span style={{ marginLeft: '6px', fontFamily: 'var(--font-body)', fontSize: '10px', color: '#8B95A5' }}>{t.wave_transaction_id}</span>}
+                              {t.wave_transaction_id && <span style={{ marginLeft: '6px', fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--ui-muted)' }}>{t.wave_transaction_id}</span>}
                             </div>
                           </div>
                           <div style={{ textAlign: 'right', flexShrink: 0 }}>
                             <div style={{ fontSize: '16px', fontWeight: 700, color: 'var(--ui-ink)', fontFamily: 'var(--font-body)' }}>{(t.amount || 0).toLocaleString()} F</div>
-                            <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '1px' }}>
-                              <span style={{ color: '#2B6B3E' }}>{(t.artisan_amount || 0).toLocaleString()} F artisan</span>
-                              {t.platform_fee > 0 && <span style={{ color: '#C9A84C', marginLeft: '6px' }}>+{(t.platform_fee || 0).toLocaleString()} F commission</span>}
+                            <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '1px' }}>
+                              <span style={{ color: 'var(--ok)' }}>{(t.artisan_amount || 0).toLocaleString()} F artisan</span>
+                              {t.platform_fee > 0 && <span style={{ color: 'var(--wait)', marginLeft: '6px' }}>+{(t.platform_fee || 0).toLocaleString()} F commission</span>}
                             </div>
                           </div>
-                          <span style={{ fontSize: '11px', padding: '4px 12px', borderRadius: '20px', fontWeight: 600, background: st.bg, color: st.color, flexShrink: 0 }}>{st.label}</span>
+                          <span style={{ fontSize: '12px', padding: '4px 12px', borderRadius: 'var(--r-pill)', fontWeight: 600, background: st.bg, color: st.color, flexShrink: 0 }}>{st.label}</span>
                         </div>
                       )
                     })}
@@ -986,9 +986,9 @@ export default function AdminDashboard() {
             {tab === 'entreprises' && (() => {
               const kpis = [
                 { label: 'Total',      value: entreprises.length,                                    color: 'var(--ui-ink)' },
-                { label: 'En attente', value: entreprises.filter(e => e.kyc_status === 'pending').length,  color: '#C9A84C' },
-                { label: 'Approuvées', value: entreprises.filter(e => e.kyc_status === 'approved').length, color: '#2B6B3E' },
-                { label: 'Rejetées',   value: entreprises.filter(e => e.kyc_status === 'rejected').length, color: '#ef4444' },
+                { label: 'En attente', value: entreprises.filter(e => e.kyc_status === 'pending').length,  color: 'var(--wait)' },
+                { label: 'Approuvées', value: entreprises.filter(e => e.kyc_status === 'approved').length, color: 'var(--ok)' },
+                { label: 'Rejetées',   value: entreprises.filter(e => e.kyc_status === 'rejected').length, color: 'var(--danger)' },
               ]
               const filtered = entreprisesFilter === 'all'
                 ? entreprises
@@ -1008,11 +1008,11 @@ export default function AdminDashboard() {
               return (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
                   {/* KPIs */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '12px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '12px' }}>
                     {kpis.map(k => (
-                      <div key={k.label} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '14px', padding: '16px 20px', boxShadow: NEU_SMALL }}>
+                      <div key={k.label} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '16px 20px', boxShadow: NEU_SMALL }}>
                         <div style={{ fontSize: '24px', fontWeight: 700, color: k.color, fontFamily: 'var(--font-body)' }}>{k.value}</div>
-                        <div style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '4px' }}>{k.label}</div>
+                        <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px' }}>{k.label}</div>
                       </div>
                     ))}
                   </div>
@@ -1023,7 +1023,7 @@ export default function AdminDashboard() {
                       <button key={f} onClick={() => setEntreprisesFilter(f)}
                         className={(entreprisesFilter === f ? 'afrione-gradient' : '') + ' afrione-action'}
                         style={{
-                          padding: '6px 16px', borderRadius: '20px', fontSize: '12px', fontWeight: 600, cursor: 'pointer', border: 'none',
+                          padding: '6px 16px', borderRadius: 'var(--r-pill)', fontSize: '12px', fontWeight: 600, cursor: 'pointer', border: 'none',
                           background: entreprisesFilter === f ? undefined : '#FFFFFF',
                           color: entreprisesFilter === f ? 'white' : 'var(--ui-muted)',
                           boxShadow: entreprisesFilter === f ? 'none' : NEU_SMALL,
@@ -1045,13 +1045,13 @@ export default function AdminDashboard() {
                       {filtered.map(e => {
                         const artisans = e.artisan_pros || []
                         const isSelected = selectedEntreprise?.id === e.id
-                        const kycColor = e.kyc_status === 'approved' ? '#2B6B3E' : e.kyc_status === 'rejected' ? '#ef4444' : '#C9A84C'
-                        const kycBg = e.kyc_status === 'approved' ? 'rgba(43,107,62,0.08)' : e.kyc_status === 'rejected' ? 'rgba(239,68,68,0.08)' : 'rgba(201,168,76,0.08)'
+                        const kycColor = e.kyc_status === 'approved' ? '#1f6b3a' : e.kyc_status === 'rejected' ? '#b42318' : '#7a5200'
+                        const kycBg = e.kyc_status === 'approved' ? 'rgba(31,107,58,0.08)' : e.kyc_status === 'rejected' ? 'rgba(180,35,24,0.08)' : 'rgba(201,168,76,0.08)'
                         return (
-                          <div key={e.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '16px', overflow: 'hidden', boxShadow: NEU_SMALL }}>
+                          <div key={e.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', overflow: 'hidden', boxShadow: NEU_SMALL }}>
                             {/* Header entreprise */}
                             <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '14px', cursor: 'pointer' }} onClick={() => setSelectedEntreprise(isSelected ? null : e)}>
-                              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(232,93,38,0.1)', border: '1px solid rgba(232,93,38,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
+                              <div style={{ width: '44px', height: '44px', borderRadius: 'var(--r-control)', background: 'rgba(232,93,38,0.1)', border: '1px solid rgba(232,93,38,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, overflow: 'hidden' }}>
                                 {e.logo_url
                                   ? <img src={e.logo_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                                   : <span style={{ fontSize: '20px' }}><UiBuilding2 className="ui-glyph" aria-hidden="true" /></span>}
@@ -1059,10 +1059,10 @@ export default function AdminDashboard() {
                               <div style={{ flex: 1, minWidth: 0 }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                                   <span style={{ fontWeight: 700, fontSize: '15px', color: 'var(--ui-ink)' }}>{e.name}</span>
-                                  <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 9px', borderRadius: '20px', background: kycBg, color: kycColor, border: `1px solid ${kycColor}33` }}>
+                                  <span style={{ fontSize: '12px', fontWeight: 700, padding: '2px 9px', borderRadius: 'var(--r-pill)', background: kycBg, color: kycColor, border: `1px solid color-mix(in srgb, ${kycColor} 20%, transparent)` }}>
                                     {e.kyc_status === 'approved' ? '✓ Approuvée' : e.kyc_status === 'rejected' ? '✗ Rejetée' : 'En attente'}
                                   </span>
-                                  {e.is_active && <span style={{ fontSize: '10px', fontWeight: 700, padding: '2px 9px', borderRadius: '20px', background: 'rgba(43,107,62,0.08)', color: '#2B6B3E', border: '1px solid rgba(43,107,62,0.2)' }}>● Active</span>}
+                                  {e.is_active && <span style={{ fontSize: '12px', fontWeight: 700, padding: '2px 9px', borderRadius: 'var(--r-pill)', background: 'rgba(31,107,58,0.08)', color: 'var(--ok)', border: '1px solid rgba(31,107,58,0.2)' }}>● Active</span>}
                                 </div>
                                 <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '3px' }}>
                                   Admin : {e.users?.name || '—'} · {artisans.length} artisan{artisans.length !== 1 ? 's' : ''}
@@ -1072,25 +1072,25 @@ export default function AdminDashboard() {
                               <div style={{ display: 'flex', gap: '8px', flexShrink: 0 }}>
                                 {e.kyc_status === 'pending' && (
                                   <>
-                                    <button className="afrione-action" onClick={ev => { ev.stopPropagation(); approveEntreprise(e.id) }} style={{ padding: '7px 14px', background: 'rgba(43,107,62,0.1)', border: '1px solid rgba(43,107,62,0.3)', borderRadius: '8px', color: '#2B6B3E', fontWeight: 700, fontSize: '12px', cursor: 'pointer' }}>
+                                    <button className="afrione-action" onClick={ev => { ev.stopPropagation(); approveEntreprise(e.id) }} style={{ padding: '7px 14px', background: 'rgba(31,107,58,0.1)', border: '1px solid rgba(31,107,58,0.3)', borderRadius: 'var(--r-control)', color: 'var(--ok)', fontWeight: 700, fontSize: '12px', cursor: 'pointer' }}>
                                       ✓ Approuver
                                     </button>
-                                    <button className="afrione-action" onClick={ev => { ev.stopPropagation(); rejectEntreprise(e.id) }} style={{ padding: '7px 14px', background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '8px', color: '#ef4444', fontWeight: 700, fontSize: '12px', cursor: 'pointer' }}>
+                                    <button className="afrione-action" onClick={ev => { ev.stopPropagation(); rejectEntreprise(e.id) }} style={{ padding: '7px 14px', background: 'rgba(180,35,24,0.06)', border: '1px solid rgba(180,35,24,0.2)', borderRadius: 'var(--r-control)', color: 'var(--danger)', fontWeight: 700, fontSize: '12px', cursor: 'pointer' }}>
                                       ✗ Rejeter
                                     </button>
                                   </>
                                 )}
                                 {e.kyc_status === 'approved' && (
-                                  <button className="afrione-action" onClick={ev => { ev.stopPropagation(); rejectEntreprise(e.id) }} style={{ padding: '7px 14px', background: 'rgba(239,68,68,0.05)', border: '1px solid rgba(239,68,68,0.15)', borderRadius: '8px', color: '#ef4444', fontWeight: 600, fontSize: '11px', cursor: 'pointer' }}>
+                                  <button className="afrione-action" onClick={ev => { ev.stopPropagation(); rejectEntreprise(e.id) }} style={{ padding: '7px 14px', background: 'rgba(180,35,24,0.05)', border: '1px solid rgba(180,35,24,0.15)', borderRadius: 'var(--r-control)', color: 'var(--danger)', fontWeight: 600, fontSize: '12px', cursor: 'pointer' }}>
                                     Suspendre
                                   </button>
                                 )}
                                 {e.kyc_status === 'rejected' && (
-                                  <button className="afrione-action" onClick={ev => { ev.stopPropagation(); approveEntreprise(e.id) }} style={{ padding: '7px 14px', background: 'rgba(43,107,62,0.08)', border: '1px solid rgba(43,107,62,0.25)', borderRadius: '8px', color: '#2B6B3E', fontWeight: 600, fontSize: '11px', cursor: 'pointer' }}>
+                                  <button className="afrione-action" onClick={ev => { ev.stopPropagation(); approveEntreprise(e.id) }} style={{ padding: '7px 14px', background: 'rgba(31,107,58,0.08)', border: '1px solid rgba(31,107,58,0.25)', borderRadius: 'var(--r-control)', color: 'var(--ok)', fontWeight: 600, fontSize: '12px', cursor: 'pointer' }}>
                                     Réactiver
                                   </button>
                                 )}
-                                <span style={{ padding: '7px 8px', color: '#8B95A5', fontSize: '14px' }}>{isSelected ? '▲' : '▼'}</span>
+                                <span style={{ padding: '7px 8px', color: 'var(--ui-muted)', fontSize: '14px' }}>{isSelected ? '▲' : '▼'}</span>
                               </div>
                             </div>
 
@@ -1098,41 +1098,41 @@ export default function AdminDashboard() {
                             {isSelected && (
                               <div style={{ borderTop: '1px solid var(--ui-border)', padding: '16px 20px', display: 'flex', flexDirection: 'column', gap: '14px', background: 'var(--ui-canvas)' }}>
                                 {/* Infos */}
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '10px' }}>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '10px' }}>
                                   {[
                                     { label: 'Email', val: e.email || e.users?.email || '—' },
                                     { label: 'Téléphone', val: e.phone || '—' },
                                     { label: 'Inscrite le', val: new Date(e.created_at).toLocaleDateString('fr-FR') },
                                   ].map(item => (
-                                    <div key={item.label} style={{ background: '#FFFFFF', borderRadius: '10px', padding: '10px 14px', border: '1px solid var(--ui-border)' }}>
-                                      <div style={{ fontSize: '10px', color: '#8B95A5', marginBottom: '3px', fontFamily: 'var(--font-body)' }}>{item.label.toUpperCase()}</div>
+                                    <div key={item.label} style={{ background: '#FFFFFF', borderRadius: 'var(--r-control)', padding: '10px 14px', border: '1px solid var(--ui-border)' }}>
+                                      <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '3px', fontFamily: 'var(--font-body)' }}>{item.label.toUpperCase()}</div>
                                       <div style={{ fontSize: '12px', color: 'var(--ui-ink)', fontWeight: 500 }}>{item.val}</div>
                                     </div>
                                   ))}
                                 </div>
                                 {e.description && (
-                                  <div style={{ background: '#FFFFFF', borderRadius: '10px', padding: '10px 14px', border: '1px solid var(--ui-border)' }}>
-                                    <div style={{ fontSize: '10px', color: '#8B95A5', marginBottom: '4px', fontFamily: 'var(--font-body)' }}>DESCRIPTION</div>
+                                  <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-control)', padding: '10px 14px', border: '1px solid var(--ui-border)' }}>
+                                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px', fontFamily: 'var(--font-body)' }}>Description</div>
                                     <p style={{ fontSize: '12px', color: 'var(--ui-muted)', lineHeight: '1.6', margin: 0 }}>{e.description}</p>
                                   </div>
                                 )}
                                 {/* Équipe artisans */}
                                 {artisans.length > 0 && (
                                   <div>
-                                    <div style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', fontFamily: 'var(--font-body)', marginBottom: '8px' }}>ÉQUIPE ({artisans.length} ARTISANS)</div>
+                                    <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', fontFamily: 'var(--font-body)', marginBottom: '8px' }}>Équipe ({artisans.length} ARTISANS)</div>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                                       {artisans.map((a: any) => (
-                                        <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 10px', background: '#FFFFFF', borderRadius: '10px', border: '1px solid var(--ui-border)' }}>
-                                          <div style={{ width: '26px', height: '26px', borderRadius: '7px', background: 'rgba(232,93,38,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
-                                            {a.users?.avatar_url ? <img src={a.users.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" /> : <span style={{ fontSize: '11px' }}><UiWrench className="ui-glyph" aria-hidden="true" /></span>}
+                                        <div key={a.id} style={{ display: 'flex', alignItems: 'center', gap: '7px', padding: '6px 10px', background: '#FFFFFF', borderRadius: 'var(--r-control)', border: '1px solid var(--ui-border)' }}>
+                                          <div style={{ width: '26px', height: '26px', borderRadius: 'var(--r-control)', background: 'rgba(232,93,38,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', flexShrink: 0 }}>
+                                            {a.users?.avatar_url ? <img src={a.users.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" /> : <span style={{ fontSize: '12px' }}><UiWrench className="ui-glyph" aria-hidden="true" /></span>}
                                           </div>
                                           <div>
-                                            <div style={{ fontSize: '11px', fontWeight: 600, color: 'var(--ui-ink)' }}>{a.users?.name || metierDisplay(a.metier).label}</div>
-                                            <div style={{ fontSize: '10px', color: 'var(--ui-muted)' }}>{metierDisplay(a.metier).label}</div>
+                                            <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ui-ink)' }}>{a.users?.name || metierDisplay(a.metier).label}</div>
+                                            <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{metierDisplay(a.metier).label}</div>
                                           </div>
-                                          <span style={{ fontSize: '9px', padding: '1px 7px', borderRadius: '10px', fontWeight: 700,
-                                            background: a.kyc_status === 'approved' ? 'rgba(43,107,62,0.1)' : 'rgba(201,168,76,0.1)',
-                                            color: a.kyc_status === 'approved' ? '#2B6B3E' : '#C9A84C',
+                                          <span style={{ fontSize: '12px', padding: '1px 7px', borderRadius: 'var(--r-control)', fontWeight: 700,
+                                            background: a.kyc_status === 'approved' ? 'rgba(31,107,58,0.1)' : 'rgba(201,168,76,0.1)',
+                                            color: a.kyc_status === 'approved' ? '#1f6b3a' : '#7a5200',
                                           }}>
                                             {a.kyc_status === 'approved' ? 'KYC ✓' : 'En attente'}
                                           </span>
@@ -1145,7 +1145,7 @@ export default function AdminDashboard() {
                                 <div style={{ display: 'flex', gap: '8px', paddingTop: '4px' }}>
                                   <a href={`/entreprise-space/dashboard?id=${e.id}`} target="_blank" rel="noreferrer"
                                     
-                                    style={{color:'#9a3412', display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: 'rgba(232,93,38,0.08)', border: '1px solid rgba(232,93,38,0.2)', borderRadius: '10px', fontSize: '12px', fontWeight: 600, textDecoration: 'none' }}>
+                                    style={{color: 'var(--accent-ink)', display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: 'rgba(232,93,38,0.08)', border: '1px solid rgba(232,93,38,0.2)', borderRadius: 'var(--r-control)', fontSize: '12px', fontWeight: 600, textDecoration: 'none' }}>
                                     <ExternalLink size={12} /> Voir l'espace entreprise
                                   </a>
                                 </div>
@@ -1164,15 +1164,15 @@ export default function AdminDashboard() {
             {tab === 'utilisateurs' && (() => {
               const ROLE_FILTERS: { id: 'all'|'client'|'artisan'|'admin'; label: string; color: string }[] = [
                 { id: 'all',     label: `Tous (${users.length})`,                                    color: 'var(--ui-ink)' },
-                { id: 'client',  label: `Clients (${users.filter(u => u.role === 'client').length})`,   color: '#2B6B3E' },
-                { id: 'artisan', label: `Artisans (${users.filter(u => u.role === 'artisan').length})`,  color: '#E85D26' },
-                { id: 'admin',   label: `Admins (${users.filter(u => u.role === 'admin').length})`,      color: '#C9A84C' },
+                { id: 'client',  label: `Clients (${users.filter(u => u.role === 'client').length})`,   color: 'var(--ok)' },
+                { id: 'artisan', label: `Artisans (${users.filter(u => u.role === 'artisan').length})`,  color: 'var(--accent)' },
+                { id: 'admin',   label: `Admins (${users.filter(u => u.role === 'admin').length})`,      color: 'var(--wait)' },
               ]
 
               const ROLE_STYLE: Record<string, { label: string; color: string; bg: string }> = {
-                client:  { label: 'Client',  color: '#2B6B3E', bg: 'rgba(43,107,62,0.1)'   },
-                artisan: { label: 'Artisan', color: '#E85D26', bg: 'rgba(232,93,38,0.1)'   },
-                admin:   { label: 'Admin',   color: '#C9A84C', bg: 'rgba(201,168,76,0.1)'  },
+                client:  { label: 'Client',  color: 'var(--ok)', bg: 'rgba(31,107,58,0.1)'   },
+                artisan: { label: 'Artisan', color: 'var(--accent)', bg: 'rgba(232,93,38,0.1)'   },
+                admin:   { label: 'Admin',   color: 'var(--wait)', bg: 'rgba(201,168,76,0.1)'  },
               }
 
               const shown = usersFilter === 'all' ? users : users.filter(u => u.role === usersFilter)
@@ -1184,9 +1184,9 @@ export default function AdminDashboard() {
                     <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                       {ROLE_FILTERS.map(f => (
                         <button className="afrione-action" key={f.id} onClick={() => setUsersFilter(f.id)} style={{
-                          padding: '6px 14px', borderRadius: '20px', cursor: 'pointer', fontSize: '12px', fontWeight: 600,
+                          padding: '6px 14px', borderRadius: 'var(--r-pill)', cursor: 'pointer', fontSize: '12px', fontWeight: 600,
                           border: usersFilter === f.id ? `1.5px solid ${f.color}` : '1.5px solid var(--ui-border)',
-                          background: usersFilter === f.id ? `${f.color}15` : '#FFFFFF',
+                          background: usersFilter === f.id ? `color-mix(in srgb, ${f.color} 8%, transparent)` : '#FFFFFF',
                           color: usersFilter === f.id ? f.color : 'var(--ui-muted)',
                           transition: 'all 0.15s',
                           boxShadow: usersFilter === f.id ? 'none' : NEU_SMALL,
@@ -1206,12 +1206,12 @@ export default function AdminDashboard() {
                         <div key={u.id} style={{
                           background: '#FFFFFF',
                           border: isAdmin ? '1px solid rgba(201,168,76,0.3)' : '1px solid var(--ui-border)',
-                          borderRadius: '14px', padding: '16px 20px',
+                          borderRadius: 'var(--r-card)', padding: '16px 20px',
                           display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap',
                           boxShadow: NEU_SMALL,
                         }}>
                           {/* Avatar */}
-                          <div style={{ width: '42px', height: '42px', borderRadius: '10px', overflow: 'hidden', background: `${rs.color}15`, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px' }}>
+                          <div style={{ width: '42px', height: '42px', borderRadius: 'var(--r-control)', overflow: 'hidden', background: `color-mix(in srgb, ${rs.color} 8%, transparent)`, flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '16px' }}>
                             {u.avatar_url
                               ? <img src={u.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
                               : isAdmin ? '' : isArtisan ? '' : ''}
@@ -1221,18 +1221,18 @@ export default function AdminDashboard() {
                           <div style={{ flex: 1, minWidth: '200px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px', flexWrap: 'wrap' }}>
                               <span style={{ fontSize: '14px', fontWeight: 600, color: 'var(--ui-ink)' }}>{u.name}</span>
-                              <span style={{ fontSize: '10px', padding: '2px 8px', borderRadius: '20px', fontWeight: 700, background: rs.bg, color: rs.color }}>
+                              <span style={{ fontSize: '12px', padding: '2px 8px', borderRadius: 'var(--r-pill)', fontWeight: 700, background: rs.bg, color: rs.color }}>
                                 {rs.label}
                               </span>
                               {artisan && (
-                                <span style={{ fontSize: '10px', padding: '2px 8px', borderRadius: '20px', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', border: '1px solid var(--ui-border)' }}>
+                                <span style={{ fontSize: '12px', padding: '2px 8px', borderRadius: 'var(--r-pill)', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', border: '1px solid var(--ui-border)' }}>
                                   {metierDisplay(artisan.metier).label}
                                 </span>
                               )}
                             </div>
                             <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>
                               {u.email || u.phone || '—'}
-                              <span style={{ marginLeft: '8px', color: '#8B95A5' }}>
+                              <span style={{ marginLeft: '8px', color: 'var(--ui-muted)' }}>
                                 · Inscrit le {new Date(u.created_at).toLocaleDateString('fr-FR')}
                               </span>
                             </div>
@@ -1245,7 +1245,7 @@ export default function AdminDashboard() {
                                 onClick={() => {
                                   if (confirm(`Promouvoir ${u.name} en Admin ? Il aura accès au panel admin.`)) setRole(u.id, 'admin')
                                 }}
-                                style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: '10px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.25)', color: '#C9A84C' }}
+                                style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, background: 'rgba(201,168,76,0.1)', border: '1px solid rgba(201,168,76,0.25)', color: 'var(--wait)' }}
                               >
                                 <ShieldCheck size={13} /> Promouvoir Admin
                               </button>
@@ -1255,13 +1255,13 @@ export default function AdminDashboard() {
                                 onClick={() => {
                                   if (confirm(`Rétrograder ${u.name} ? Il perdra l'accès au panel admin.`)) setRole(u.id, 'client')
                                 }}
-                                style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: '10px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.2)', color: '#ef4444' }}
+                                style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '7px 14px', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, background: 'rgba(180,35,24,0.06)', border: '1px solid rgba(180,35,24,0.2)', color: 'var(--danger)' }}
                               >
                                 <UserX size={13} /> Rétrograder
                               </button>
                             )}
                             {isAdmin && u.id === adminId && (
-                              <span style={{ fontSize: '11px', color: 'rgba(201,168,76,0.6)', padding: '7px 14px', fontStyle: 'italic' }}>Votre compte</span>
+                              <span style={{ fontSize: '12px', color: 'rgba(201,168,76,0.6)', padding: '7px 14px', fontStyle: 'italic' }}>Votre compte</span>
                             )}
                           </div>
                         </div>
@@ -1283,9 +1283,9 @@ export default function AdminDashboard() {
               const shown    = questionnaireFilter === 'pending' ? pending : questionnaireFilter === 'approved' ? approved : rejected
 
               const QFILTERS: { id: 'pending' | 'approved' | 'rejected'; label: string; count: number; color: string; bg: string }[] = [
-                { id: 'pending',  label: 'En attente',  count: pending.length,  color: '#C9A84C', bg: 'rgba(201,168,76,0.1)'  },
-                { id: 'approved', label: 'Approuvés',   count: approved.length, color: '#2B6B3E', bg: 'rgba(43,107,62,0.1)'   },
-                { id: 'rejected', label: 'Rejetés',     count: rejected.length, color: '#ef4444', bg: 'rgba(239,68,68,0.1)'   },
+                { id: 'pending',  label: 'En attente',  count: pending.length,  color: 'var(--wait)', bg: 'rgba(201,168,76,0.1)'  },
+                { id: 'approved', label: 'Approuvés',   count: approved.length, color: 'var(--ok)', bg: 'rgba(31,107,58,0.1)'   },
+                { id: 'rejected', label: 'Rejetés',     count: rejected.length, color: 'var(--danger)', bg: 'rgba(180,35,24,0.1)'   },
               ]
 
               const handleApprove = async (q: any) => {
@@ -1327,7 +1327,7 @@ export default function AdminDashboard() {
                       {QFILTERS.map(f => (
                         <button className="afrione-action" key={f.id} onClick={() => setQuestionnaireFilter(f.id)} style={{
                           display: 'flex', alignItems: 'center', gap: '6px',
-                          padding: '6px 14px', borderRadius: '20px', cursor: 'pointer',
+                          padding: '6px 14px', borderRadius: 'var(--r-pill)', cursor: 'pointer',
                           border: questionnaireFilter === f.id ? `1.5px solid ${f.color}` : '1.5px solid var(--ui-border)',
                           background: questionnaireFilter === f.id ? f.bg : '#FFFFFF',
                           color: questionnaireFilter === f.id ? f.color : 'var(--ui-muted)',
@@ -1336,10 +1336,10 @@ export default function AdminDashboard() {
                         }}>
                           {f.label}
                           <span style={{
-                            minWidth: '18px', height: '18px', borderRadius: '9px', padding: '0 4px',
+                            minWidth: '18px', height: '18px', borderRadius: 'var(--r-control)', padding: '0 4px',
                             background: questionnaireFilter === f.id ? f.color : 'var(--ui-border)',
                             color: questionnaireFilter === f.id ? 'white' : 'var(--ui-muted)',
-                            fontSize: '10px', fontWeight: 700,
+                            fontSize: '12px', fontWeight: 700,
                             display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                           }}>{f.count}</span>
                         </button>
@@ -1361,17 +1361,17 @@ export default function AdminDashboard() {
                         const artisan = q.artisan_pros
                         const user    = artisan?.users
                         const isExpanded = expandedQuestionnaire === q.id
-                        const statusColor = q.status === 'approved' ? '#2B6B3E' : q.status === 'rejected' ? '#ef4444' : '#C9A84C'
-                        const statusBg    = q.status === 'approved' ? 'rgba(43,107,62,0.1)' : q.status === 'rejected' ? 'rgba(239,68,68,0.1)' : 'rgba(201,168,76,0.1)'
+                        const statusColor = q.status === 'approved' ? '#1f6b3a' : q.status === 'rejected' ? '#b42318' : '#7a5200'
+                        const statusBg    = q.status === 'approved' ? 'rgba(31,107,58,0.1)' : q.status === 'rejected' ? 'rgba(180,35,24,0.1)' : 'rgba(201,168,76,0.1)'
                         const materials: any[] = Array.isArray(q.materials_used) ? q.materials_used : []
 
                         return (
-                          <div key={q.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '16px', overflow: 'hidden', boxShadow: NEU_SMALL }}>
+                          <div key={q.id} style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', overflow: 'hidden', boxShadow: NEU_SMALL }}>
                             {/* Row header */}
                             <div style={{ padding: '16px 20px', display: 'flex', alignItems: 'center', gap: '14px', cursor: 'pointer', flexWrap: 'wrap' }}
                               onClick={() => setExpandedQuestionnaire(isExpanded ? null : q.id)}>
                               {/* Avatar */}
-                              <div style={{ width: '44px', height: '44px', borderRadius: '12px', background: 'rgba(232,93,38,0.1)', border: '1px solid rgba(232,93,38,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '20px', overflow: 'hidden' }}>
+                              <div style={{ width: '44px', height: '44px', borderRadius: 'var(--r-control)', background: 'rgba(232,93,38,0.1)', border: '1px solid rgba(232,93,38,0.2)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontSize: '20px', overflow: 'hidden' }}>
                                 {user?.avatar_url ? <img src={user.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : ''}
                               </div>
 
@@ -1379,14 +1379,14 @@ export default function AdminDashboard() {
                               <div style={{ flex: 1, minWidth: '160px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap', marginBottom: '3px' }}>
                                   <span style={{ fontWeight: 700, fontSize: '14px', color: 'var(--ui-ink)' }}>{user?.name || '—'}</span>
-                                  <span style={{ fontSize: '10px', padding: '2px 8px', borderRadius: '20px', fontWeight: 700, background: statusBg, color: statusColor }}>
+                                  <span style={{ fontSize: '12px', padding: '2px 8px', borderRadius: 'var(--r-pill)', fontWeight: 700, background: statusBg, color: statusColor }}>
                                     {q.status === 'approved' ? '✓ Approuvé' : q.status === 'rejected' ? '✗ Rejeté' : 'En attente'}
                                   </span>
                                 </div>
                                 <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>
                                   {artisan ? `$${metierDisplay(artisan.metier).label}` : '—'} · {q.experience_years || '—'} ans d'exp · Taux : <strong style={{ color: 'var(--ui-ink)' }}>{q.hourly_rate_declared ? q.hourly_rate_declared.toLocaleString() + ' FCFA/h' : '—'}</strong>
                                 </div>
-                                <div style={{ fontSize: '11px', color: '#8B95A5', marginTop: '2px' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>
                                   Soumis le {new Date(q.submitted_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' })}
                                 </div>
                               </div>
@@ -1397,25 +1397,25 @@ export default function AdminDashboard() {
                                   <button className="afrione-action"
                                     onClick={() => handleApprove(q)}
                                     disabled={questActing === q.id}
-                                    style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: 'rgba(43,107,62,0.1)', border: '1px solid rgba(43,107,62,0.3)', borderRadius: '10px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: '#2B6B3E', opacity: questActing === q.id ? 0.5 : 1 }}>
+                                    style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: 'rgba(31,107,58,0.1)', border: '1px solid rgba(31,107,58,0.3)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: 'var(--ok)', opacity: questActing === q.id ? 0.5 : 1 }}>
                                     <CheckCircle size={13} /> Approuver
                                   </button>
                                   <button className="afrione-action"
                                     onClick={() => setExpandedQuestionnaire(isExpanded ? null : q.id)}
-                                    style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '10px', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: '#ef4444' }}>
+                                    style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: 'rgba(180,35,24,0.06)', border: '1px solid rgba(180,35,24,0.2)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '12px', fontWeight: 600, color: 'var(--danger)' }}>
                                     Rejeter…
                                   </button>
                                 </div>
                               )}
 
-                              <span style={{ color: '#8B95A5', fontSize: '16px', flexShrink: 0 }}>{isExpanded ? '▲' : '▼'}</span>
+                              <span style={{ color: 'var(--ui-muted)', fontSize: '16px', flexShrink: 0 }}>{isExpanded ? '▲' : '▼'}</span>
                             </div>
 
                             {/* Expanded details */}
                             {isExpanded && (
                               <div style={{ borderTop: '1px solid var(--ui-border)', padding: '20px', background: 'var(--ui-canvas)', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                                 {/* Grid of details */}
-                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px' }}>
+                                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: '10px' }}>
                                   {[
                                     { label: 'CNI',               val: q.has_id_card ? '✓ Oui' : '✗ Non' },
                                     { label: 'Attestation',       val: q.has_training_cert ? '✓ Oui' : '✗ Non' },
@@ -1426,8 +1426,8 @@ export default function AdminDashboard() {
                                     { label: 'Propre outillage',  val: q.has_own_tools ? '✓ Oui' : '✗ Non' },
                                     { label: 'Expérience',        val: q.experience_years ? q.experience_years + ' ans' : '—' },
                                   ].map(item => (
-                                    <div key={item.label} style={{ background: '#FFFFFF', borderRadius: '10px', padding: '10px 14px', border: '1px solid var(--ui-border)' }}>
-                                      <div style={{ fontSize: '10px', color: '#8B95A5', marginBottom: '3px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{item.label}</div>
+                                    <div key={item.label} style={{ background: '#FFFFFF', borderRadius: 'var(--r-control)', padding: '10px 14px', border: '1px solid var(--ui-border)' }}>
+                                      <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '3px', textTransform: 'none', letterSpacing: '0' }}>{item.label}</div>
                                       <div style={{ fontSize: '13px', color: 'var(--ui-ink)', fontWeight: 600 }}>{item.val}</div>
                                     </div>
                                   ))}
@@ -1435,11 +1435,11 @@ export default function AdminDashboard() {
 
                                 {/* Zones */}
                                 {q.zones_travail?.length > 0 && (
-                                  <div style={{ background: '#FFFFFF', borderRadius: '10px', padding: '12px 14px', border: '1px solid var(--ui-border)' }}>
-                                    <div style={{ fontSize: '10px', color: '#8B95A5', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Zones d'intervention</div>
+                                  <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-control)', padding: '12px 14px', border: '1px solid var(--ui-border)' }}>
+                                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '8px', textTransform: 'none', letterSpacing: '0' }}>Zones d'intervention</div>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                       {q.zones_travail.map((z: string) => (
-                                        <span key={z} style={{ padding: '3px 10px', borderRadius: '20px', background: 'rgba(232,93,38,0.08)', border: '1px solid rgba(232,93,38,0.2)', fontSize: '12px', color: '#E85D26' }}>{z}</span>
+                                        <span key={z} style={{ padding: '3px 10px', borderRadius: 'var(--r-pill)', background: 'rgba(232,93,38,0.08)', border: '1px solid rgba(232,93,38,0.2)', fontSize: '12px', color: 'var(--accent)' }}>{z}</span>
                                       ))}
                                     </div>
                                   </div>
@@ -1447,11 +1447,11 @@ export default function AdminDashboard() {
 
                                 {/* Interventions */}
                                 {q.intervention_types?.length > 0 && (
-                                  <div style={{ background: '#FFFFFF', borderRadius: '10px', padding: '12px 14px', border: '1px solid var(--ui-border)' }}>
-                                    <div style={{ fontSize: '10px', color: '#8B95A5', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Types d'interventions</div>
+                                  <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-control)', padding: '12px 14px', border: '1px solid var(--ui-border)' }}>
+                                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '8px', textTransform: 'none', letterSpacing: '0' }}>Types d'interventions</div>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                                       {q.intervention_types.map((i: string) => (
-                                        <span key={i} style={{ padding: '3px 10px', borderRadius: '20px', background: 'var(--ui-canvas)', border: '1px solid var(--ui-border)', fontSize: '12px', color: 'var(--ui-muted)' }}>{i}</span>
+                                        <span key={i} style={{ padding: '3px 10px', borderRadius: 'var(--r-pill)', background: 'var(--ui-canvas)', border: '1px solid var(--ui-border)', fontSize: '12px', color: 'var(--ui-muted)' }}>{i}</span>
                                       ))}
                                     </div>
                                   </div>
@@ -1459,27 +1459,27 @@ export default function AdminDashboard() {
 
                                 {/* Outils */}
                                 {q.tools_description && (
-                                  <div style={{ background: '#FFFFFF', borderRadius: '10px', padding: '12px 14px', border: '1px solid var(--ui-border)' }}>
-                                    <div style={{ fontSize: '10px', color: '#8B95A5', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Outils déclarés</div>
+                                  <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-control)', padding: '12px 14px', border: '1px solid var(--ui-border)' }}>
+                                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px', textTransform: 'none', letterSpacing: '0' }}>Outils déclarés</div>
                                     <p style={{ fontSize: '13px', color: 'var(--ui-ink)', margin: 0, lineHeight: '1.5' }}>{q.tools_description}</p>
                                   </div>
                                 )}
 
                                 {/* Matériaux */}
                                 {materials.length > 0 && (
-                                  <div style={{ background: '#FFFFFF', borderRadius: '10px', padding: '12px 14px', border: '1px solid var(--ui-border)' }}>
-                                    <div style={{ fontSize: '10px', color: '#8B95A5', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Matériaux déclarés ({materials.length})</div>
+                                  <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-control)', padding: '12px 14px', border: '1px solid var(--ui-border)' }}>
+                                    <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '8px', textTransform: 'none', letterSpacing: '0' }}>Matériaux déclarés ({materials.length})</div>
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                       {materials.map((m: any, i: number) => (
-                                        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px 10px', background: 'var(--ui-canvas)', borderRadius: '8px', border: '1px solid var(--ui-border)' }}>
+                                        <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '8px 10px', background: 'var(--ui-canvas)', borderRadius: 'var(--r-control)', border: '1px solid var(--ui-border)' }}>
                                           <div style={{ flex: 1, minWidth: 0 }}>
                                             <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ui-ink)' }}>{m.name}</span>
-                                            <span style={{ fontSize: '11px', color: 'var(--ui-muted)', marginLeft: '8px' }}>{m.category} · {m.unit}</span>
+                                            <span style={{ fontSize: '12px', color: 'var(--ui-muted)', marginLeft: '8px' }}>{m.category} · {m.unit}</span>
                                           </div>
-                                          <span style={{ fontSize: '13px', fontWeight: 700, color: '#E85D26', whiteSpace: 'nowrap' }}>
+                                          <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent)', whiteSpace: 'nowrap' }}>
                                             {m.price_fcfa?.toLocaleString()} F
                                           </span>
-                                          <span style={{ fontSize: '11px', color: '#8B95A5' }}>×{m.qty_per_intervention}</span>
+                                          <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>×{m.qty_per_intervention}</span>
                                         </div>
                                       ))}
                                     </div>
@@ -1488,7 +1488,7 @@ export default function AdminDashboard() {
 
                                 {/* Admin notes if rejected */}
                                 {q.admin_notes && (
-                                  <div style={{ padding: '10px 14px', background: 'rgba(239,68,68,0.04)', border: '1px solid rgba(239,68,68,0.15)', borderRadius: '10px', fontSize: '13px', color: '#ef4444', fontStyle: 'italic' }}>
+                                  <div style={{ padding: '10px 14px', background: 'rgba(180,35,24,0.04)', border: '1px solid rgba(180,35,24,0.15)', borderRadius: 'var(--r-control)', fontSize: '13px', color: 'var(--danger)', fontStyle: 'italic' }}>
                                     Note admin : {q.admin_notes}
                                   </div>
                                 )}
@@ -1500,7 +1500,7 @@ export default function AdminDashboard() {
                                       <button className="afrione-action"
                                         onClick={() => handleApprove(q)}
                                         disabled={questActing === q.id}
-                                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'rgba(43,107,62,0.12)', border: '1px solid rgba(43,107,62,0.35)', borderRadius: '12px', cursor: 'pointer', fontWeight: 700, fontSize: '14px', color: '#2B6B3E', opacity: questActing === q.id ? 0.5 : 1 }}>
+                                        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '12px', background: 'rgba(31,107,58,0.12)', border: '1px solid rgba(31,107,58,0.35)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontWeight: 700, fontSize: '14px', color: 'var(--ok)', opacity: questActing === q.id ? 0.5 : 1 }}>
                                         <CheckCircle size={16} /> Approuver ✓
                                       </button>
                                     </div>
@@ -1509,12 +1509,12 @@ export default function AdminDashboard() {
                                         value={rejectNoteMap[q.id] || ''}
                                         onChange={e => setRejectNoteMap(prev => ({ ...prev, [q.id]: e.target.value }))}
                                         placeholder="Note pour le rejet (optionnel)…"
-                                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '10px', fontSize: '13px', color: 'var(--ui-ink)', outline: 'none', boxSizing: 'border-box' }}
+                                        style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', fontSize: '13px', color: 'var(--ui-ink)', outline: 'none', boxSizing: 'border-box' }}
                                       />
                                       <button className="afrione-action"
                                         onClick={() => handleReject(q)}
                                         disabled={questActing === q.id}
-                                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '10px', background: 'rgba(239,68,68,0.06)', border: '1px solid rgba(239,68,68,0.2)', borderRadius: '10px', cursor: 'pointer', fontWeight: 600, fontSize: '13px', color: '#ef4444', opacity: questActing === q.id ? 0.5 : 1 }}>
+                                        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', padding: '10px', background: 'rgba(180,35,24,0.06)', border: '1px solid rgba(180,35,24,0.2)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontWeight: 600, fontSize: '13px', color: 'var(--danger)', opacity: questActing === q.id ? 0.5 : 1 }}>
                                         Rejeter ce questionnaire
                                       </button>
                                     </div>
@@ -1522,9 +1522,9 @@ export default function AdminDashboard() {
                                 )}
 
                                 {q.status === 'approved' && (
-                                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 14px', background: 'rgba(43,107,62,0.06)', border: '1px solid rgba(43,107,62,0.2)', borderRadius: '10px' }}>
-                                    <CheckCircle size={16} color="#2B6B3E" />
-                                    <span style={{ fontSize: '13px', color: '#2B6B3E', fontWeight: 600 }}>
+                                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '12px 14px', background: 'rgba(31,107,58,0.06)', border: '1px solid rgba(31,107,58,0.2)', borderRadius: 'var(--r-control)' }}>
+                                    <CheckCircle size={16} color="#1f6b3a" />
+                                    <span style={{ fontSize: '13px', color: 'var(--ok)', fontWeight: 600 }}>
                                       Approuvé le {q.reviewed_at ? new Date(q.reviewed_at).toLocaleDateString('fr-FR') : '—'} par {q.reviewed_by || 'admin'}
                                     </span>
                                   </div>

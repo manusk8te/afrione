@@ -150,14 +150,14 @@ export default function KYCPage() {
       {/* Header bar */}
       <div style={{background:'#FFFFFF',borderBottom:'1px solid var(--ui-border)',boxShadow:NEU_SMALL}}>
         <div className="page-container py-4 flex items-center gap-3 max-w-2xl">
-          <Link href="/artisan-space/dashboard" style={{padding:'4px',borderRadius:'8px',display:'flex',alignItems:'center',color:'var(--ui-muted)',textDecoration:'none'}}>
+          <Link href="/artisan-space/dashboard" style={{padding:'4px',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',color:'var(--ui-muted)',textDecoration:'none'}}>
             <ArrowLeft size={18} />
           </Link>
           <div>
             <div className="font-display font-bold" style={{color:'var(--ui-ink)'}}>Vérification d'identité (KYC)</div>
-            <div style={{fontSize:'12px',color:'#8B95A5'}}>Obligatoire pour recevoir des missions</div>
+            <div style={{fontSize:'12px',color: 'var(--ui-muted)'}}>Obligatoire pour recevoir des missions</div>
           </div>
-          {msg && <span style={{marginLeft:'auto',fontSize:'12px',color:'#2B6B3E',background:'rgba(43,107,62,0.15)',padding:'4px 12px',borderRadius:'20px'}}>{msg}</span>}
+          {msg && <span style={{marginLeft:'auto',fontSize:'12px',color: 'var(--ok)',background:'rgba(31,107,58,0.15)',padding:'4px 12px',borderRadius:'var(--r-pill)'}}>{msg}</span>}
         </div>
       </div>
 
@@ -212,16 +212,16 @@ export default function KYCPage() {
               const uploaded = hasDoc(doc.id)
               const isUploading = uploading === doc.id
               return (
-                <div key={doc.id} style={{background:'#FFFFFF',boxShadow:NEU_SHADOW,borderRadius:'20px',padding:'20px'}}>
+                <div key={doc.id} style={{background:'#FFFFFF',boxShadow:NEU_SHADOW,borderRadius:'var(--r-card)',padding:'20px'}}>
                   <div style={{display:'flex',alignItems:'center',gap:'16px'}}>
-                    <div style={{width:'48px',height:'48px',background:'var(--ui-canvas)',borderRadius:'12px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,boxShadow:NEU_SMALL}}>
-                      <doc.icon size={20} style={{color:'#8B95A5'}} />
+                    <div style={{width:'48px',height:'48px',background:'var(--ui-canvas)',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,boxShadow:NEU_SMALL}}>
+                      <doc.icon size={20} style={{color: 'var(--ui-muted)'}} />
                     </div>
                     <div style={{flex:1}}>
                       <div style={{display:'flex',alignItems:'center',gap:'8px',flexWrap:'wrap'}}>
                         <span style={{fontWeight:700,color:'var(--ui-ink)',fontSize:'15px'}}>{doc.label}</span>
-                        {doc.required && <span  style={{color:'#9a3412',fontSize:'11px',background:'rgba(232,93,38,0.1)',padding:'2px 8px',borderRadius:'20px'}}>Obligatoire</span>}
-                        {uploaded && <span style={{fontSize:'11px',color:'#2B6B3E',background:'rgba(43,107,62,0.1)',padding:'2px 8px',borderRadius:'20px'}}>✓ Envoyé</span>}
+                        {doc.required && <span  style={{color: 'var(--accent-ink)',fontSize: '12px',background:'rgba(232,93,38,0.1)',padding:'2px 8px',borderRadius:'var(--r-pill)'}}>Obligatoire</span>}
+                        {uploaded && <span style={{fontSize: '12px',color: 'var(--ok)',background:'rgba(31,107,58,0.1)',padding:'2px 8px',borderRadius:'var(--r-pill)'}}>✓ Envoyé</span>}
                       </div>
                       <p style={{fontSize:'13px',color:'var(--ui-muted)',marginTop:'2px'}}>{doc.desc}</p>
                     </div>
@@ -230,14 +230,14 @@ export default function KYCPage() {
                       disabled={isUploading}
                       style={{
                         flexShrink:0,display:'flex',alignItems:'center',gap:'6px',fontSize:'13px',fontWeight:500,
-                        padding:'8px 16px',borderRadius:'10px',border:'1.5px solid var(--ui-border)',cursor:'pointer',
+                        padding:'8px 16px',borderRadius:'var(--r-control)',border:'1.5px solid var(--ui-border)',cursor:'pointer',
                         background: uploaded ? 'var(--ui-canvas)' : '#FFFFFF',
                         boxShadow: NEU_SMALL,
-                        color: uploaded ? '#8B95A5' : 'var(--ui-ink)',
+                        color: uploaded ? '#6b615a' : 'var(--ui-ink)',
                       }}
                     >
                       {isUploading
-                        ? <div style={{width:'14px',height:'14px',border:'2px solid rgba(139,149,165,0.3)',borderTop:'2px solid #8B95A5',borderRadius:'50%',animation:'spin 1s linear infinite'}} />
+                        ? <div style={{width:'14px',height:'14px',border:'2px solid rgba(107,97,90,0.3)',borderTop:'2px solid var(--ui-muted)',borderRadius:'50%',animation:'spin 1s linear infinite'}} />
                         : <Upload size={14}/>
                       }
                       {uploaded ? 'Remplacer' : 'Envoyer'}
@@ -249,8 +249,8 @@ export default function KYCPage() {
             })}
           </div>
 
-          <div style={{display:'flex',alignItems:'flex-start',gap:'12px',background:'rgba(43,107,62,0.05)',border:'1px solid rgba(43,107,62,0.2)',borderRadius:'12px',padding:'16px',marginBottom:'24px'}}>
-            <Shield size={16} style={{color:'#2B6B3E',flexShrink:0,marginTop:'2px'}} />
+          <div style={{display:'flex',alignItems:'flex-start',gap:'12px',background:'rgba(31,107,58,0.05)',border:'1px solid rgba(31,107,58,0.2)',borderRadius:'var(--r-control)',padding:'16px',marginBottom:'24px'}}>
+            <Shield size={16} style={{color: 'var(--ok)',flexShrink:0,marginTop:'2px'}} />
             <p style={{fontSize:'12px',color:'var(--ui-muted)'}}>
               Vos documents sont chiffrés et stockés de façon sécurisée. Ils ne sont utilisés qu'à des fins de vérification d'identité conformément au RGPD.
             </p>
@@ -262,9 +262,9 @@ export default function KYCPage() {
             disabled={!allRequired || submitting || kycStatus === 'approved' || submitted}
             className={(allRequired && kycStatus !== 'approved' ? 'afrione-gradient' : '') + ' afrione-action'}
             style={{
-              width:'100%',padding:'16px',borderRadius:'12px',border:'none',cursor: allRequired ? 'pointer' : 'not-allowed',
+              width:'100%',padding:'16px',borderRadius:'var(--r-control)',border:'none',cursor: allRequired ? 'pointer' : 'not-allowed',
               background: allRequired && kycStatus !== 'approved' ? undefined : 'var(--ui-border)',
-              color: allRequired && kycStatus !== 'approved' ? 'white' : '#8B95A5',
+              color: allRequired && kycStatus !== 'approved' ? 'white' : '#6b615a',
               fontSize:'15px',fontWeight:700,display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',
             }}
           >

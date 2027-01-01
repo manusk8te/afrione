@@ -20,30 +20,30 @@ export default function PriceContextCard({ context, applied = false }: { context
     && typeof candidate === 'number' && Number.isFinite(candidate) && candidate > 0;
   const amount = (value: number) => Math.round(value).toLocaleString('fr-FR');
   return (
-    <section aria-label="Repère tarifaire contextualisé" style={{ background: '#FFF9F3', border: '1px solid #F0C8AE', borderRadius: '20px', padding: '22px' }}>
+    <section aria-label="Repère tarifaire contextualisé" style={{ background: 'var(--accent-tint)', border: '1px solid #F0C8AE', borderRadius: 'var(--r-card)', padding: '22px' }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
         <h2 style={{ fontSize: '15px', color: 'var(--ui-ink)', fontWeight: 700, margin: 0 }}>Repère de prix pour votre demande</h2>
-        <span style={{ color: '#975326', background: '#FFF0DF', borderRadius: '20px', padding: '4px 9px', fontSize: '11px' }}>À confirmer par un prestataire</span>
+        <span style={{ color: '#975326', background: 'var(--accent-tint)', borderRadius: 'var(--r-pill)', padding: '4px 9px', fontSize: '12px' }}>À confirmer par un prestataire</span>
       </div>
       {hasEstimate ? (
         <>
           <dl style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', margin: '20px 0 12px' }}>
             <div>
-              <dt style={{ color: '#697586', fontSize: '12px' }}>Référence adaptée à la Côte d’Ivoire</dt>
+              <dt style={{ color: 'var(--ui-muted)', fontSize: '12px' }}>Référence adaptée à la Côte d’Ivoire</dt>
               <dd style={{ margin: '5px 0 0', color: 'var(--ui-ink)', fontSize: '21px', fontWeight: 600 }}>{amount(central!)} FCFA</dd>
             </div>
             <div>
-              <dt style={{ color: '#697586', fontSize: '12px' }}>Proposition indicative issue de l’étude</dt>
+              <dt style={{ color: 'var(--ui-muted)', fontSize: '12px' }}>Proposition indicative issue de l’étude</dt>
               <dd style={{ margin: '5px 0 0', color: '#C95024', fontSize: '27px', fontWeight: 700 }}>{amount(candidate!)} FCFA</dd>
             </div>
           </dl>
-          <p style={{ color: '#6B5A4F', fontSize: '12px', lineHeight: 1.65, margin: 0 }}>{applied ? 'Ce résultat constitue le prix indicatif proposé ci-dessous. Fournitures et frais à confirmer ; aucune ventilation ni addition automatique.' : 'Ce repère porte sur la prestation. Les fournitures et le contenu exact doivent être confirmés avant un devis ; ce montant n’est pas automatiquement ajouté au calcul ci-dessous.'}</p>
+          <p style={{ color: 'var(--ui-muted)', fontSize: '12px', lineHeight: 1.65, margin: 0 }}>{applied ? 'Ce résultat constitue le prix indicatif proposé ci-dessous. Fournitures et frais à confirmer ; aucune ventilation ni addition automatique.' : 'Ce repère porte sur la prestation. Les fournitures et le contenu exact doivent être confirmés avant un devis ; ce montant n’est pas automatiquement ajouté au calcul ci-dessous.'}</p>
         </>
       ) : (
-        <p style={{ color: '#6B5A4F', fontSize: '13px', lineHeight: 1.65, margin: '16px 0 0' }}>Les références disponibles ne suffisent pas encore à chiffrer cette demande dans le contexte ivoirien. Un prestataire doit confirmer le prix.</p>
+        <p style={{ color: 'var(--ui-muted)', fontSize: '13px', lineHeight: 1.65, margin: '16px 0 0' }}>Les références disponibles ne suffisent pas encore à chiffrer cette demande dans le contexte ivoirien. Un prestataire doit confirmer le prix.</p>
       )}
       <SuppliesNotice sources={context.sources} />
-      <details style={{ marginTop: '16px', color: '#6B5A4F', fontSize: '12px' }}>
+      <details style={{ marginTop: '16px', color: 'var(--ui-muted)', fontSize: '12px' }}>
         <summary style={{ cursor: 'pointer', fontWeight: 600 }}>D’où vient ce repère ?</summary>
         {context.technical_match && <p>Comparaison : {context.technical_match}</p>}
         {context.quantity && <p>Périmètre : {context.quantity} {context.unit}. {context.extrapolation ? 'Extrapolation non validée localement.' : 'Calibration locale limitée.'}</p>}

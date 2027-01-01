@@ -34,10 +34,10 @@ const URGENCY_LABEL: Record<string, string> = {
 }
 
 const CAT_COLORS: Record<string, string> = {
-  'Plomberie':      '#3B82F6',
-  'Électricité':    '#F59E0B',
+  'Plomberie':      '#6b615a',
+  'Électricité':    '#7a5200',
   'Peinture':       '#8B5CF6',
-  'Climatisation':  '#06B6D4',
+  'Climatisation':  '#6b615a',
   'Maçonnerie':     '#78716C',
   'Carrelage':      '#EC4899',
 }
@@ -50,17 +50,17 @@ function deviation(agent: number, min: number, max: number) {
 function DeviationBadge({ pct, inRange }: { pct: number; inRange: boolean }) {
   const abs = Math.abs(pct)
   const color = inRange
-    ? '#16a34a'
-    : abs <= 15 ? '#d97706'
-    : '#dc2626'
+    ? '#1f6b3a'
+    : abs <= 15 ? '#7a5200'
+    : '#b42318'
   const bg = inRange
-    ? 'rgba(22,163,74,0.1)'
-    : abs <= 15 ? 'rgba(217,119,6,0.1)'
-    : 'rgba(220,38,38,0.1)'
+    ? 'rgba(31,107,58,0.1)'
+    : abs <= 15 ? 'rgba(201,168,76,0.1)'
+    : 'rgba(180,35,24,0.1)'
   return (
     <span style={{
       display: 'inline-flex', alignItems: 'center', gap: '4px',
-      fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '9999px',
+      fontSize: '12px', fontWeight: 700, padding: '3px 8px', borderRadius: 'var(--r-pill)',
       color, background: bg,
     }}>
       {inRange
@@ -134,7 +134,7 @@ export default function ShadowTestPage() {
           </div>
           <div className="flex gap-2">
             <button className="afrione-action" onClick={load}
-              style={{ padding: '8px', background: '#FFF', borderRadius: '12px', border: '1.5px solid var(--ui-border)', cursor: 'pointer', boxShadow: NEU_SMALL }}>
+              style={{ padding: '8px', background: '#FFF', borderRadius: 'var(--r-control)', border: '1.5px solid var(--ui-border)', cursor: 'pointer', boxShadow: NEU_SMALL }}>
               <RefreshCw size={14} style={{ color: 'var(--ui-muted)' }} />
             </button>
             <button className="afrione-action"
@@ -142,11 +142,11 @@ export default function ShadowTestPage() {
               disabled={running === 'all'}
               style={{
                 display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 18px',
-                background: '#FFF', border: '1.5px solid var(--ui-border)', borderRadius: '12px',
+                background: '#FFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)',
                 fontSize: '13px', fontWeight: 600, cursor: running ? 'default' : 'pointer',
                 opacity: running === 'all' ? 0.6 : 1, boxShadow: NEU_SMALL,
               }}>
-              <PlayCircle size={14} className={running === 'all' ? 'animate-spin' : ''} style={{ color: '#E85D26' }} />
+              <PlayCircle size={14} className={running === 'all' ? 'animate-spin' : ''} style={{ color: 'var(--accent)' }} />
               <span className="afrione-gradient-text">{running === 'all' ? 'En cours…' : 'Lancer tous'}</span>
             </button>
           </div>
@@ -159,38 +159,38 @@ export default function ShadowTestPage() {
               label: 'Cas testés',
               value: `${tested.length} / ${cases.length}`,
               sub: `${totalRuns} runs total`,
-              color: '#3B82F6',
+              color: 'var(--ui-muted)',
             },
             {
               label: 'Dans la fourchette',
               value: tested.length ? `${Math.round(inRangeAll.length / tested.length * 100)}%` : '—',
               sub: `${inRangeAll.length} / ${tested.length} missions`,
-              color: '#16a34a',
+              color: 'var(--ok)',
             },
             {
               label: 'Écart moyen',
               value: avgDevAll !== null ? `${avgDevAll}%` : '—',
               sub: 'valeur absolue vs milieu fourchette',
-              color: avgDevAll !== null && avgDevAll <= 10 ? '#16a34a' : avgDevAll !== null && avgDevAll <= 20 ? '#d97706' : '#dc2626',
+              color: avgDevAll !== null && avgDevAll <= 10 ? '#1f6b3a' : avgDevAll !== null && avgDevAll <= 20 ? '#7a5200' : '#b42318',
             },
             {
               label: 'Objectif 1 mois',
               value: '≥ 80%',
               sub: 'missions dans la fourchette',
-              color: '#E85D26',
+              color: 'var(--accent)',
             },
           ].map(kpi => (
             <div key={kpi.label} style={{
-              background: '#FFF', borderRadius: '16px', padding: '20px',
+              background: '#FFF', borderRadius: 'var(--r-card)', padding: '20px',
               border: '1px solid var(--ui-border)', boxShadow: NEU_SMALL,
             }}>
-              <div style={{ fontSize: '11px', fontFamily: 'var(--font-body)', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '8px' }}>
+              <div style={{ fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '8px' }}>
                 {kpi.label}
               </div>
               <div style={{ fontSize: '28px', fontWeight: 700, color: kpi.color, lineHeight: 1, marginBottom: '4px' }}>
                 {kpi.value}
               </div>
-              <div style={{ fontSize: '11px', color: '#8B95A5' }}>{kpi.sub}</div>
+              <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>{kpi.sub}</div>
             </div>
           ))}
         </div>
@@ -201,7 +201,7 @@ export default function ShadowTestPage() {
             <button key={c} onClick={() => setFilterCat(c)}
               className={(filterCat === c ? 'afrione-gradient' : '') + ' afrione-action'}
               style={{
-                flexShrink: 0, padding: '7px 14px', borderRadius: '9999px', fontSize: '13px', fontWeight: 500,
+                flexShrink: 0, padding: '7px 14px', borderRadius: 'var(--r-pill)', fontSize: '13px', fontWeight: 500,
                 cursor: 'pointer', border: 'none', transition: 'all 0.15s',
                 background: filterCat === c ? undefined : '#FFF',
                 color: filterCat === c ? 'white' : 'var(--ui-muted)',
@@ -213,9 +213,9 @@ export default function ShadowTestPage() {
         </div>
 
         {/* Test cases table */}
-        <div style={{ background: '#FFF', borderRadius: '16px', border: '1px solid var(--ui-border)', overflow: 'hidden', boxShadow: NEU_SHADOW }}>
+        <div style={{ background: '#FFF', borderRadius: 'var(--r-card)', border: '1px solid var(--ui-border)', overflow: 'hidden', boxShadow: NEU_SHADOW }}>
           <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--ui-border)', background: 'var(--ui-canvas)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0' }}>
               Cas de test — {filtered.length} missions
             </span>
           </div>
@@ -230,7 +230,7 @@ export default function ShadowTestPage() {
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--ui-border)', background: 'var(--ui-canvas)' }}>
                     {['Mission', 'Zone', 'Durée', 'Fourchette terrain', 'Agent IA', 'Écart', 'Runs', ''].map(h => (
-                      <th key={h} style={{ textAlign: 'left', padding: '10px 14px', fontSize: '11px', fontFamily: 'var(--font-body)', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600, whiteSpace: 'nowrap' }}>{h}</th>
+                      <th key={h} style={{ textAlign: 'left', padding: '10px 14px', fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', fontWeight: 600, whiteSpace: 'nowrap' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -260,7 +260,7 @@ export default function ShadowTestPage() {
                                 <div style={{ fontWeight: 600, color: 'var(--ui-ink)', fontSize: '13px', lineHeight: 1.3 }}>
                                   {tc.label.split('·')[0].trim()}
                                 </div>
-                                <div style={{ fontSize: '11px', color: '#8B95A5', marginTop: '2px' }}>
+                                <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>
                                   {tc.category} · {URGENCY_LABEL[tc.urgency]}
                                 </div>
                               </div>
@@ -278,7 +278,7 @@ export default function ShadowTestPage() {
                             <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--ui-ink)' }}>
                               {tc.expected_min.toLocaleString('fr')}
                             </span>
-                            <span style={{ color: '#8B95A5', margin: '0 4px' }}>–</span>
+                            <span style={{ color: 'var(--ui-muted)', margin: '0 4px' }}>–</span>
                             <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--ui-ink)' }}>
                               {tc.expected_max.toLocaleString('fr')} FCFA
                             </span>
@@ -289,12 +289,12 @@ export default function ShadowTestPage() {
                             {lastPrice !== undefined ? (
                               <span style={{
                                 fontFamily: 'var(--font-body)', fontSize: '13px', fontWeight: 700,
-                                color: tc.last_result?.within_range ? '#16a34a' : '#dc2626',
+                                color: tc.last_result?.within_range ? '#1f6b3a' : '#b42318',
                               }}>
                                 {lastPrice.toLocaleString('fr')} FCFA
                               </span>
                             ) : (
-                              <span style={{ fontSize: '12px', color: '#8B95A5' }}>Non testé</span>
+                              <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>Non testé</span>
                             )}
                           </td>
 
@@ -310,10 +310,10 @@ export default function ShadowTestPage() {
                             {tc.run_count > 0 ? (
                               <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>
                                 {tc.within_count}/{tc.run_count}
-                                <span style={{ color: '#8B95A5', marginLeft: '4px', fontSize: '10px' }}>ok</span>
+                                <span style={{ color: 'var(--ui-muted)', marginLeft: '4px', fontSize: '12px' }}>ok</span>
                               </span>
                             ) : (
-                              <span style={{ fontSize: '12px', color: '#8B95A5' }}>0</span>
+                              <span style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>0</span>
                             )}
                           </td>
 
@@ -324,8 +324,8 @@ export default function ShadowTestPage() {
                               disabled={running !== null}
                               title="Lancer ce test"
                               style={{
-                                padding: '6px', background: 'var(--ui-canvas)', color: '#E85D26',
-                                borderRadius: '8px', border: '1px solid var(--ui-border)', cursor: running ? 'default' : 'pointer',
+                                padding: '6px', background: 'var(--ui-canvas)', color: 'var(--accent)',
+                                borderRadius: 'var(--r-control)', border: '1px solid var(--ui-border)', cursor: running ? 'default' : 'pointer',
                                 opacity: running !== null ? 0.5 : 1,
                               }}>
                               <Play size={12} className={running === tc.id ? 'animate-spin' : ''} />
@@ -335,16 +335,16 @@ export default function ShadowTestPage() {
 
                         {/* Expanded details */}
                         {isOpen && (
-                          <tr key={`${tc.id}-detail`} style={{ borderBottom: '1px solid var(--ui-border)', background: '#FAFAFA' }}>
+                          <tr key={`${tc.id}-detail`} style={{ borderBottom: '1px solid var(--ui-border)', background: 'var(--ui-canvas)' }}>
                             <td colSpan={8} style={{ padding: '12px 14px 16px 32px' }}>
                               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
 
                                 {/* Description */}
                                 <div>
-                                  <div style={{ fontSize: '10px', fontFamily: 'var(--font-body)', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>Mission</div>
+                                  <div style={{ fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '6px' }}>Mission</div>
                                   <p style={{ fontSize: '12px', color: 'var(--ui-ink)', lineHeight: 1.5 }}>{tc.label.split('·').slice(0, 2).join('·')}</p>
                                   <div style={{ marginTop: '6px', display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
-                                    <span style={{ fontSize: '10px', background: 'var(--ui-border)', borderRadius: '9999px', padding: '2px 8px', color: 'var(--ui-muted)' }}>
+                                    <span style={{ fontSize: '12px', background: 'var(--ui-border)', borderRadius: 'var(--r-pill)', padding: '2px 8px', color: 'var(--ui-muted)' }}>
                                       {tc.hours}h · {URGENCY_LABEL[tc.urgency]} · {tc.quartier}
                                     </span>
                                   </div>
@@ -352,16 +352,16 @@ export default function ShadowTestPage() {
 
                                 {/* Source note */}
                                 <div>
-                                  <div style={{ fontSize: '10px', fontFamily: 'var(--font-body)', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>Source prix terrain</div>
-                                  <p style={{ fontSize: '11px', color: 'var(--ui-muted)', lineHeight: 1.5, fontStyle: 'italic' }}>{tc.source_note}</p>
+                                  <div style={{ fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '6px' }}>Source prix terrain</div>
+                                  <p style={{ fontSize: '12px', color: 'var(--ui-muted)', lineHeight: 1.5, fontStyle: 'italic' }}>{tc.source_note}</p>
                                 </div>
 
                                 {/* Last breakdown */}
                                 {tc.last_result?.agent_breakdown && (
                                   <div>
-                                    <div style={{ fontSize: '10px', fontFamily: 'var(--font-body)', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>Dernier calcul agent</div>
+                                    <div style={{ fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '6px' }}>Dernier calcul agent</div>
                                     {Object.entries(tc.last_result.agent_breakdown).map(([k, v]) => (
-                                      <div key={k} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', padding: '2px 0', borderBottom: '1px solid #F0F0F0' }}>
+                                      <div key={k} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', padding: '2px 0', borderBottom: '1px solid #F0F0F0' }}>
                                         <span style={{ color: 'var(--ui-muted)' }}>{k.replace('_', ' ')}</span>
                                         <span style={{ fontFamily: 'var(--font-body)', fontWeight: 600, color: 'var(--ui-ink)' }}>{Number(v).toLocaleString('fr')} F</span>
                                       </div>
@@ -376,26 +376,26 @@ export default function ShadowTestPage() {
                                 {/* Stats historiques */}
                                 {tc.run_count > 0 && (
                                   <div>
-                                    <div style={{ fontSize: '10px', fontFamily: 'var(--font-body)', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>Historique</div>
+                                    <div style={{ fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '6px' }}>Historique</div>
                                     <div style={{ fontSize: '12px', color: 'var(--ui-ink)' }}>
                                       {tc.run_count} run{tc.run_count > 1 ? 's' : ''} total
                                     </div>
                                     <div style={{ marginTop: '4px' }}>
                                       <div style={{
-                                        height: '8px', borderRadius: '9999px', background: 'var(--ui-border)', overflow: 'hidden', width: '120px',
+                                        height: '8px', borderRadius: 'var(--r-pill)', background: 'var(--ui-border)', overflow: 'hidden', width: '120px',
                                       }}>
                                         <div style={{
-                                          height: '100%', borderRadius: '9999px',
+                                          height: '100%', borderRadius: 'var(--r-pill)',
                                           width: `${Math.round(tc.within_count / tc.run_count * 100)}%`,
-                                          background: 'linear-gradient(135deg, #E85D26, #C9A84C)',
+                                          background: 'linear-gradient(135deg, #cf450d, #7a5200)',
                                         }} />
                                       </div>
-                                      <span style={{ fontSize: '11px', color: '#8B95A5', marginTop: '2px', display: 'block' }}>
+                                      <span style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px', display: 'block' }}>
                                         {Math.round(tc.within_count / tc.run_count * 100)}% dans la fourchette
                                       </span>
                                     </div>
                                     {tc.last_result && (
-                                      <div style={{ fontSize: '10px', color: '#8B95A5', marginTop: '4px' }}>
+                                      <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px' }}>
                                         Dernier : {new Date(tc.last_result.run_at).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })}
                                       </div>
                                     )}
@@ -415,17 +415,17 @@ export default function ShadowTestPage() {
         </div>
 
         {/* Legend */}
-        <div style={{ marginTop: '24px', display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '11px', color: '#8B95A5' }}>
+        <div style={{ marginTop: '24px', display: 'flex', flexWrap: 'wrap', gap: '16px', fontSize: '12px', color: 'var(--ui-muted)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <CheckCircle size={12} style={{ color: '#16a34a' }} />
+            <CheckCircle size={12} style={{ color: 'var(--ok)' }} />
             Dans la fourchette terrain
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <AlertCircle size={12} style={{ color: '#d97706' }} />
+            <AlertCircle size={12} style={{ color: 'var(--wait)' }} />
             Écart ≤ 15% (acceptable)
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <XCircle size={12} style={{ color: '#dc2626' }} />
+            <XCircle size={12} style={{ color: 'var(--danger)' }} />
             Écart &gt; 15% (à recalibrer)
           </div>
           <div style={{ marginLeft: 'auto', fontStyle: 'italic' }}>

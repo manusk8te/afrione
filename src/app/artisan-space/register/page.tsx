@@ -1,4 +1,5 @@
 'use client'
+import SimpleHeader from '@/components/layout/SimpleHeader'
 import { Grid2X2 as UiGrid2X2, Hammer as UiHammer, HardHat as UiHardHat, KeyRound as UiKeyRound, Paintbrush as UiPaintbrush, Snowflake as UiSnowflake, Wrench as UiWrench, Zap as UiZap } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
@@ -112,42 +113,37 @@ export default function ArtisanRegisterPage() {
 
   const inputStyle = {
     width: '100%', background: '#FFFFFF', border: '1.5px solid var(--ui-border)',
-    borderRadius: '12px', padding: '12px 16px', color: 'var(--ui-ink)', fontSize: '14px',
+    borderRadius: 'var(--r-control)', padding: '12px 16px', color: 'var(--ui-ink)', fontSize: '14px',
     outline: 'none', boxSizing: 'border-box' as const,
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--ui-canvas)', display: 'flex' }}>
+    <>
+    <SimpleHeader />
+    <div style={{ minHeight: 'calc(100dvh - 64px)', background: 'var(--ui-canvas)', display: 'flex' }}>
       {/* Left panel */}
-      <div className="lg:flex lg:w-5/12 lg:flex-col lg:justify-between lg:p-12 lg:sticky lg:top-0 lg:h-screen"
-        style={{ display: 'none', background: '#FFFFFF', boxShadow: 'var(--ui-shadow-soft)' }}>
-        <Link href="/" style={{ display: 'flex', alignItems: 'center', gap: '8px', textDecoration: 'none' }}>
-          <div className="afrione-gradient" style={{ width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-            <Zap size={16} color="white" />
-          </div>
-          <span style={{ fontWeight: 700, fontSize: '20px', color: 'var(--ui-ink)' }}>AFRI<span className="afrione-gradient-text">ONE</span></span>
-        </Link>
+      <div className="hidden lg:flex lg:w-5/12 lg:flex-col lg:justify-between lg:p-12 lg:sticky lg:top-0 lg:self-start lg:min-h-[calc(100dvh-64px)]"
+        style={{ background: '#FFFFFF', boxShadow: 'var(--ui-shadow-soft)' }}>
         <div>
-          <span style={{ fontFamily: 'monospace', fontSize: '11px', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.08em' }}>ESPACE ARTISAN</span>
           <h1 style={{ fontWeight: 700, fontSize: '36px', color: 'var(--ui-ink)', marginTop: '12px', marginBottom: '16px', lineHeight: 1.2 }}>
-            Rejoignez<br /><span className="afrione-gradient-text">les artisans</span><br />AfriOne.
+            Recevez des demandes près de chez vous.
           </h1>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            {['Missions qualifiées près de chez vous','Paiement Wave sous 24h','Construisez votre réputation','Assurance SAV incluse'].map(t => (
+            {['Demandes de clients dans votre quartier','Devis et paiement suivis sur AfriOne','Avis laissés par vos vrais clients'].map(t => (
               <div key={t} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px', color: 'var(--ui-muted)' }}>
-                <CheckCircle size={14} color="#E85D26" style={{ flexShrink: 0 }} /> {t}
+                <CheckCircle size={14} color="#cf450d" style={{ flexShrink: 0 }} /> {t}
               </div>
             ))}
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
           {STEPS.map((s, i) => (
-            <div key={s} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '14px', color: i < step ? '#E85D26' : i === step ? 'var(--ui-ink)' : '#8B95A5' }}>
+            <div key={s} style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '14px', color: i < step ? '#cf450d' : i === step ? 'var(--ui-ink)' : '#6b615a' }}>
               <div style={{
                 width: '24px', height: '24px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', flexShrink: 0,
-                background: i < step ? '#E85D26' : 'transparent',
-                border: `1.5px solid ${i < step ? '#E85D26' : i === step ? 'var(--ui-ink)' : 'var(--ui-border)'}`,
-                color: i < step ? 'white' : i === step ? 'var(--ui-ink)' : '#8B95A5',
+                background: i < step ? '#cf450d' : 'transparent',
+                border: `1.5px solid ${i < step ? '#cf450d' : i === step ? 'var(--ui-ink)' : 'var(--ui-border)'}`,
+                color: i < step ? 'white' : i === step ? 'var(--ui-ink)' : '#6b615a',
               }}>
                 {i < step ? <CheckCircle size={12} /> : i + 1}
               </div>
@@ -170,7 +166,7 @@ export default function ArtisanRegisterPage() {
         </div>
 
         {error && (
-          <div style={{ background: 'rgba(220,38,38,0.08)', border: '1px solid rgba(220,38,38,0.25)', borderRadius: '12px', padding: '12px 16px', marginBottom: '16px', fontSize: '13px', color: '#dc2626' }}>
+          <div style={{ background: 'rgba(180,35,24,0.08)', border: '1px solid rgba(180,35,24,0.25)', borderRadius: 'var(--r-control)', padding: '12px 16px', marginBottom: '16px', fontSize: '13px', color: 'var(--danger)' }}>
             {error}
           </div>
         )}
@@ -179,10 +175,10 @@ export default function ArtisanRegisterPage() {
         {step === 0 && (
           <div>
             <h2 style={{ fontWeight: 700, fontSize: '28px', color: 'var(--ui-ink)', marginBottom: '8px' }}>Votre numéro</h2>
-            <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginBottom: '32px' }}>Votre numéro Wave pour recevoir vos paiements</p>
+            <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginBottom: '32px' }}>Le numéro sur lequel nous pouvons vous joindre</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div style={{ display: 'flex', gap: '12px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '12px', padding: '12px 16px', fontSize: '14px', fontFamily: 'monospace', flexShrink: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', padding: '12px 16px', fontSize: '14px', fontFamily: 'monospace', flexShrink: 0 }}>
                    +225
                 </div>
                 <input className="afrione-field" type="tel" value={form.phone} onChange={e => update('phone', e.target.value)}
@@ -192,7 +188,7 @@ export default function ArtisanRegisterPage() {
                 className="btn-primary afrione-action" style={{ width: '100%', padding: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', opacity: form.phone.length < 8 ? 0.4 : 1 }}>
                 Continuer <ArrowRight size={16} />
               </button>
-              <p style={{ fontSize: '12px', textAlign: 'center', color: '#8B95A5' }}>
+              <p style={{ fontSize: '12px', textAlign: 'center', color: 'var(--ui-muted)' }}>
                 En continuant, vous acceptez nos <Link href="/aide" className="afrione-gradient-text">CGU</Link>
               </p>
             </div>
@@ -209,17 +205,17 @@ export default function ArtisanRegisterPage() {
             <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginBottom: '32px' }}>Ces informations seront visibles par les clients</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '11px', fontFamily: 'monospace', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>Nom complet</label>
+                <label style={{ display: 'block', fontSize: '12px', fontFamily: 'monospace', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '8px' }}>Nom complet</label>
                 <div style={{ position: 'relative' }}>
-                  <User size={16} color="#8B95A5" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
+                  <User size={16} color="#6b615a" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
                   <input className="afrione-field" type="text" value={form.name} onChange={e => update('name', e.target.value)}
                     placeholder="Kouadio Brou Emmanuel" style={{ ...inputStyle, paddingLeft: '44px' }} />
                 </div>
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '11px', fontFamily: 'monospace', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>Quartier principal</label>
+                <label style={{ display: 'block', fontSize: '12px', fontFamily: 'monospace', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '8px' }}>Quartier principal</label>
                 <div style={{ position: 'relative' }}>
-                  <MapPin size={16} color="#8B95A5" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
+                  <MapPin size={16} color="#6b615a" style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)' }} />
                   <select className="afrione-field" value={form.quartier} onChange={e => update('quartier', e.target.value)} style={{ ...inputStyle, paddingLeft: '44px', appearance: 'none' }}>
                     <option value="">Choisir un quartier</option>
                     {QUARTIERS.map(q => <option key={q}>{q}</option>)}
@@ -228,18 +224,18 @@ export default function ArtisanRegisterPage() {
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontFamily: 'monospace', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>Années d'exp.</label>
+                  <label style={{ display: 'block', fontSize: '12px', fontFamily: 'monospace', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '8px' }}>Années d'exp.</label>
                   <input className="afrione-field" type="number" value={form.exp} onChange={e => update('exp', e.target.value)}
                     placeholder="Ex : 5" style={inputStyle} />
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', fontFamily: 'monospace', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>Tarif min (FCFA)</label>
+                  <label style={{ display: 'block', fontSize: '12px', fontFamily: 'monospace', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '8px' }}>Tarif min (FCFA)</label>
                   <input className="afrione-field" type="number" value={form.tarif} onChange={e => update('tarif', e.target.value)}
                     placeholder="Ex : 8000" style={inputStyle} />
                 </div>
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '11px', fontFamily: 'monospace', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>Bio courte</label>
+                <label style={{ display: 'block', fontSize: '12px', fontFamily: 'monospace', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', marginBottom: '8px' }}>Bio courte</label>
                 <textarea className="afrione-field" value={form.bio} onChange={e => update('bio', e.target.value)}
                   placeholder="Décrivez votre expertise en quelques mots..."
                   style={{ ...inputStyle, resize: 'none', minHeight: '80px' }} />
@@ -264,14 +260,14 @@ export default function ArtisanRegisterPage() {
               {METIERS.map(m => (
                 <button className="afrione-action" key={m.id} onClick={() => update('metier', m.id)}
                   style={{
-                    display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', borderRadius: '16px', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s',
+                    display: 'flex', alignItems: 'center', gap: '12px', padding: '16px', borderRadius: 'var(--r-card)', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s',
                     background: '#FFFFFF',
                     boxShadow: form.metier === m.id ? 'none' : NEU_SMALL,
-                    border: `2px solid ${form.metier === m.id ? '#E85D26' : 'var(--ui-border)'}`,
+                    border: `2px solid ${form.metier === m.id ? '#cf450d' : 'var(--ui-border)'}`,
                   }}>
                   <span style={{ fontSize: '22px' }}>{m.icon}</span>
-                  <span style={{ fontSize: '14px', fontWeight: 600, color: form.metier === m.id ? '#E85D26' : 'var(--ui-ink)', flex: 1 }}>{m.label}</span>
-                  {form.metier === m.id && <CheckCircle size={14} color="#E85D26" />}
+                  <span style={{ fontSize: '14px', fontWeight: 600, color: form.metier === m.id ? '#cf450d' : 'var(--ui-ink)', flex: 1 }}>{m.label}</span>
+                  {form.metier === m.id && <CheckCircle size={14} color="#cf450d" />}
                 </button>
               ))}
             </div>
@@ -289,7 +285,7 @@ export default function ArtisanRegisterPage() {
         {step === 3 && (
           <div style={{ textAlign: 'center' }}>
             <div style={{ width: '80px', height: '80px', background: 'rgba(232,93,38,0.08)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px' }}>
-              <CheckCircle size={40} color="#E85D26" />
+              <CheckCircle size={40} color="#cf450d" />
             </div>
             <h2 style={{ fontWeight: 700, fontSize: '28px', color: 'var(--ui-ink)', marginBottom: '12px' }}>Compte créé ! </h2>
             <p style={{ color: 'var(--ui-muted)', marginBottom: '32px' }}>Il ne reste plus qu'à vérifier votre identité pour activer votre profil</p>
@@ -300,5 +296,6 @@ export default function ArtisanRegisterPage() {
         )}
       </div>
     </div>
+    </>
   )
 }

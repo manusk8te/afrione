@@ -73,29 +73,29 @@ export default function ResetPasswordPage() {
   return (
     <main style={{ minHeight: '100vh', background: '#000', color: '#fff', display: 'grid', placeItems: 'center', padding: 24 }}>
       <section style={{ width: '100%', maxWidth: 420 }}>
-        <p style={{ color: '#E85D26' }}>AfriOne</p>
+        <p style={{ color: '#cf450d' }}>AfriOne</p>
         <h1 style={{ fontSize: 26, marginBottom: 20 }}>Nouveau mot de passe</h1>
         {checking ? <p>Vérification du lien…</p> : done ? (
-          <p role="status">Votre mot de passe a été modifié. <Link href="/auth?redirect=/diagnostic" style={{ color: '#E85D26' }}>Connectez-vous à AfriOne</Link>.</p>
+          <p role="status">Votre mot de passe a été modifié. <Link href="/auth?redirect=/diagnostic" style={{ color: '#cf450d' }}>Connectez-vous à AfriOne</Link>.</p>
         ) : !ready ? (
           <form onSubmit={confirmCode} style={{ display: 'grid', gap: 14 }}>
             <p>Ouvrez le lien du dernier email AfriOne, ou saisissez le code indiqué dans cet email. Vérifiez aussi les spams.</p>
             <label htmlFor="recovery-email">Adresse email du compte</label>
-            <input className="afrione-field" id="recovery-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} style={{ color: '#fff', background: '#1A1A1A', borderRadius: 10, padding: 12 }} />
+            <input className="afrione-field" id="recovery-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} style={{ color: '#fff', background: '#1A1A1A', borderRadius: 'var(--r-control)', padding: 12 }} />
             <label htmlFor="recovery-code">Code reçu par email</label>
-            <input className="afrione-field" id="recovery-code" type="text" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9\s]{6,14}" maxLength={14} value={code} onChange={e => setCode(e.target.value)} style={{ color: '#fff', background: '#1A1A1A', borderRadius: 10, padding: 12 }} />
+            <input className="afrione-field" id="recovery-code" type="text" inputMode="numeric" autoComplete="one-time-code" required pattern="[0-9\s]{6,14}" maxLength={14} value={code} onChange={e => setCode(e.target.value)} style={{ color: '#fff', background: '#1A1A1A', borderRadius: 'var(--r-control)', padding: 12 }} />
             {error && <p role="alert" style={{ color: '#fca5a5' }}>{error}</p>}
-            <button className="afrione-action" type="submit" disabled={busy} style={{ background: '#E85D26', color: '#fff', padding: 14, borderRadius: 10 }}>{busy ? 'Vérification…' : 'Vérifier mon code'}</button>
-            <Link href="/auth?redirect=/diagnostic" style={{ color: '#E85D26' }}>Demander un nouvel email</Link>
+            <button className="afrione-action" type="submit" disabled={busy} style={{ background: '#cf450d', color: '#fff', padding: 14, borderRadius: 'var(--r-control)' }}>{busy ? 'Vérification…' : 'Vérifier mon code'}</button>
+            <Link href="/auth?redirect=/diagnostic" style={{ color: '#cf450d' }}>Demander un nouvel email</Link>
           </form>
         ) : (
           <form onSubmit={submit} style={{ display: 'grid', gap: 16 }}>
             <label htmlFor="new-password">Nouveau mot de passe</label>
-            <input className="afrione-field" id="new-password" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} style={{ color: '#fff', background: '#1A1A1A', borderRadius: 10, padding: 12 }} />
+            <input className="afrione-field" id="new-password" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} style={{ color: '#fff', background: '#1A1A1A', borderRadius: 'var(--r-control)', padding: 12 }} />
             <label htmlFor="confirm-password">Confirmer le mot de passe</label>
-            <input className="afrione-field" id="confirm-password" type="password" autoComplete="new-password" required minLength={8} value={confirmation} onChange={e => setConfirmation(e.target.value)} style={{ color: '#fff', background: '#1A1A1A', borderRadius: 10, padding: 12 }} />
+            <input className="afrione-field" id="confirm-password" type="password" autoComplete="new-password" required minLength={8} value={confirmation} onChange={e => setConfirmation(e.target.value)} style={{ color: '#fff', background: '#1A1A1A', borderRadius: 'var(--r-control)', padding: 12 }} />
             {error && <p role="alert" style={{ color: '#fca5a5' }}>{error}</p>}
-            <button className="afrione-action" type="submit" disabled={busy} style={{ background: '#E85D26', color: '#fff', padding: 14, borderRadius: 10 }}>{busy ? 'Enregistrement…' : 'Enregistrer mon mot de passe'}</button>
+            <button className="afrione-action" type="submit" disabled={busy} style={{ background: '#cf450d', color: '#fff', padding: 14, borderRadius: 'var(--r-control)' }}>{busy ? 'Enregistrement…' : 'Enregistrer mon mot de passe'}</button>
           </form>
         )}
       </section>

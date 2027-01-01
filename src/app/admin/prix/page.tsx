@@ -8,9 +8,9 @@ const NEU_SMALL  = 'var(--ui-shadow-soft)'
 
 const CATEGORIES = ['Tous', 'Plomberie', 'Électricité', 'Peinture', 'Maçonnerie', 'Menuiserie', 'Climatisation', 'Carrelage']
 const TIER_LABELS: Record<string, { label: string; color: string }> = {
-  economique: { label: 'Éco',      color: '#2B6B3E' },
-  standard:   { label: 'Standard', color: '#C9A84C' },
-  premium:    { label: 'Premium',  color: '#E85D26' },
+  economique: { label: 'Éco',      color: 'var(--ok)' },
+  standard:   { label: 'Standard', color: 'var(--wait)' },
+  premium:    { label: 'Premium',  color: 'var(--accent)' },
 }
 
 export default function AdminPrixPage() {
@@ -80,21 +80,21 @@ export default function AdminPrixPage() {
             <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginTop: '2px' }}>3 tiers par matériau · Jumia CI · Marchés physiques</p>
           </div>
           <div className="flex items-center gap-2">
-            {scrapeResult && <span style={{ fontSize: '12px', color: '#2B6B3E', fontFamily: 'var(--font-body)' }}>{scrapeResult}</span>}
+            {scrapeResult && <span style={{ fontSize: '12px', color: 'var(--ok)', fontFamily: 'var(--font-body)' }}>{scrapeResult}</span>}
             <button className="afrione-action"
               onClick={() => triggerScrape(activeCategory !== 'Tous' ? activeCategory : undefined)}
               disabled={scraping}
               style={{
                 display: 'flex', alignItems: 'center', gap: '8px', padding: '8px 16px',
-                background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '12px',
+                background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)',
                 fontSize: '14px', fontWeight: 600, cursor: scraping ? 'default' : 'pointer',
                 opacity: scraping ? 0.5 : 1, boxShadow: NEU_SMALL,
               }}
             >
-              <Globe size={14} className={scraping ? 'animate-spin' : ''} style={{ color: '#E85D26' }} />
+              <Globe size={14} className={scraping ? 'animate-spin' : ''} style={{ color: 'var(--accent)' }} />
               <span className="afrione-gradient-text">{scraping ? 'Scraping…' : 'Sync Jumia CI'}</span>
             </button>
-            <button className="afrione-action" onClick={loadMaterials} style={{ padding: '8px', background: '#FFFFFF', borderRadius: '12px', color: 'var(--ui-muted)', border: '1.5px solid var(--ui-border)', cursor: 'pointer', boxShadow: NEU_SMALL }}>
+            <button className="afrione-action" onClick={loadMaterials} style={{ padding: '8px', background: '#FFFFFF', borderRadius: 'var(--r-control)', color: 'var(--ui-muted)', border: '1.5px solid var(--ui-border)', cursor: 'pointer', boxShadow: NEU_SMALL }}>
               <RefreshCw size={14} />
             </button>
           </div>
@@ -106,7 +106,7 @@ export default function AdminPrixPage() {
             <button key={c} onClick={() => setActiveCategory(c)}
               className={(activeCategory === c ? 'afrione-gradient' : '') + ' afrione-action'}
               style={{
-                flexShrink: 0, padding: '8px 16px', borderRadius: '9999px', fontSize: '14px', fontWeight: 500,
+                flexShrink: 0, padding: '8px 16px', borderRadius: 'var(--r-pill)', fontSize: '14px', fontWeight: 500,
                 cursor: 'pointer', border: 'none', transition: 'all 0.15s',
                 background: activeCategory === c ? undefined : '#FFFFFF',
                 color: activeCategory === c ? 'white' : 'var(--ui-muted)',
@@ -118,9 +118,9 @@ export default function AdminPrixPage() {
         </div>
 
         {/* Materials table */}
-        <div style={{ background: '#FFFFFF', borderRadius: '16px', border: '1px solid var(--ui-border)', overflow: 'hidden', marginBottom: '32px', boxShadow: NEU_SHADOW }}>
+        <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', border: '1px solid var(--ui-border)', overflow: 'hidden', marginBottom: '32px', boxShadow: NEU_SHADOW }}>
           <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--ui-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'var(--ui-canvas)' }}>
-            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0' }}>
               Prix Matériaux — {filtered.length} références
             </span>
           </div>
@@ -134,7 +134,7 @@ export default function AdminPrixPage() {
                 <thead>
                   <tr style={{ borderBottom: '1px solid var(--ui-border)', background: 'var(--ui-canvas)' }}>
                     {['Matériau', 'Tier', 'Marque', 'Prix marché', 'Min', 'Max', 'Source', 'Web', ''].map(h => (
-                      <th key={h} style={{ textAlign: 'left', padding: '12px 16px', fontSize: '11px', fontFamily: 'var(--font-body)', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>{h}</th>
+                      <th key={h} style={{ textAlign: 'left', padding: '12px 16px', fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', fontWeight: 600 }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -146,9 +146,9 @@ export default function AdminPrixPage() {
                       <td style={{ padding: '12px 16px', fontWeight: 500, color: 'var(--ui-ink)', maxWidth: '160px' }} className="truncate">{m.name}</td>
                       <td style={{ padding: '12px 16px' }}>
                         {m.tier && (
-                          <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '9999px',
+                          <span style={{ fontSize: '12px', fontWeight: 700, padding: '3px 8px', borderRadius: 'var(--r-pill)',
                             color: TIER_LABELS[m.tier]?.color,
-                            background: `${TIER_LABELS[m.tier]?.color}18`,
+                            background: `color-mix(in srgb, ${TIER_LABELS[m.tier]?.color} 9%, transparent)`,
                           }}>
                             {TIER_LABELS[m.tier]?.label}
                           </span>
@@ -159,7 +159,7 @@ export default function AdminPrixPage() {
                         {editingId === m.id ? (
                           <input className="afrione-field" type="number" value={editValues.price_market}
                             onChange={e => setEditValues((v: any) => ({ ...v, price_market: parseInt(e.target.value) }))}
-                            style={{ width: '96px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', padding: '4px 8px', color: 'var(--ui-ink)', fontSize: '12px', outline: 'none' }} />
+                            style={{ width: '96px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', padding: '4px 8px', color: 'var(--ui-ink)', fontSize: '12px', outline: 'none' }} />
                         ) : (
                           <span style={{ fontWeight: 700, color: 'var(--ui-ink)' }}>{m.price_market?.toLocaleString()}</span>
                         )}
@@ -168,7 +168,7 @@ export default function AdminPrixPage() {
                         {editingId === m.id ? (
                           <input className="afrione-field" type="number" value={editValues.price_min}
                             onChange={e => setEditValues((v: any) => ({ ...v, price_min: parseInt(e.target.value) }))}
-                            style={{ width: '80px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', padding: '4px 8px', color: 'var(--ui-muted)', fontSize: '12px', outline: 'none' }} />
+                            style={{ width: '80px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', padding: '4px 8px', color: 'var(--ui-muted)', fontSize: '12px', outline: 'none' }} />
                         ) : (
                           <span style={{ color: 'var(--ui-muted)' }}>{m.price_min?.toLocaleString()}</span>
                         )}
@@ -177,18 +177,18 @@ export default function AdminPrixPage() {
                         {editingId === m.id ? (
                           <input className="afrione-field" type="number" value={editValues.price_max}
                             onChange={e => setEditValues((v: any) => ({ ...v, price_max: parseInt(e.target.value) }))}
-                            style={{ width: '80px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', padding: '4px 8px', color: 'var(--ui-muted)', fontSize: '12px', outline: 'none' }} />
+                            style={{ width: '80px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', padding: '4px 8px', color: 'var(--ui-muted)', fontSize: '12px', outline: 'none' }} />
                         ) : (
                           <span style={{ color: 'var(--ui-muted)' }}>{m.price_max?.toLocaleString()}</span>
                         )}
                       </td>
                       <td style={{ padding: '12px 16px' }}>
-                        <span style={{ fontSize: '12px', background: 'var(--ui-canvas)', border: '1px solid var(--ui-border)', padding: '4px 8px', borderRadius: '8px', color: 'var(--ui-muted)' }}>{m.source}</span>
+                        <span style={{ fontSize: '12px', background: 'var(--ui-canvas)', border: '1px solid var(--ui-border)', padding: '4px 8px', borderRadius: 'var(--r-control)', color: 'var(--ui-muted)' }}>{m.source}</span>
                       </td>
                       <td style={{ padding: '12px 16px', fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)' }}>
                         {m.web_price ? m.web_price.toLocaleString() : '—'}
                         {m.last_scraped_at && (
-                          <div style={{ fontSize: '11px', color: '#8B95A5', marginTop: '2px' }}>
+                          <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>
                             {new Date(m.last_scraped_at).toLocaleDateString('fr-FR')}
                           </div>
                         )}
@@ -196,15 +196,15 @@ export default function AdminPrixPage() {
                       <td style={{ padding: '12px 16px' }}>
                         {editingId === m.id ? (
                           <div style={{ display: 'flex', gap: '4px' }}>
-                            <button className="afrione-action" onClick={() => saveEdit(m.id)} style={{ padding: '6px', background: 'rgba(34,197,94,0.12)', color: '#16a34a', borderRadius: '8px', border: 'none', cursor: 'pointer' }}>
+                            <button className="afrione-action" onClick={() => saveEdit(m.id)} style={{ padding: '6px', background: 'rgba(31,107,58,0.12)', color: 'var(--ok)', borderRadius: 'var(--r-control)', border: 'none', cursor: 'pointer' }}>
                               <Save size={12} />
                             </button>
-                            <button className="afrione-action" onClick={() => setEditingId(null)} style={{ padding: '6px', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', borderRadius: '8px', border: 'none', cursor: 'pointer' }}>
+                            <button className="afrione-action" onClick={() => setEditingId(null)} style={{ padding: '6px', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', borderRadius: 'var(--r-control)', border: 'none', cursor: 'pointer' }}>
                               <X size={12} />
                             </button>
                           </div>
                         ) : (
-                          <button className="afrione-action" onClick={() => startEdit(m)} style={{ padding: '6px', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', borderRadius: '8px', border: '1px solid var(--ui-border)', cursor: 'pointer' }}>
+                          <button className="afrione-action" onClick={() => startEdit(m)} style={{ padding: '6px', background: 'var(--ui-canvas)', color: 'var(--ui-muted)', borderRadius: 'var(--r-control)', border: '1px solid var(--ui-border)', cursor: 'pointer' }}>
                             <Edit2 size={12} />
                           </button>
                         )}
@@ -218,15 +218,15 @@ export default function AdminPrixPage() {
         </div>
 
         {/* Labor rates */}
-        <div style={{ background: '#FFFFFF', borderRadius: '16px', border: '1px solid var(--ui-border)', overflow: 'hidden', boxShadow: NEU_SHADOW }}>
+        <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', border: '1px solid var(--ui-border)', overflow: 'hidden', boxShadow: NEU_SHADOW }}>
           <div style={{ padding: '12px 16px', borderBottom: '1px solid var(--ui-border)', background: 'var(--ui-canvas)' }}>
-            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Taux Horaires par Métier</span>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '12px', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0' }}>Taux Horaires par Métier</span>
           </div>
           <table style={{ width: '100%', fontSize: '14px', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ borderBottom: '1px solid var(--ui-border)', background: 'var(--ui-canvas)' }}>
                 {['Métier', 'Tarif/h', '+Urgence', '+Nuit', '+Weekend'].map(h => (
-                  <th key={h} style={{ textAlign: 'left', padding: '12px 16px', fontSize: '11px', fontFamily: 'var(--font-body)', color: '#8B95A5', textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>{h}</th>
+                  <th key={h} style={{ textAlign: 'left', padding: '12px 16px', fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', textTransform: 'none', letterSpacing: '0', fontWeight: 600 }}>{h}</th>
                 ))}
               </tr>
             </thead>
@@ -245,7 +245,7 @@ export default function AdminPrixPage() {
                   onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = '#FFFFFF'}>
                   <td style={{ padding: '12px 16px', fontWeight: 500, color: 'var(--ui-ink)' }}>{r.metier}</td>
                   <td style={{ padding: '12px 16px', fontWeight: 700 }}><span className="afrione-gradient-text">{r.tarif.toLocaleString()} FCFA/h</span></td>
-                  <td style={{ padding: '12px 16px', color: '#ef4444', fontFamily: 'var(--font-body)', fontSize: '12px' }}>+{r.urgence}%</td>
+                  <td style={{ padding: '12px 16px', color: 'var(--danger)', fontFamily: 'var(--font-body)', fontSize: '12px' }}>+{r.urgence}%</td>
                   <td style={{ padding: '12px 16px', color: 'var(--ui-muted)', fontFamily: 'var(--font-body)', fontSize: '12px' }}>+{r.nuit}%</td>
                   <td style={{ padding: '12px 16px', color: 'var(--ui-muted)', fontFamily: 'var(--font-body)', fontSize: '12px' }}>+{r.weekend}%</td>
                 </tr>

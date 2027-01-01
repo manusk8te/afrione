@@ -128,20 +128,20 @@ export default function AdminComptesPage() {
             </p>
           </div>
           <button className="afrione-action" onClick={loadStatuses}
-            style={{ padding: '8px', background: '#FFF', borderRadius: '12px', border: '1.5px solid var(--ui-border)', cursor: 'pointer', boxShadow: NEU_SMALL }}>
+            style={{ padding: '8px', background: '#FFF', borderRadius: 'var(--r-control)', border: '1.5px solid var(--ui-border)', cursor: 'pointer', boxShadow: NEU_SMALL }}>
             <RefreshCw size={14} style={{ color: 'var(--ui-muted)' }} />
           </button>
         </div>
 
         {/* ── Comptes de test ─────────────────────────────────────────── */}
-        <div style={{ background: '#FFF', borderRadius: '20px', padding: '22px', boxShadow: NEU_SHADOW, marginBottom: '24px' }}>
-          <div style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.12em', marginBottom: '14px', fontFamily: 'var(--font-body)' }}>
+        <div style={{ background: '#FFF', borderRadius: 'var(--r-card)', padding: '22px', boxShadow: NEU_SHADOW, marginBottom: '24px' }}>
+          <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', letterSpacing: '0', marginBottom: '14px', fontFamily: 'var(--font-body)' }}>
             COMPTES DE TEST
           </div>
 
           {loading ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: '#8B95A5', fontSize: '13px', padding: '12px 0' }}>
-              <div style={{ width: '14px', height: '14px', border: '2px solid rgba(232,93,38,0.3)', borderTop: '2px solid #E85D26', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', color: 'var(--ui-muted)', fontSize: '13px', padding: '12px 0' }}>
+              <div style={{ width: '14px', height: '14px', border: '2px solid rgba(232,93,38,0.3)', borderTop: '2px solid var(--accent)', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
               Chargement des comptes…
             </div>
           ) : (
@@ -149,30 +149,30 @@ export default function AdminComptesPage() {
               {TEST_ACCOUNTS.map(acct => {
                 const st = statuses.find(s => s.email === acct.email)
                 return (
-                  <div key={acct.email} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: 'var(--ui-canvas)', borderRadius: '14px', flexWrap: 'wrap' }}>
+                  <div key={acct.email} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 14px', background: 'var(--ui-canvas)', borderRadius: 'var(--r-card)', flexWrap: 'wrap' }}>
                     <span style={{ fontSize: '22px', flexShrink: 0 }}>{acct.emoji}</span>
                     <div style={{ flex: 1, minWidth: '180px' }}>
                       <div style={{ fontWeight: 700, fontSize: '14px', color: 'var(--ui-ink)' }}>{acct.label}</div>
-                      <div style={{ fontSize: '12px', color: '#8B95A5', fontFamily: 'var(--font-body)' }}>{acct.email}</div>
+                      <div style={{ fontSize: '12px', color: 'var(--ui-muted)', fontFamily: 'var(--font-body)' }}>{acct.email}</div>
                     </div>
 
                     {/* Badges d'état */}
                     <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
                       {!st?.exists && (
-                        <span style={{ fontSize: '10px', fontWeight: 700, color: '#dc2626', background: 'rgba(220,38,38,0.08)', padding: '3px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--danger)', background: 'rgba(180,35,24,0.08)', padding: '3px 9px', borderRadius: 'var(--r-pill)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                           <XCircle size={10} /> absent — seed:auth
                         </span>
                       )}
                       {st?.exists && acct.role === 'artisan' && (
                         <>
-                          <span style={{ fontSize: '10px', fontWeight: 700, padding: '3px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px',
-                            color: st.pushSubscribed ? '#16a34a' : '#d97706',
-                            background: st.pushSubscribed ? 'rgba(22,163,74,0.08)' : 'rgba(217,119,6,0.08)' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 700, padding: '3px 9px', borderRadius: 'var(--r-pill)', display: 'inline-flex', alignItems: 'center', gap: '4px',
+                            color: st.pushSubscribed ? '#1f6b3a' : '#7a5200',
+                            background: st.pushSubscribed ? 'rgba(31,107,58,0.08)' : 'rgba(201,168,76,0.08)' }}>
                             <Bell size={10} /> {st.pushSubscribed ? 'Push OK' : 'Push non activé'}
                           </span>
-                          <span style={{ fontSize: '10px', fontWeight: 700, padding: '3px 9px', borderRadius: '20px', display: 'inline-flex', alignItems: 'center', gap: '4px',
-                            color: st.isAvailable ? '#16a34a' : '#dc2626',
-                            background: st.isAvailable ? 'rgba(22,163,74,0.08)' : 'rgba(220,38,38,0.08)' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 700, padding: '3px 9px', borderRadius: 'var(--r-pill)', display: 'inline-flex', alignItems: 'center', gap: '4px',
+                            color: st.isAvailable ? '#1f6b3a' : '#b42318',
+                            background: st.isAvailable ? 'rgba(31,107,58,0.08)' : 'rgba(180,35,24,0.08)' }}>
                             {st.isAvailable ? <CheckCircle size={10} /> : <XCircle size={10} />} {st.isAvailable ? 'Disponible' : 'Indisponible'}
                           </span>
                         </>
@@ -184,8 +184,8 @@ export default function AdminComptesPage() {
                       disabled={!!switching || !st?.exists}
                       style={{
                         display: 'inline-flex', alignItems: 'center', gap: '6px',
-                        padding: '9px 14px', background: st?.exists ? '#E85D26' : 'var(--ui-border)',
-                        color: 'white', border: 'none', borderRadius: '10px',
+                        padding: '9px 14px', background: st?.exists ? '#cf450d' : 'var(--ui-border)',
+                        color: 'white', border: 'none', borderRadius: 'var(--r-control)',
                         fontWeight: 700, fontSize: '12px', cursor: st?.exists ? 'pointer' : 'default',
                         opacity: switching === acct.email ? 0.6 : 1, flexShrink: 0,
                       }}>
@@ -197,7 +197,7 @@ export default function AdminComptesPage() {
             </div>
           )}
 
-          <p style={{ fontSize: '11px', color: '#8B95A5', marginTop: '12px', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '12px', lineHeight: 1.6 }}>
              « Se connecter » remplace votre session admin par le compte test dans cet onglet.
             Lancez la mission ci-dessous, puis connectez-vous à l'artisan réellement notifié.
             Les comptes générés par le script de test disposent de leurs propres identifiants.
@@ -205,14 +205,14 @@ export default function AdminComptesPage() {
         </div>
 
         {/* ── Déclencheur mission urgente ─────────────────────────────── */}
-        <div style={{ background: '#FFF', borderRadius: '20px', padding: '22px', boxShadow: NEU_SHADOW, border: '1.5px solid rgba(232,93,38,0.25)' }}>
+        <div style={{ background: '#FFF', borderRadius: 'var(--r-card)', padding: '22px', boxShadow: NEU_SHADOW, border: '1.5px solid rgba(232,93,38,0.25)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-            <div className="afrione-gradient" style={{ width: '34px', height: '34px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div className="afrione-gradient" style={{ width: '34px', height: '34px', borderRadius: 'var(--r-control)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Zap size={16} color="white" />
             </div>
             <div>
               <div style={{ fontWeight: 700, fontSize: '15px', color: 'var(--ui-ink)' }}>Lancer une mission urgente test</div>
-              <div style={{ fontSize: '12px', color: '#8B95A5' }}>
+              <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>
                 Client : test.client@afrione.ci · Paiement escrow simulé · Broadcast aux artisans test uniquement
               </div>
             </div>
@@ -220,27 +220,27 @@ export default function AdminComptesPage() {
 
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '14px' }}>
             <div>
-              <label style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>CATÉGORIE</label>
+              <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', letterSpacing: '0', display: 'block', marginBottom: '6px' }}>Catégorie</label>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                 {CATEGORIES.map(c => (
                   <button className="afrione-action" key={c} onClick={() => setCategory(c)} style={{
-                    padding: '9px 14px', borderRadius: '10px', fontWeight: 600, fontSize: '12px', cursor: 'pointer',
-                    border: `1.5px solid ${category === c ? '#E85D26' : 'var(--ui-border)'}`,
+                    padding: '9px 14px', borderRadius: 'var(--r-control)', fontWeight: 600, fontSize: '12px', cursor: 'pointer',
+                    border: `1.5px solid ${category === c ? '#cf450d' : 'var(--ui-border)'}`,
                     background: category === c ? 'rgba(232,93,38,0.08)' : '#FFF',
-                    color: category === c ? '#E85D26' : 'var(--ui-muted)',
+                    color: category === c ? '#cf450d' : 'var(--ui-muted)',
                   }}>{c}</button>
                 ))}
               </div>
             </div>
             <div>
-              <label style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.08em', display: 'block', marginBottom: '6px' }}>MONTANT (FCFA)</label>
+              <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', letterSpacing: '0', display: 'block', marginBottom: '6px' }}>Montant (FCFA)</label>
               <input className="afrione-field" type="number" value={amount} onChange={e => setAmount(e.target.value)}
-                style={{ padding: '9px 12px', borderRadius: '10px', border: '1.5px solid var(--ui-border)', fontSize: '13px', outline: 'none', width: '120px', color: 'var(--ui-ink)', fontFamily: 'var(--font-body)' }} />
+                style={{ padding: '9px 12px', borderRadius: 'var(--r-control)', border: '1.5px solid var(--ui-border)', fontSize: '13px', outline: 'none', width: '120px', color: 'var(--ui-ink)', fontFamily: 'var(--font-body)' }} />
             </div>
           </div>
 
           <button onClick={launchUrgent} disabled={launching} className="btn-primary afrione-action"
-            style={{ padding: '13px 22px', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 700, fontSize: '14px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px', opacity: launching ? 0.6 : 1 }}>
+            style={{ padding: '13px 22px', color: 'white', border: 'none', borderRadius: 'var(--r-control)', fontWeight: 700, fontSize: '14px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '8px', opacity: launching ? 0.6 : 1 }}>
             {launching
               ? <><div style={{ width: '15px', height: '15px', border: '2px solid rgba(255,255,255,0.3)', borderTop: '2px solid white', borderRadius: '50%', animation: 'spin 1s linear infinite' }} /> Broadcast en cours…</>
               : <> Créer & broadcaster la mission</>}
@@ -248,8 +248,8 @@ export default function AdminComptesPage() {
 
           {/* Résultat */}
           {result && (
-            <div style={{ marginTop: '16px', padding: '14px 16px', borderRadius: '14px', background: result.ok ? 'rgba(22,163,74,0.06)' : 'rgba(220,38,38,0.06)', border: `1px solid ${result.ok ? 'rgba(22,163,74,0.25)' : 'rgba(220,38,38,0.25)'}` }}>
-              <div style={{ fontWeight: 700, fontSize: '13px', color: result.ok ? '#16a34a' : '#dc2626', marginBottom: '8px' }}>
+            <div style={{ marginTop: '16px', padding: '14px 16px', borderRadius: 'var(--r-card)', background: result.ok ? 'rgba(31,107,58,0.06)' : 'rgba(180,35,24,0.06)', border: `1px solid ${result.ok ? 'rgba(31,107,58,0.25)' : 'rgba(180,35,24,0.25)'}` }}>
+              <div style={{ fontWeight: 700, fontSize: '13px', color: result.ok ? '#1f6b3a' : '#b42318', marginBottom: '8px' }}>
                 {result.ok
                   ? `Broadcastée à ${result.count} artisan(s) — ils ont ${result.timeout_seconds ?? 60}s pour accepter`
                   : `Dispatch échoué : ${result.reason || 'aucun candidat disponible'}`}
@@ -266,7 +266,7 @@ export default function AdminComptesPage() {
               {/* Bascule directe : recevoir la mission sur un artisan test (même navigateur) */}
               {result.ok && (
                 <div style={{ marginBottom: '10px' }}>
-                  <div style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.08em', marginBottom: '6px' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', letterSpacing: '0', marginBottom: '6px' }}>
                     ARTISANS NOTIFIÉS · {result.timeout_seconds ?? 120}s pour accepter
                   </div>
                   <p style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>Utilisez les identifiants conservés lors de la création du lot de test pour ouvrir l'espace artisan.</p>
@@ -274,15 +274,15 @@ export default function AdminComptesPage() {
               )}
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <button className="afrione-action" onClick={() => router.push(`/dispatch/${result.mission_id}`)}
-                  style={{ padding: '8px 14px', background: '#FFF', border: '1.5px solid var(--ui-border)', borderRadius: '10px', fontWeight: 600, fontSize: '12px', cursor: 'pointer', color: 'var(--ui-ink)' }}>
+                  style={{ padding: '8px 14px', background: '#FFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', fontWeight: 600, fontSize: '12px', cursor: 'pointer', color: 'var(--ui-ink)' }}>
                   Voir le dispatch (vue client) →
                 </button>
                 <button className="afrione-action" onClick={() => router.push(`/warroom/${result.mission_id}`)}
-                  style={{ padding: '8px 14px', background: '#FFF', border: '1.5px solid var(--ui-border)', borderRadius: '10px', fontWeight: 600, fontSize: '12px', cursor: 'pointer', color: 'var(--ui-ink)' }}>
+                  style={{ padding: '8px 14px', background: '#FFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', fontWeight: 600, fontSize: '12px', cursor: 'pointer', color: 'var(--ui-ink)' }}>
                   Warroom →
                 </button>
               </div>
-              <p style={{ fontSize: '11px', color: '#8B95A5', marginTop: '10px', margin: '10px 0 0', lineHeight: 1.6 }}>
+              <p style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '10px', margin: '10px 0 0', lineHeight: 1.6 }}>
                 Le dashboard artisan charge l'urgence en attente dès son ouverture — pas besoin de rafraîchir
                 ni d'un second navigateur.
               </p>

@@ -30,11 +30,11 @@ const CASES: Record<string, JourneyStep[]> = {
 export default function JourneyPreview() {
   const [key, setKey] = useState(Object.keys(CASES)[0])
   return (
-    <main style={{ maxWidth: 560, margin: '0 auto', padding: '20px 16px 64px', background: '#faf8f5', minHeight: '100vh' }}>
+    <main style={{ maxWidth: 560, margin: '0 auto', padding: '20px 16px 64px', background: 'var(--ui-canvas)', minHeight: '100vh' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
         {Object.keys(CASES).map(k => (
           <button key={k} onClick={() => setKey(k)} aria-pressed={key === k}
-            style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid #c9b8aa', background: key === k ? '#c2410c' : '#fff', color: key === k ? '#fff' : '#1f1611', font: '600 13px Inter, sans-serif', cursor: 'pointer' }}>
+            style={{ padding: '8px 14px', borderRadius: 'var(--r-pill)', border: '1px solid #d5cdc5', background: key === k ? '#cf450d' : '#fff', color: key === k ? '#fff' : '#1f1a17', font: '600 13px Inter, sans-serif', cursor: 'pointer' }}>
             {k}
           </button>
         ))}

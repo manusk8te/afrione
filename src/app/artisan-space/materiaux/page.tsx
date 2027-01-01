@@ -1,4 +1,5 @@
 'use client'
+import PageHeader from '@/components/layout/PageHeader'
 export const dynamic = 'force-dynamic'
 import { clientApi } from '@/lib/client-api'
 import { useState, useEffect } from 'react'
@@ -133,25 +134,16 @@ export default function ArtisanMateriauxPage() {
   const magasins = sources.filter(s => s.type === 'magasin')
 
   return (
-    <div className="min-h-screen" style={{ background: 'var(--ui-canvas)', maxWidth: '700px', margin: '0 auto', padding: '24px 16px' }}>
-      {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '24px' }}>
-        <Link href="/artisan-space/dashboard" style={{ color: '#8B95A5', display: 'flex', alignItems: 'center' }}>
-          <ArrowLeft size={18} />
-        </Link>
-        <div>
-          <h1 style={{ fontSize: '20px', fontWeight: 700, color: 'var(--ui-ink)' }}>Prix matériaux</h1>
-          <p style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>Partagez les prix que vous observez dans les magasins d'Abidjan</p>
-        </div>
-      </div>
-
+    <div style={{ minHeight: '100dvh', background: 'var(--ui-canvas)' }}>
+      <PageHeader width="form" title="Prix des matériaux" subtitle="Partagez les prix que vous voyez dans les magasins d’Abidjan." back={{ href: '/artisan-space/dashboard', label: 'Tableau de bord' }} />
+      <div style={{ maxWidth: '736px', margin: '0 auto', padding: '24px 16px 64px' }}>
       {/* Flash */}
       {msg && (
         <div style={{
-          padding: '10px 14px', borderRadius: '10px', marginBottom: '16px', fontSize: '13px',
-          background: msg.ok ? 'rgba(43,107,62,0.1)' : 'rgba(239,68,68,0.08)',
-          border: `1px solid ${msg.ok ? 'rgba(43,107,62,0.3)' : 'rgba(239,68,68,0.3)'}`,
-          color: msg.ok ? '#2B6B3E' : '#ef4444',
+          padding: '10px 14px', borderRadius: 'var(--r-control)', marginBottom: '16px', fontSize: '13px',
+          background: msg.ok ? 'rgba(31,107,58,0.1)' : 'rgba(180,35,24,0.08)',
+          border: `1px solid ${msg.ok ? 'rgba(31,107,58,0.3)' : 'rgba(180,35,24,0.3)'}`,
+          color: msg.ok ? '#1f6b3a' : '#b42318',
         }}>
           {msg.text}
         </div>
@@ -163,7 +155,7 @@ export default function ArtisanMateriauxPage() {
           <button key={t} onClick={() => setTab(t)}
             className={(tab === t ? 'afrione-gradient' : '') + ' afrione-action'}
             style={{
-              padding: '8px 16px', borderRadius: '8px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', border: 'none',
+              padding: '8px 16px', borderRadius: 'var(--r-control)', fontSize: '13px', fontWeight: 600, cursor: 'pointer', border: 'none',
               background: tab === t ? undefined : '#FFFFFF',
               boxShadow: tab === t ? 'none' : NEU_SMALL,
               color: tab === t ? 'white' : 'var(--ui-muted)',
@@ -175,25 +167,25 @@ export default function ArtisanMateriauxPage() {
 
       {/* ── TAB : NOUVEAU MAGASIN ─────────────────────────────────────────────── */}
       {tab === 'new-store' && (
-        <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '20px', padding: '20px', boxShadow: NEU_SHADOW }}>
+        <div style={{ background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '20px', boxShadow: NEU_SHADOW }}>
           <h2 style={{ fontSize: '15px', fontWeight: 600, marginBottom: '16px', color: 'var(--ui-ink)' }}>Nouveau magasin</h2>
           <p style={{ fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '16px', lineHeight: 1.6 }}>
             Vous connaissez un magasin de matériaux à Abidjan ? Ajoutez-le ici. Une fois validé par l'équipe AfriOne, n'importe quel artisan pourra y ajouter des articles avec leurs prix.
           </p>
 
           <div style={{ marginBottom: '12px' }}>
-            <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Nom du magasin *</label>
+            <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px', textTransform: 'none', letterSpacing: '0' }}>Nom du magasin *</label>
             <input className="afrione-field" value={storeName} onChange={e => setStoreName(e.target.value)} placeholder="ex: Quincaillerie Centrale Adjamé"
-              style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', color: 'var(--ui-ink)', fontSize: '14px', outline: 'none', boxSizing: 'border-box' }} />
+              style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '14px', outline: 'none', boxSizing: 'border-box' }} />
           </div>
 
           <div style={{ marginBottom: '12px' }}>
-            <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Quartier *</label>
+            <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px', textTransform: 'none', letterSpacing: '0' }}>Quartier *</label>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
               {QUARTIERS.map(q => (
                 <button key={q} onClick={() => setStoreQuartier(q)}
                   className={(storeQuartier === q ? 'afrione-gradient' : '') + ' afrione-action'}
-                  style={{ padding: '5px 12px', borderRadius: '20px', fontSize: '12px', cursor: 'pointer', border: 'none', fontWeight: storeQuartier === q ? 600 : 400, background: storeQuartier === q ? undefined : 'var(--ui-canvas)', boxShadow: storeQuartier === q ? 'none' : NEU_SMALL, color: storeQuartier === q ? 'white' : 'var(--ui-muted)' }}>
+                  style={{ padding: '5px 12px', borderRadius: 'var(--r-pill)', fontSize: '12px', cursor: 'pointer', border: 'none', fontWeight: storeQuartier === q ? 600 : 400, background: storeQuartier === q ? undefined : 'var(--ui-canvas)', boxShadow: storeQuartier === q ? 'none' : NEU_SMALL, color: storeQuartier === q ? 'white' : 'var(--ui-muted)' }}>
                   {q}
                 </button>
               ))}
@@ -201,14 +193,14 @@ export default function ArtisanMateriauxPage() {
           </div>
 
           <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Précisions (adresse, spécialité…)</label>
+            <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '4px', textTransform: 'none', letterSpacing: '0' }}>Précisions (adresse, spécialité…)</label>
             <input className="afrione-field" value={storeNotes} onChange={e => setStoreNotes(e.target.value)} placeholder="ex: En face du marché, spécialisé plomberie et sanitaire"
-              style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '8px', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
+              style={{ width: '100%', padding: '10px 12px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
           </div>
 
           <button onClick={submitStore} disabled={savingStore || !storeName.trim() || !storeQuartier}
             className="afrione-gradient afrione-action"
-            style={{ width: '100%', padding: '12px', color: 'white', border: 'none', borderRadius: '10px', fontSize: '14px', fontWeight: 600, cursor: 'pointer', opacity: savingStore || !storeName.trim() || !storeQuartier ? 0.5 : 1 }}>
+            style={{ width: '100%', padding: '12px', color: 'white', border: 'none', borderRadius: 'var(--r-control)', fontSize: '14px', fontWeight: 600, cursor: 'pointer', opacity: savingStore || !storeName.trim() || !storeQuartier ? 0.5 : 1 }}>
             {savingStore ? 'Envoi…' : 'Soumettre le magasin'}
           </button>
         </div>
@@ -218,15 +210,15 @@ export default function ArtisanMateriauxPage() {
       {tab === 'browse' && (
         <>
           {loading ? (
-            <div style={{ color: '#8B95A5', fontSize: '13px', textAlign: 'center', padding: '40px 0' }}>Chargement…</div>
+            <div style={{ color: 'var(--ui-muted)', fontSize: '13px', textAlign: 'center', padding: '40px 0' }}>Chargement…</div>
           ) : magasins.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '40px 16px', color: 'var(--ui-muted)' }}>
-              <Store size={36} style={{ margin: '0 auto 12px', opacity: 0.4, color: '#8B95A5' }} />
+              <Store size={36} style={{ margin: '0 auto 12px', opacity: 0.4, color: 'var(--ui-muted)' }} />
               <p style={{ fontSize: '14px', marginBottom: '8px' }}>Aucun magasin encore enregistré.</p>
               <p style={{ fontSize: '12px' }}>Soyez le premier à ajouter un magasin que vous connaissez !</p>
               <button onClick={() => setTab('new-store')}
                 className="afrione-gradient afrione-action"
-                style={{ marginTop: '16px', padding: '10px 20px', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}>
+                style={{ marginTop: '16px', padding: '10px 20px', color: 'white', border: 'none', borderRadius: 'var(--r-control)', fontSize: '13px', cursor: 'pointer', fontWeight: 600 }}>
                 Ajouter un magasin
               </button>
             </div>
@@ -257,6 +249,7 @@ export default function ArtisanMateriauxPage() {
           )}
         </>
       )}
+      </div>
     </div>
   )
 }
@@ -290,19 +283,19 @@ function MagasinCard({
   const [evidence,setEvidence]=useState('')
   const [stock,setStock]=useState('unknown')
   return (
-    <div style={{ background: '#FFFFFF', border: `1px solid ${source.verified ? 'rgba(43,107,62,0.25)' : 'var(--ui-border)'}`, borderRadius: '16px', overflow: 'hidden', boxShadow: NEU_SHADOW_CARD }}>
+    <div style={{ background: '#FFFFFF', border: `1px solid ${source.verified ? 'rgba(31,107,58,0.25)' : 'var(--ui-border)'}`, borderRadius: 'var(--r-card)', overflow: 'hidden', boxShadow: NEU_SHADOW_CARD }}>
       {/* Store header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '14px 16px', cursor: 'pointer' }} onClick={onToggle}>
-        <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(232,93,38,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: NEU_SMALL_CARD }}>
-          <Store size={16} color="#E85D26" />
+        <div style={{ width: '36px', height: '36px', borderRadius: 'var(--r-control)', background: 'rgba(232,93,38,0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: NEU_SMALL_CARD }}>
+          <Store size={16} color="#cf450d" />
         </div>
 
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
             <span style={{ fontWeight: 600, fontSize: '14px', color: 'var(--ui-ink)' }}>{source.name}</span>
             {source.verified
-              ? <span style={{ fontSize: '10px', padding: '2px 7px', borderRadius: '10px', background: 'rgba(43,107,62,0.1)', color: '#2B6B3E' }}>Vérifié</span>
-              : <span style={{ fontSize: '10px', padding: '2px 7px', borderRadius: '10px', background: 'rgba(201,168,76,0.1)', color: '#C9A84C' }}>En validation</span>
+              ? <span style={{ fontSize: '12px', padding: '2px 7px', borderRadius: 'var(--r-control)', background: 'rgba(31,107,58,0.1)', color: 'var(--ok)' }}>Vérifié</span>
+              : <span style={{ fontSize: '12px', padding: '2px 7px', borderRadius: 'var(--r-control)', background: 'rgba(201,168,76,0.1)', color: 'var(--wait)' }}>En validation</span>
             }
           </div>
           {source.quartier && (
@@ -312,7 +305,7 @@ function MagasinCard({
           )}
         </div>
 
-        {expanded ? <ChevronUp size={15} color="#8B95A5" /> : <ChevronDown size={15} color="#8B95A5" />}
+        {expanded ? <ChevronUp size={15} color="#6b615a" /> : <ChevronDown size={15} color="#6b615a" />}
       </div>
 
       {/* Expanded */}
@@ -321,43 +314,43 @@ function MagasinCard({
           {!addingArticle ? (
             <button onClick={onStartAdd}
               className=" afrione-action"
-              style={{color:'#9a3412', display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', background: 'rgba(232,93,38,0.08)', border: '1px solid rgba(232,93,38,0.25)', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', fontWeight: 600, width: '100%', justifyContent: 'center' }}>
+              style={{color: 'var(--accent-ink)', display: 'flex', alignItems: 'center', gap: '6px', padding: '9px 16px', background: 'rgba(232,93,38,0.08)', border: '1px solid rgba(232,93,38,0.25)', borderRadius: 'var(--r-control)', fontSize: '13px', cursor: 'pointer', fontWeight: 600, width: '100%', justifyContent: 'center' }}>
               <Plus size={14} /> Ajouter un article avec son prix
             </button>
           ) : (
-            <div style={{ background: 'var(--ui-canvas)', borderRadius: '10px', padding: '14px', border: '1px solid var(--ui-border)' }}>
+            <div style={{ background: 'var(--ui-canvas)', borderRadius: 'var(--r-control)', padding: '14px', border: '1px solid var(--ui-border)' }}>
               <h3 style={{ fontSize: '13px', fontWeight: 600, marginBottom: '12px', color: 'var(--ui-ink)' }}>Nouvel article</h3>
 
               <div style={{ marginBottom: '10px' }}>
-                <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '3px' }}>Nom de l'article *</label>
+                <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '3px' }}>Nom de l'article *</label>
                 <input className="afrione-field" value={artName} onChange={e => setArtName(e.target.value)} placeholder="ex: Robinet chromé simple"
-                  style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '7px', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
+                  style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '13px', outline: 'none', boxSizing: 'border-box' }} />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '10px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '3px' }}>Catégorie</label>
+                  <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '3px' }}>Catégorie</label>
                   <select className="afrione-field" value={artCategory} onChange={e => setArtCategory(e.target.value)}
-                    style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '7px', color: 'var(--ui-ink)', fontSize: '13px' }}>
+                    style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '13px' }}>
                     {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '3px' }}>Unité</label>
+                  <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '3px' }}>Unité</label>
                   <select className="afrione-field" value={artUnit} onChange={e => setArtUnit(e.target.value)}
-                    style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '7px', color: 'var(--ui-ink)', fontSize: '13px' }}>
+                    style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '13px' }}>
                     {UNITS.map(u => <option key={u} value={u}>{u}</option>)}
                   </select>
                 </div>
               </div>
 
               <div style={{ marginBottom: '14px' }}>
-                <label style={{ display: 'block', fontSize: '11px', color: 'var(--ui-muted)', marginBottom: '3px' }}>Prix observé en magasin (FCFA) *</label>
+                <label style={{ display: 'block', fontSize: '12px', color: 'var(--ui-muted)', marginBottom: '3px' }}>Prix observé en magasin (FCFA) *</label>
                 <input className="afrione-field"
                   type="number" value={artPrice} onChange={e => setArtPrice(e.target.value)}
                   placeholder="ex: 3500"
-                  style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: '7px', color: 'var(--ui-ink)', fontSize: '14px', fontWeight: 600, outline: 'none', boxSizing: 'border-box' }} />
-                <p style={{ fontSize: '11px', color: 'var(--ui-muted)', marginTop: '4px' }}>C'est le prix que vous avez vu sur l'étiquette ou que le vendeur vous a donné.</p>
+                  style={{ width: '100%', padding: '8px 10px', background: '#FFFFFF', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-control)', color: 'var(--ui-ink)', fontSize: '14px', fontWeight: 600, outline: 'none', boxSizing: 'border-box' }} />
+                <p style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '4px' }}>C'est le prix que vous avez vu sur l'étiquette ou que le vendeur vous a donné.</p>
               </div>
 
               <div style={{display:'grid',gap:10,marginBottom:14}}>
@@ -370,11 +363,11 @@ function MagasinCard({
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button onClick={()=>onSubmitArticle({observed_at:observedDate,observed_quantity:Number(observedQuantity),evidence_url:evidence||undefined,stock_status:stock})} disabled={savingArt || !artName.trim() || !artPrice}
                   className="afrione-gradient afrione-action"
-                  style={{ flex: 1, padding: '9px', color: 'white', border: 'none', borderRadius: '8px', fontSize: '13px', fontWeight: 600, cursor: 'pointer', opacity: savingArt || !artName.trim() || !artPrice ? 0.5 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
+                  style={{ flex: 1, padding: '9px', color: 'white', border: 'none', borderRadius: 'var(--r-control)', fontSize: '13px', fontWeight: 600, cursor: 'pointer', opacity: savingArt || !artName.trim() || !artPrice ? 0.5 : 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
                   {savingArt ? 'Enregistrement…' : <><Check size={13} /> Enregistrer</>}
                 </button>
                 <button className="afrione-action" onClick={onCancelAdd}
-                  style={{ padding: '9px 14px', background: '#FFFFFF', color: 'var(--ui-muted)', border: '1px solid var(--ui-border)', borderRadius: '8px', fontSize: '13px', cursor: 'pointer', boxShadow: NEU_SMALL_CARD }}>
+                  style={{ padding: '9px 14px', background: '#FFFFFF', color: 'var(--ui-muted)', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', fontSize: '13px', cursor: 'pointer', boxShadow: NEU_SMALL_CARD }}>
                   Annuler
                 </button>
               </div>

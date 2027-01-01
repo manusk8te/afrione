@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { Camera, Send, RotateCcw, CheckCircle, Zap, X, ChevronRight } from 'lucide-react'
 import Navbar from '@/components/layout/Navbar'
+import PageHeader from '@/components/layout/PageHeader'
 import DiagnosticProducts from '@/components/pricing/DiagnosticProducts'
 import ClientQuote from '@/components/pricing/ClientQuote'
 import { supabase } from '@/lib/supabase'
@@ -485,8 +486,7 @@ export default function DiagnosticPage() {
 
   const urgConf = result ? URGENCY[result.urgency] : URGENCY.medium
 
-  const DIAG_VIDEO = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260418_080021_d598092b-c4c2-4e53-8e46-94cf9064cd50.mp4'
-
+  
   // ─────────────────────────────────────────────────────────
   if (!restored) return <><Navbar /><main style={{ padding: '110px 24px' }}>
     {restoreError ? <><p role="alert">{restoreError}</p><button onClick={() => window.location.reload()}>Réessayer</button> · <Link href="/diagnostics">Mes diagnostics</Link></> : <p role="status">Ouverture du diagnostic…</p>}
@@ -496,52 +496,25 @@ export default function DiagnosticPage() {
     <div className="mobile-diagnostic mission-mobile" style={{ minHeight: '100dvh', background: 'var(--ui-canvas)', position: 'relative', color: 'var(--ui-ink)' }}>
       <Navbar />
 
-      {/* ── VIDEO BANNER ───────────────────────────────────────────── */}
-      {step !== 'confirming' && <div className="mobile-diagnostic-banner" style={{ position: 'relative', overflow: 'hidden', height: '210px', marginTop: '64px' }}>
-        <video autoPlay muted loop playsInline
-          src={DIAG_VIDEO}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-        {/* Orange gradient overlay */}
-        <div className="afrione-gradient" style={{ position: 'absolute', inset: 0, opacity: 0.78 }} />
+      {step !== 'confirming' && <PageHeader underNav width="form"
+        title={step === 'input'       ? 'Décrivez votre problème'  :
+            step === 'questioning' ? 'Quelques questions'     :
+            step === 'summarizing' ? 'Analyse en cours'      :
+            'Voici mon diagnostic'}
+        subtitle={step === 'input' ? 'Quelques lignes suffisent. Ajoutez des photos si vous en avez.' :
+                  step === 'questioning' ? `Une question à la fois, ${qa.length} ${qa.length > 1 ? 'réponses' : 'réponse'} pour l’instant.` :
+                  step === 'summarizing' ? 'Nous résumons vos réponses.' :
+                                           'Résumé, estimation du prix et fiche technique.'} />}
 
-        {/* Floating white squares */}
-        <div style={{ position: 'absolute', top: '18%', left: '4%',  width: 52, height: 52, border: '2px solid rgba(255,255,255,0.22)', borderRadius: 12, animation: 'floatSquare 5s ease-in-out infinite' }} />
-        <div style={{ position: 'absolute', top: '55%', right: '6%',  width: 34, height: 34, background: 'rgba(255,255,255,0.12)', borderRadius: 8, animation: 'floatSquare 4s ease-in-out infinite 1.2s' }} />
-        <div style={{ position: 'absolute', top: '25%', right: '18%', width: 20, height: 20, background: 'rgba(255,255,255,0.18)', borderRadius: 5, animation: 'floatSquareSlow 6.5s ease-in-out infinite 2s' }} />
-        <div style={{ position: 'absolute', bottom: '18%', left: '16%', width: 64, height: 64, border: '1.5px solid rgba(255,255,255,0.14)', borderRadius: 16, animation: 'floatSquareSlow 7s ease-in-out infinite 0.5s' }} />
-        <div style={{ position: 'absolute', top: '40%', left: '40%',  width: 16, height: 16, background: 'rgba(255,255,255,0.2)', borderRadius: 4, animation: 'floatSquareDrift 5s ease-in-out infinite 3s' }} />
+      <div className={'mobile-diagnostic-content' + (step === 'confirming' ? ' diagnostic-result-content' : '')} style={{ maxWidth: '704px', margin: '0 auto', padding: '32px 16px 64px', position: 'relative' }}>
 
-        {/* Text */}
-        <div style={{ position: 'absolute', inset: 0, zIndex: 10, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 20px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(10px)', border: '1px solid rgba(255,255,255,0.28)', borderRadius: '20px', padding: '5px 14px', marginBottom: '12px' }}>
-            <Zap size={12} color="white" />
-            <span style={{ fontSize: '10px', fontWeight: 700, color: 'white', letterSpacing: '0.12em', fontFamily: 'var(--font-body)' }}>DIAGNOSTIC AFRIONE</span>
-          </div>
-          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(22px, 4vw, 34px)', fontWeight: 800, color: 'white', margin: '0 0 8px', textShadow: '0 2px 16px rgba(0,0,0,0.15)' }}>
-            {step === 'input'       ? 'Décrivez votre problème'  :
-             step === 'questioning' ? 'Quelques questions...'     :
-             step === 'summarizing' ? 'Analyse en cours...'      :
-                                     'Voici mon diagnostic'}
-          </h1>
-          <p style={{ color: 'rgba(255,255,255,0.82)', fontSize: '13px', margin: 0 }}>
-            {step === 'input'       ? "L'IA analyse et pose des questions — envoyez aussi des photos" :
-             step === 'questioning' ? `Une précision utile à la fois · ${qa.length} réponse(s)` :
-             step === 'summarizing' ? "L'IA synthétise toutes vos réponses" :
-                                     "Résumé · Estimation de prix · Fiche technique"}
-          </p>
-        </div>
-      </div>}
-
-      <div className={'mobile-diagnostic-content' + (step === 'confirming' ? ' diagnostic-result-content' : '')} style={{ maxWidth: '680px', margin: '0 auto', padding: '32px 16px 64px', position: 'relative' }}>
-
-        {!guest && step !== 'confirming' && <Link href="/diagnostics" style={{ display: 'block', marginBottom: 16, color: '#963716' }}>Mes diagnostics</Link>}
+        {!guest && step !== 'confirming' && <Link href="/diagnostics" style={{ display: 'block', marginBottom: 16, color: 'var(--accent-ink)' }}>Mes diagnostics</Link>}
         {step === 'input' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
 
             {guest && <p style={{fontSize:13,color:'var(--ui-muted)',margin:0}}>Décrivez votre besoin sans compte. Votre texte sera conservé dans cet onglet pour continuer après connexion.</p>}
             {/* Description */}
-            <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1.5px solid var(--ui-border)', overflow: 'hidden', boxShadow: NEU_SHADOW }}>
+            <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', border: '1.5px solid var(--ui-border)', overflow: 'hidden', boxShadow: NEU_SHADOW }}>
               <label htmlFor="diagnostic-description" className="diagnostic-field-label">Quel est votre besoin ?</label>
               <textarea id="diagnostic-description" className="afrione-field"
                 value={text}
@@ -559,34 +532,34 @@ export default function DiagnosticPage() {
             <input ref={photoInputRef} type="file" accept="image/*" multiple style={{ display: 'none' }} onChange={handlePhotoUpload} />
             {photos.length === 0 ? (
               <button className="afrione-action" onClick={() => userId ? photoInputRef.current?.click() : signInForDiagnostic()} disabled={uploading} style={{
-                width: '100%', padding: '18px', border: '2px dashed var(--ui-border)', borderRadius: '16px',
-                background: '#FFFFFF', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', color: '#8B95A5',
+                width: '100%', padding: '18px', border: '2px dashed var(--ui-border)', borderRadius: 'var(--r-card)',
+                background: '#FFFFFF', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', color: 'var(--ui-muted)',
                 boxShadow: NEU_SMALL,
               }}>
                 {uploading
-                  ? <div style={{ width: '18px', height: '18px', border: '2px solid rgba(232,93,38,0.3)', borderTop: '2px solid #E85D26', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
-                  : <Camera size={18} color="#8B95A5" />
+                  ? <div style={{ width: '18px', height: '18px', border: '2px solid rgba(232,93,38,0.3)', borderTop: '2px solid var(--accent)', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
+                  : <Camera size={18} color="#6b615a" />
                 }
                 <div style={{ textAlign: 'left' }}>
                   <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ui-muted)' }}>{uploading ? 'Upload en cours…' : 'Ajouter des photos'}</div>
-                  <div style={{ fontSize: '11px', color: '#8B95A5', marginTop: '2px' }}>{guest ? 'Connectez-vous pour ajouter des photos' : "L'IA peut analyser les photos du problème"}</div>
+                  <div style={{ fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>{guest ? 'Connectez-vous pour ajouter des photos' : "L'IA peut analyser les photos du problème"}</div>
                 </div>
               </button>
             ) : (
-              <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '14px', border: '1px solid var(--ui-border)', boxShadow: NEU_SMALL }}>
-                <div style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.1em', marginBottom: '10px', fontFamily: 'var(--font-body)' }}>
+              <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '14px', border: '1px solid var(--ui-border)', boxShadow: NEU_SMALL }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', letterSpacing: '0', marginBottom: '10px', fontFamily: 'var(--font-body)' }}>
                   {photos.length} PHOTO{photos.length > 1 ? 'S' : ''} AJOUTÉE{photos.length > 1 ? 'S' : ''}
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '6px' }}>
                   {photos.map((url, i) => (
-                    <div key={i} style={{ position: 'relative', aspectRatio: '1', borderRadius: '10px', overflow: 'hidden', background: 'var(--ui-canvas)' }}>
+                    <div key={i} style={{ position: 'relative', aspectRatio: '1', borderRadius: 'var(--r-control)', overflow: 'hidden', background: 'var(--ui-canvas)' }}>
                       <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                       <button type="button" aria-label={`Supprimer la photo ${i + 1}`} className="afrione-action afrione-action--icon diagnostic-photo-remove" onClick={() => setPhotos(p => p.filter((_, j) => j !== i))}>
                         <X size={18} aria-hidden="true" />
                       </button>
                     </div>
                   ))}
-                  <button className="afrione-action" onClick={() => photoInputRef.current?.click()} style={{ aspectRatio: '1', borderRadius: '10px', border: '2px dashed var(--ui-border)', background: 'transparent', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3px', color: '#8B95A5', fontSize: '10px' }}>
+                  <button className="afrione-action" onClick={() => photoInputRef.current?.click()} style={{ aspectRatio: '1', borderRadius: 'var(--r-control)', border: '2px dashed var(--ui-border)', background: 'transparent', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '3px', color: 'var(--ui-muted)', fontSize: '12px' }}>
                     <Camera size={14} /> <span>Ajouter</span>
                   </button>
                 </div>
@@ -595,10 +568,10 @@ export default function DiagnosticPage() {
 
             {/* Exemples */}
             <div>
-              <p style={{ fontSize: '10px', fontFamily: 'var(--font-body)', color: '#8B95A5', letterSpacing: '0.1em', marginBottom: '8px' }}>EXEMPLES</p>
+              <p style={{ fontSize: '12px', fontFamily: 'var(--font-body)', color: 'var(--ui-muted)', letterSpacing: '0', marginBottom: '8px' }}>Exemples</p>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {EXAMPLES.map(ex => (
-                  <button className="afrione-action" key={ex} onClick={() => setText(ex)} style={{ textAlign: 'left', padding: '11px 14px', background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: '12px', cursor: 'pointer', fontSize: '13px', color: 'var(--ui-muted)', boxShadow: NEU_SMALL }}>
+                  <button className="afrione-action" key={ex} onClick={() => setText(ex)} style={{ textAlign: 'left', padding: '11px 14px', background: '#FFFFFF', border: '1px solid var(--ui-border)', borderRadius: 'var(--r-control)', cursor: 'pointer', fontSize: '13px', color: 'var(--ui-muted)', boxShadow: NEU_SMALL }}>
                     "{ex}"
                   </button>
                 ))}
@@ -606,8 +579,8 @@ export default function DiagnosticPage() {
             </div>
 
             <button onClick={startDiagnostic} disabled={text.length < 10 || loading} className={(text.length >= 10 ? 'btn-primary' : '') + ' afrione-action'} style={{
-              width: '100%', padding: '16px', background: text.length >= 10 ? undefined : 'var(--ui-border)', color: text.length >= 10 ? 'white' : '#8B95A5',
-              border: 'none', borderRadius: '16px', fontWeight: 700, fontSize: '15px', cursor: text.length >= 10 ? 'pointer' : 'default',
+              width: '100%', padding: '16px', background: text.length >= 10 ? undefined : 'var(--ui-border)', color: text.length >= 10 ? 'white' : '#6b615a',
+              border: 'none', borderRadius: 'var(--r-card)', fontWeight: 700, fontSize: '15px', cursor: text.length >= 10 ? 'pointer' : 'default',
               display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', opacity: loading ? 0.7 : 1,
             }}>
               {loading
@@ -623,13 +596,13 @@ export default function DiagnosticPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
 
             {/* Résumé du problème initial */}
-            <div style={{ background: '#FFFFFF', borderRadius: '16px', padding: '16px', border: '1px solid var(--ui-border)', boxShadow: NEU_SMALL }}>
-              <div style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.1em', marginBottom: '6px', fontFamily: 'var(--font-body)' }}>VOTRE PROBLÈME</div>
+            <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '16px', border: '1px solid var(--ui-border)', boxShadow: NEU_SMALL }}>
+              <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--ui-muted)', letterSpacing: '0', marginBottom: '6px', fontFamily: 'var(--font-body)' }}>Votre problème</div>
               <p style={{ fontSize: '13px', color: 'var(--ui-ink)', lineHeight: '1.5', margin: 0 }}>{text}</p>
               {photos.length > 0 && (
                 <div style={{ display: 'flex', gap: '6px', marginTop: '10px', flexWrap: 'wrap' }}>
                   {photos.map((url, i) => (
-                    <img key={i} src={url} alt="" style={{ width: '36px', height: '36px', borderRadius: '8px', objectFit: 'cover' }} />
+                    <img key={i} src={url} alt="" style={{ width: '36px', height: '36px', borderRadius: 'var(--r-control)', objectFit: 'cover' }} />
                   ))}
                 </div>
               )}
@@ -640,7 +613,7 @@ export default function DiagnosticPage() {
               <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                 {/* Question */}
                 <div style={{ background: 'rgba(232,93,38,0.06)', border: '1px solid rgba(232,93,38,0.2)', borderRadius: '14px 14px 14px 4px', padding: '12px 16px', alignSelf: 'flex-start', maxWidth: '85%' }}>
-                  <div className="afrione-gradient-text" style={{ fontSize: '10px', fontWeight: 700, marginBottom: '4px', fontFamily: 'var(--font-body)' }}>Question {i + 1}</div>
+                  <div className="afrione-gradient-text" style={{ fontSize: '12px', fontWeight: 700, marginBottom: '4px', fontFamily: 'var(--font-body)' }}>Question {i + 1}</div>
                   <p style={{ fontSize: '14px', color: 'var(--ui-ink)', margin: 0, lineHeight: '1.4' }}>{item.question}</p>
                 </div>
                 {/* Réponse */}
@@ -656,9 +629,9 @@ export default function DiagnosticPage() {
             {currentQ && !loading && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 <div style={{ background: 'rgba(232,93,38,0.06)', border: '1px solid rgba(232,93,38,0.2)', borderRadius: '14px 14px 14px 4px', padding: '14px 16px', alignSelf: 'flex-start', maxWidth: '85%' }}>
-                  <div className="afrione-gradient-text" style={{ fontSize: '10px', fontWeight: 700, marginBottom: '5px', fontFamily: 'var(--font-body)' }}>Question {qa.length + 1}</div>
+                  <div className="afrione-gradient-text" style={{ fontSize: '12px', fontWeight: 700, marginBottom: '5px', fontFamily: 'var(--font-body)' }}>Question {qa.length + 1}</div>
                   <p style={{ fontSize: '15px', color: 'var(--ui-ink)', margin: 0, lineHeight: '1.5' }}>{currentQ.question}</p>
-                  {currentQ.rationale && <p style={{fontSize:12,color:'#64748B',marginTop:8}}>{currentQ.rationale}</p>}
+                  {currentQ.rationale && <p style={{fontSize:12,color: 'var(--ui-muted)',marginTop:8}}>{currentQ.rationale}</p>}
                 </div>
 
                 {/* Choix multiple */}
@@ -666,25 +639,25 @@ export default function DiagnosticPage() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                     {currentQ.options.map(opt => (
                       <button key={opt} onClick={() => setCurrentAnswer(opt)} className={(currentAnswer === opt ? 'afrione-gradient' : '') + ' afrione-action'} style={{
-                        padding: '14px 16px', borderRadius: '14px', fontWeight: 600, fontSize: '14px',
+                        padding: '14px 16px', borderRadius: 'var(--r-card)', fontWeight: 600, fontSize: '14px',
                         cursor: 'pointer', transition: 'all 0.12s', textAlign: 'left',
                         background: currentAnswer === opt ? undefined : '#FFFFFF',
                         color: currentAnswer === opt ? 'white' : 'var(--ui-ink)',
-                        border: `1.5px solid ${currentAnswer === opt ? '#E85D26' : 'var(--ui-border)'}`,
+                        border: `1.5px solid ${currentAnswer === opt ? '#cf450d' : 'var(--ui-border)'}`,
                         boxShadow: currentAnswer === opt ? 'none' : NEU_SMALL,
                       }}>
                         {currentAnswer === opt ? '✓ ' : ''}{opt}
                       </button>
                     ))}
                     <button className="afrione-action" onClick={() => setShowPrecise(p => !p)} style={{
-                      padding: '10px', background: '#FFFFFF', border: '1.5px dashed var(--ui-border)', borderRadius: '12px',
-                      cursor: 'pointer', fontSize: '13px', color: '#8B95A5', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+                      padding: '10px', background: '#FFFFFF', border: '1.5px dashed var(--ui-border)', borderRadius: 'var(--r-control)',
+                      cursor: 'pointer', fontSize: '13px', color: 'var(--ui-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
                     }}>
                       {showPrecise ? 'Masquer' : 'Autre réponse…'}
                     </button>
                     {showPrecise && (
                       <input className="afrione-field" type="text" value={preciseText} onChange={e => { setPreciseText(e.target.value); setCurrentAnswer(e.target.value) }} placeholder="Décrivez en quelques mots…"
-                        style={{ padding: '12px 16px', borderRadius: '12px', border: '1.5px solid var(--ui-border)', fontSize: '14px', outline: 'none', fontFamily: 'inherit', color: 'var(--ui-ink)', background: '#FFFFFF' }}
+                        style={{ padding: '12px 16px', borderRadius: 'var(--r-control)', border: '1.5px solid var(--ui-border)', fontSize: '14px', outline: 'none', fontFamily: 'inherit', color: 'var(--ui-ink)', background: '#FFFFFF' }}
                       />
                     )}
                   </div>
@@ -696,10 +669,10 @@ export default function DiagnosticPage() {
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                       {['Oui', 'Non'].map(opt => (
                         <button key={opt} onClick={() => { setCurrentAnswer(opt); setShowPrecise(false) }} className={(currentAnswer === opt ? 'afrione-gradient' : '') + ' afrione-action'} style={{
-                          padding: '14px', borderRadius: '14px', fontWeight: 700, fontSize: '15px', cursor: 'pointer', transition: 'all 0.12s',
+                          padding: '14px', borderRadius: 'var(--r-card)', fontWeight: 700, fontSize: '15px', cursor: 'pointer', transition: 'all 0.12s',
                           background: currentAnswer === opt ? undefined : '#FFFFFF',
                           color: currentAnswer === opt ? 'white' : 'var(--ui-ink)',
-                          border: `1.5px solid ${currentAnswer === opt ? '#E85D26' : 'var(--ui-border)'}`,
+                          border: `1.5px solid ${currentAnswer === opt ? '#cf450d' : 'var(--ui-border)'}`,
                           boxShadow: currentAnswer === opt ? 'none' : NEU_SMALL,
                         }}>
                           {opt === 'Oui' ? '✓  Oui' : '✗  Non'}
@@ -707,14 +680,14 @@ export default function DiagnosticPage() {
                       ))}
                     </div>
                     <button className="afrione-action" onClick={() => setShowPrecise(p => !p)} style={{
-                      padding: '10px', background: '#FFFFFF', border: '1.5px dashed var(--ui-border)', borderRadius: '12px',
-                      cursor: 'pointer', fontSize: '13px', color: '#8B95A5', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
+                      padding: '10px', background: '#FFFFFF', border: '1.5px dashed var(--ui-border)', borderRadius: 'var(--r-control)',
+                      cursor: 'pointer', fontSize: '13px', color: 'var(--ui-muted)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
                     }}>
                       {showPrecise ? 'Masquer' : 'Préciser ma réponse'}
                     </button>
                     {showPrecise && (
                       <input className="afrione-field" type="text" value={preciseText} onChange={e => setPreciseText(e.target.value)} placeholder="Précisez en quelques mots…"
-                        style={{ padding: '12px 16px', borderRadius: '12px', border: '1.5px solid var(--ui-border)', fontSize: '14px', outline: 'none', fontFamily: 'inherit', color: 'var(--ui-ink)', background: '#FFFFFF' }}
+                        style={{ padding: '12px 16px', borderRadius: 'var(--r-control)', border: '1.5px solid var(--ui-border)', fontSize: '14px', outline: 'none', fontFamily: 'inherit', color: 'var(--ui-ink)', background: '#FFFFFF' }}
                       />
                     )}
                   </div>
@@ -725,13 +698,13 @@ export default function DiagnosticPage() {
                   <textarea className="afrione-field" value={currentAnswer} onChange={e => setCurrentAnswer(e.target.value)}
                     onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey && currentAnswer.trim()) { e.preventDefault(); answerQuestion() } }}
                     placeholder="Votre réponse…" rows={3}
-                    style={{ width: '100%', padding: '13px 16px', borderRadius: '14px', border: '1.5px solid var(--ui-border)', fontSize: '14px', resize: 'none', fontFamily: 'inherit', outline: 'none', color: 'var(--ui-ink)', background: '#FFFFFF', boxSizing: 'border-box' }}
+                    style={{ width: '100%', padding: '13px 16px', borderRadius: 'var(--r-card)', border: '1.5px solid var(--ui-border)', fontSize: '14px', resize: 'none', fontFamily: 'inherit', outline: 'none', color: 'var(--ui-ink)', background: '#FFFFFF', boxSizing: 'border-box' }}
                   />
                 )}
 
                 <button className="afrione-action" onClick={answerQuestion} disabled={!currentAnswer.trim()}
                   style={{
-                    padding: '13px 20px', background: '#E85D26', color: 'white', border: 'none', borderRadius: '14px',
+                    padding: '13px 20px', background: 'var(--accent)', color: 'white', border: 'none', borderRadius: 'var(--r-card)',
                     fontWeight: 700, fontSize: '14px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                     opacity: !currentAnswer.trim() ? 0.3 : 1, alignSelf: 'flex-end',
                   }}
@@ -743,13 +716,13 @@ export default function DiagnosticPage() {
 
             {/* Loading */}
             {loading && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '14px', color: '#8B95A5', fontSize: '13px' }}>
-                <div style={{ width: '16px', height: '16px', border: '2px solid rgba(232,93,38,0.2)', borderTop: '2px solid #E85D26', borderRadius: '50%', animation: 'spin 1s linear infinite', flexShrink: 0 }} />
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '14px', color: 'var(--ui-muted)', fontSize: '13px' }}>
+                <div style={{ width: '16px', height: '16px', border: '2px solid rgba(232,93,38,0.2)', borderTop: '2px solid var(--accent)', borderRadius: '50%', animation: 'spin 1s linear infinite', flexShrink: 0 }} />
                 L'IA analyse votre réponse…
               </div>
             )}
 
-            <p style={{fontSize:12,color:'#64748B'}}>L’échange s’arrête dès que l’intervention est suffisamment précisée. Les points impossibles à vérifier ici seront confiés au prestataire.</p>
+            <p style={{fontSize:12,color: 'var(--ui-muted)'}}>L’échange s’arrête dès que l’intervention est suffisamment précisée. Les points impossibles à vérifier ici seront confiés au prestataire.</p>
 
             <div ref={bottomRef} />
           </div>
@@ -765,7 +738,7 @@ export default function DiagnosticPage() {
             <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginBottom: '24px' }}>L'IA synthétise toutes vos réponses</p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '8px' }}>
               {['Analyse', 'Estimation prix', 'Fiche technique'].map((l) => (
-                <div key={l} style={{ fontSize: '11px', color: 'var(--ui-muted)', background: '#FFFFFF', padding: '6px 12px', borderRadius: '20px', border: '1px solid var(--ui-border)', boxShadow: NEU_SMALL }}>{l}</div>
+                <div key={l} style={{ fontSize: '12px', color: 'var(--ui-muted)', background: '#FFFFFF', padding: '6px 12px', borderRadius: 'var(--r-pill)', border: '1px solid var(--ui-border)', boxShadow: NEU_SMALL }}>{l}</div>
               ))}
             </div>
           </div>

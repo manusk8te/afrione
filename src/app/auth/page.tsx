@@ -8,7 +8,7 @@ import { supabase } from '@/lib/supabase'
 import toast from 'react-hot-toast'
 import { safeAuthRedirect } from '@/lib/auth-recovery'
 
-const ORANGE = '#E85D26'
+const ORANGE = '#cf450d'
 const BRAND_GRAY = '#1A1A1A'
 
 function authEmailUrl(path: '/auth' | '/auth/reset') {
@@ -33,7 +33,7 @@ function StepItem({ number, text, active }: { number: number; text: string; acti
   return (
     <div style={{
       display: 'flex', alignItems: 'center', gap: 12,
-      padding: '10px 16px', borderRadius: 999,
+      padding: '10px 16px', borderRadius: 'var(--r-pill)',
       background: active ? ORANGE : BRAND_GRAY,
       border: active ? `1px solid ${ORANGE}` : 'none',
       transition: 'all 0.3s',
@@ -41,7 +41,7 @@ function StepItem({ number, text, active }: { number: number; text: string; acti
       <span style={{
         width: 24, height: 24, borderRadius: '50%', flexShrink: 0,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        fontSize: 11, fontWeight: 700,
+        fontSize: 12, fontWeight: 700,
         background: active ? '#000' : 'rgba(255,255,255,0.1)',
         color: active ? ORANGE : 'rgba(255,255,255,0.4)',
       }}>
@@ -77,7 +77,7 @@ function InputGroup({
           required
           style={{
             width: '100%', height: 44, padding: '0 44px 0 16px',
-            borderRadius: 12, border: 'none', outline: 'none',
+            borderRadius: 'var(--r-control)', border: 'none', outline: 'none',
             background: BRAND_GRAY, color: '#fff', fontSize: 16,
             boxSizing: 'border-box',
           }}
@@ -239,7 +239,7 @@ function AuthContent() {
         display: 'none',
         position: 'relative', flexDirection: 'column', alignItems: 'center',
         justifyContent: 'flex-end', paddingBottom: 128, paddingLeft: 48, paddingRight: 48,
-        borderRadius: 24, overflow: 'hidden', boxShadow: '0 25px 50px rgba(0,0,0,0.7)',
+        borderRadius: 'var(--r-card)', overflow: 'hidden', boxShadow: '0 25px 50px rgba(0,0,0,0.7)',
         width: '52%', flexShrink: 0,
       }}
         className="lg-hero"
@@ -313,11 +313,11 @@ function AuthContent() {
           {/* Tab switcher */}
           <div style={{
             display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4,
-            background: BRAND_GRAY, padding: 4, borderRadius: 12,
+            background: BRAND_GRAY, padding: 4, borderRadius: 'var(--r-control)',
           }}>
             {(['login', 'signup'] as const).map(t => (
               <button className="afrione-action" key={t} onClick={() => setTab(t)} style={{
-                padding: '10px 0', borderRadius: 9, border: 'none', cursor: 'pointer',
+                padding: '10px 0', borderRadius: 'var(--r-control)', border: 'none', cursor: 'pointer',
                 fontWeight: 600, fontSize: 13, transition: 'all 0.2s',
                 background: tab === t ? ORANGE : 'transparent',
                 color: tab === t ? '#fff' : 'rgba(255,255,255,0.4)',
@@ -347,7 +347,7 @@ function AuthContent() {
                   { id: 'artisan', title: 'Je suis artisan', text: 'Trouver des clients et gérer mes missions.' },
                 ] as const).map(r => (
                   <label key={r.id} style={{
-                    display: 'flex', alignItems: 'flex-start', gap: 12, padding: '12px 14px', borderRadius: 14, cursor: 'pointer',
+                    display: 'flex', alignItems: 'flex-start', gap: 12, padding: '12px 14px', borderRadius: 'var(--r-card)', cursor: 'pointer',
                     border: `1.5px solid ${role === r.id ? ORANGE : '#555'}`, background: role === r.id ? '#2b1913' : BRAND_GRAY,
                   }}>
                     <input type="radio" name="role" value={r.id} checked={role === r.id} onChange={() => setRole(r.id)} style={{ marginTop: 3, accentColor: ORANGE }} />
@@ -367,13 +367,13 @@ function AuthContent() {
             )}
 
             {recoverySent && (
-              <div role="status" style={{ padding: 14, border: '1px solid #E85D26', borderRadius: 12, color: '#fff', fontSize: 13, lineHeight: 1.6 }}>
+              <div role="status" style={{ padding: 14, border: '1px solid #cf450d', borderRadius: 'var(--r-control)', color: '#fff', fontSize: 13, lineHeight: 1.6 }}>
                 Si cette adresse correspond à un compte, un email « AfriOne — Code de récupération » a été envoyé. Vérifiez les spams et utilisez uniquement le dernier email reçu.
                 <a href="/auth/reset" style={{ display: 'block', color: '#FFAA80', marginTop: 8 }}>J’ai reçu un code : le saisir ici</a>
               </div>
             )}
             {tab === 'login' && confirmationNotice && (
-              <p role="status" style={{ padding: 14, border: '1px solid #E85D26', borderRadius: 12, color: '#fff', fontSize: 13, lineHeight: 1.6, margin: 0 }}>
+              <p role="status" style={{ padding: 14, border: '1px solid #cf450d', borderRadius: 'var(--r-control)', color: '#fff', fontSize: 13, lineHeight: 1.6, margin: 0 }}>
                 {confirmationNotice}
               </p>
             )}
@@ -407,7 +407,7 @@ function AuthContent() {
                 </button>
               )}
               {tab === 'signup' && (
-                <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)', paddingLeft: 4 }}>
+                <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)', paddingLeft: 4 }}>
                   Minimum 8 caractères requis.
                 </span>
               )}
@@ -416,7 +416,7 @@ function AuthContent() {
             <button className="afrione-action"
               type="submit" disabled={loading}
               style={{
-                marginTop: 8, width: '100%', height: 52, borderRadius: 12, border: 'none',
+                marginTop: 8, width: '100%', height: 52, borderRadius: 'var(--r-control)', border: 'none',
                 background: loading ? 'rgba(255,255,255,0.2)' : ORANGE,
                 color: '#fff', fontWeight: 600, fontSize: 15, cursor: loading ? 'not-allowed' : 'pointer',
                 boxShadow: loading ? 'none' : `0 4px 20px ${ORANGE}55`,

@@ -8,12 +8,12 @@
  * ──────────────────────────────────────────────────────────────────────────── */
 
 .mobile-warroom.afrione-conversation {
-  --wr-ink: #1f1611;
-  --wr-muted: #65564b;           /* ≥ 6:1 sur blanc */
+  --wr-ink: #1f1a17;
+  --wr-muted: #6b615a;           /* ≥ 6:1 sur blanc */
   --wr-line: rgba(110, 72, 44, 0.12);
   --wr-line-strong: rgba(110, 72, 44, 0.22);
-  --wr-accent: #c2410c;          /* texte blanc dessus : 5.2:1 */
-  --wr-accent-hover: #a5370a;
+  --wr-accent: #cf450d;          /* texte blanc dessus : 5.2:1 */
+  --wr-accent-hover: #cf450d;
   --wr-accent-ink: #9a3412;
   --wr-accent-soft: #fff1e8;
   --wr-surface: rgba(255, 255, 255, 0.86);
@@ -21,11 +21,11 @@
   --wr-ok: #1f6b3a;
   --wr-danger: #b42318;
   --wr-shadow: 0 1px 2px rgba(60, 35, 20, 0.05), 0 10px 28px rgba(60, 35, 20, 0.07);
-  --wr-ring: 0 0 0 3px rgba(194, 65, 12, 0.28);
+  --wr-ring: 0 0 0 3px rgba(207,69,13, 0.28);
   --wr-head-h: 124px;
 
   color: var(--wr-ink);
-  background-color: #faf8f5 !important;
+  background-color: #f7f6f4 !important;
   background-image:
     radial-gradient(900px 420px at 88% -8%, rgba(232, 93, 38, 0.1), transparent 62%),
     radial-gradient(760px 420px at -6% 104%, rgba(255, 181, 71, 0.12), transparent 60%) !important;
@@ -51,7 +51,7 @@
   min-height: 42px;
   padding: 0;
   border: 1px solid var(--wr-line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--wr-card);
   color: var(--wr-ink);
   cursor: pointer;
@@ -63,7 +63,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   overflow: hidden;
   background: var(--wr-accent-soft);
   color: var(--wr-accent-ink);
@@ -84,7 +84,7 @@
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid var(--wr-line-strong);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--wr-card);
   color: var(--wr-accent-ink);
   font-size: 13px;
@@ -109,18 +109,18 @@
   flex: none;
   padding: 3px 10px;
   border: 1px solid var(--wr-line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--wr-card);
   color: var(--wr-muted);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
 }
-.wr-role[data-role='artisan'] { background: var(--wr-accent-soft); color: var(--wr-accent-ink); border-color: rgba(194, 65, 12, 0.22); }
+.wr-role[data-role='artisan'] { background: var(--wr-accent-soft); color: var(--wr-accent-ink); border-color: rgba(207,69,13, 0.22); }
 .wr-progress__bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; }
-.wr-progress__bar li { height: 5px; border-radius: 999px; background: rgba(110, 72, 44, 0.14); }
+.wr-progress__bar li { height: 5px; border-radius: var(--r-pill); background: rgba(110, 72, 44, 0.14); }
 .wr-progress__bar li[data-state='done'] { background: var(--wr-accent); }
-.wr-progress__bar li[data-state='current'] { background: var(--wr-accent); box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.16); }
+.wr-progress__bar li[data-state='current'] { background: var(--wr-accent); box-shadow: 0 0 0 3px rgba(207,69,13, 0.16); }
 .wr-progress__bar li[data-tone='danger'] { background: rgba(180, 35, 24, 0.5); }
 .wr-hint {
   display: flex;
@@ -128,7 +128,7 @@
   gap: 10px;
   margin: 10px 0 0;
   padding: 10px 12px;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: var(--wr-accent-soft);
   color: var(--wr-accent-ink);
   font-size: 13px;
@@ -146,7 +146,7 @@
   min-height: 44px;
   padding: 0 18px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--wr-accent);
   color: #fff;
   font: 700 14px/1 var(--font-body, Inter, sans-serif);
@@ -165,7 +165,7 @@
   gap: 12px;
   padding: 14px;
   border: 1px solid var(--wr-line-strong);
-  border-radius: 16px;
+  border-radius: var(--r-card);
   background: var(--wr-card);
   box-shadow: var(--wr-shadow);
   font-size: 13px;
@@ -177,7 +177,7 @@
   border: 0;
   background: var(--wr-accent-soft);
   color: var(--wr-accent-ink);
-  border-radius: 10px;
+  border-radius: var(--r-control);
   padding: 9px 11px;
   font-weight: 700;
   cursor: pointer;
@@ -209,7 +209,7 @@
   background: var(--wr-accent);
   color: #fff;
 }
-.mobile-warroom .afrione-chat-bubble time { margin-top: 3px; color: var(--wr-muted); font-size: 11px; }
+.mobile-warroom .afrione-chat-bubble time { margin-top: 3px; color: var(--wr-muted); font-size: 12px; }
 .mobile-warroom .afrione-chat-row--own .afrione-chat-bubble time { color: rgba(255, 255, 255, 0.82); }
 
 .wr-note-row { display: flex; justify-content: center; padding: 6px 0; }
@@ -222,18 +222,18 @@
   max-width: 92%;
   padding: 6px 14px;
   border: 1px solid var(--wr-line);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(255, 255, 255, 0.72);
   color: var(--wr-muted);
   font-size: 12.5px;
   line-height: 1.4;
   text-align: center;
 }
-.wr-note[data-afrione] { border-radius: 16px; background: var(--wr-card); color: var(--wr-ink); font-size: 13px; padding: 9px 14px; }
-.wr-note[data-severity='warning'] { border-color: rgba(194, 65, 12, 0.35); }
+.wr-note[data-afrione] { border-radius: var(--r-card); background: var(--wr-card); color: var(--wr-ink); font-size: 13px; padding: 9px 14px; }
+.wr-note[data-severity='warning'] { border-color: rgba(207,69,13, 0.35); }
 .wr-note[data-severity='critical'] { border-color: rgba(180, 35, 24, 0.45); }
-.wr-note__seal { display: inline-flex; align-items: center; gap: 4px; color: var(--wr-accent-ink); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
-.wr-note time { font-size: 11px; opacity: 0.8; }
+.wr-note__seal { display: inline-flex; align-items: center; gap: 4px; color: var(--wr-accent-ink); font-size: 12px; font-weight: 700;  }
+.wr-note time { font-size: 12px; opacity: 0.8; }
 
 .mobile-warroom .warroom-thread-empty { color: var(--wr-muted); }
 .mobile-warroom .warroom-raised-icon {
@@ -242,7 +242,7 @@
   width: 44px;
   height: 44px;
   border: 1px solid var(--wr-line);
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: var(--wr-card);
   color: var(--wr-accent-ink);
   box-shadow: none;
@@ -264,14 +264,14 @@
   min-height: 48px;
   padding: 0 18px;
   border: 1px solid var(--wr-line-strong);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--wr-card);
   color: var(--wr-ink);
   font: 400 16px/1.2 var(--font-body, Inter, sans-serif); /* 16px : pas de zoom auto sur iPhone */
   transition: box-shadow 0.15s linear, border-color 0.15s linear;
 }
 .wr-input::placeholder { color: #7d6d61; }
-.wr-input:focus { outline: none; border-color: rgba(194, 65, 12, 0.5); box-shadow: var(--wr-ring); }
+.wr-input:focus { outline: none; border-color: rgba(207,69,13, 0.5); box-shadow: var(--wr-ring); }
 .wr-send {
   flex: none;
   display: grid;
@@ -279,7 +279,7 @@
   width: 48px;
   height: 48px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--wr-accent);
   color: #fff;
   cursor: pointer;
@@ -299,37 +299,37 @@
 }
 .mobile-warroom .warroom-quote-card {
   border: 1px solid var(--wr-line);
-  border-radius: 18px;
+  border-radius: var(--r-card);
   background: var(--wr-card);
   box-shadow: var(--wr-shadow);
 }
 .mobile-warroom .warroom-quote-card header { color: var(--wr-accent-ink); }
-.mobile-warroom .warroom-quote-final { border-color: rgba(194, 65, 12, 0.35); }
+.mobile-warroom .warroom-quote-final { border-color: rgba(207,69,13, 0.35); }
 .mobile-warroom .warroom-quote-total strong { color: var(--wr-accent-ink); }
 .mobile-warroom .warroom-quote-status[data-status='pending'] { background: #fff3dc; color: #7a3d0a; }
 .mobile-warroom .warroom-quote-status[data-status='included'] { background: #e7f4ea; color: var(--wr-ok); }
 .mobile-warroom .warroom-quote-toolbar button,
 .mobile-warroom .warroom-quote-actions button:not(.btn-primary) {
   border: 1px solid var(--wr-line-strong);
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: var(--wr-card);
   color: var(--wr-ink);
   box-shadow: none;
 }
 
 /* ── Panneau latéral (ordinateur) ─────────────────────────────────────────── */
-.wr-eyebrow { margin: 0; color: var(--wr-muted); font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.wr-eyebrow { margin: 0; color: var(--wr-muted); font-size: 12px; font-weight: 700;  }
 .wr-place { margin: 2px 0 0; }
 .wr-facts { display: grid; gap: 0; margin: 16px 0 0; }
 .wr-facts > div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--wr-line); font-size: 14px; }
 .wr-facts dt { color: var(--wr-muted); }
-.wr-facts dd { margin: 0; color: var(--wr-ink); font-weight: 650; text-align: right; }
-.wr-next { margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: var(--wr-accent-soft); color: var(--wr-accent-ink); }
+.wr-facts dd { margin: 0; color: var(--wr-ink); font-weight: 700; text-align: right; }
+.wr-next { margin-top: 14px; padding: 14px 16px; border-radius: var(--r-card); background: var(--wr-accent-soft); color: var(--wr-accent-ink); }
 .wr-next p:last-child { margin: 6px 0 0; font-size: 14px; font-weight: 550; line-height: 1.45; }
 .wr-next .wr-eyebrow { color: var(--wr-accent-ink); }
 
 @media (min-width: 920px) {
-  .mobile-warroom.afrione-conversation { border-radius: 28px; max-width: 1220px; }
+  .mobile-warroom.afrione-conversation { border-radius: var(--r-card); max-width: 1220px; }
   .mobile-warroom .warroom-overview,
   .mobile-warroom .afrione-conversation-details {
     inset: var(--wr-head-h) 0 0 auto;
@@ -343,7 +343,7 @@
   .mobile-warroom .warroom-overview-card {
     padding: 22px;
     border: 1px solid var(--wr-line);
-    border-radius: 20px;
+    border-radius: var(--r-card);
     background: var(--wr-card);
     box-shadow: var(--wr-shadow);
   }
@@ -358,7 +358,7 @@
     margin-top: 14px;
     padding: 0 16px;
     border: 1px solid var(--wr-line-strong);
-    border-radius: 999px;
+    border-radius: var(--r-pill);
     background: var(--wr-card);
     color: var(--wr-accent-ink);
     font-size: 14px;
@@ -382,7 +382,7 @@
   .mobile-warroom .afrione-conversation-details-button { padding: 0 11px; gap: 4px; font-size: 12.5px; }
   .wr-long { display: none; }
   .wr-short { display: inline; }
-  .wr-role { font-size: 11px; padding: 2px 8px; }
+  .wr-role { font-size: 12px; padding: 2px 8px; }
 }
 @media (max-width: 400px) {
   .mobile-warroom .warroom-avatar { display: none; }

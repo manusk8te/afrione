@@ -22,13 +22,13 @@
   --smoke-highlight: rgba(255, 255, 255, 0.32);
   --smoke-light-bg: rgba(255, 255, 255, 0.92);
   --smoke-light-bg-hover: rgba(255, 255, 255, 1);
-  --smoke-light-ink: #a63815;
+  --smoke-light-ink: #9a3412;
 
   /* Blanc glacé */
   --frost-bg: rgba(255, 255, 255, 0.82);
   --frost-bg-strong: rgba(255, 255, 255, 0.9);
   --frost-band: rgba(255, 255, 255, 0.8);
-  --frost-ink: #1f1611;
+  --frost-ink: #1f1a17;
   --frost-border: rgba(110, 72, 44, 0.12);
   --frost-highlight: rgba(255, 255, 255, 0.95);
   --frost-shadow: 0 1px 2px rgba(60, 35, 20, 0.05), 0 10px 28px rgba(60, 35, 20, 0.07);
@@ -37,7 +37,7 @@
   --frost-radius-band: 14px;
   --frost-dur: 200ms;
   --frost-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --frost-ring: 0 0 0 2px #fff, 0 0 0 4px #c2410c;
+  --frost-ring: 0 0 0 2px #fff, 0 0 0 4px #cf450d;
 }
 @media (max-width: 768px) {
   :root { --frost-blur: 10px; }
@@ -76,9 +76,9 @@
   position: relative;
   display: block;
   aspect-ratio: 1 / 1;
-  border-radius: 22px;
+  border-radius: var(--r-card);
   overflow: hidden;
-  background: #101820;
+  background: #1f1a17;
   text-decoration: none;
   box-shadow: var(--ui-shadow-card);
   transition: box-shadow 0.35s var(--frost-ease);
@@ -114,7 +114,7 @@
   gap: 10px;
   min-height: 48px;
   padding: 6px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: rgba(10, 14, 20, 0.38);
   border: 1px solid rgba(255, 255, 255, 0.7);
 }
@@ -126,7 +126,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 999px;
+  border-radius: var(--r-pill);
   background: #fff;
   color: var(--smoke-light-ink);
   box-shadow: 0 2px 8px rgba(5, 9, 13, 0.25);
@@ -147,7 +147,7 @@
   text-shadow: 0 1px 2px rgba(5, 9, 13, 0.35);
   font-family: var(--font-display);
   font-size: clamp(14px, 1.5vw, 18px);
-  font-weight: 750;
+  font-weight: 700;
   letter-spacing: -0.02em;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -181,8 +181,8 @@
   transition: border-color var(--frost-dur) var(--frost-ease), box-shadow var(--frost-dur) var(--frost-ease);
 }
 .afrione-conversation .afrione-conversation-input:focus {
-  border-color: rgba(194, 65, 12, 0.45);
-  box-shadow: inset 0 1px 0 var(--frost-highlight), 0 0 0 3px rgba(194, 65, 12, 0.12);
+  border-color: rgba(207,69,13, 0.45);
+  box-shadow: inset 0 1px 0 var(--frost-highlight), 0 0 0 3px rgba(207,69,13, 0.12);
 }
 
 @media (min-width: 920px) {
@@ -241,7 +241,7 @@
 }
 @media (max-width: 640px) {
   .home-editorial-banner { aspect-ratio: 4 / 3; object-position: center; }
-  .home-trade-card { border-radius: 16px; }
+  .home-trade-card { border-radius: var(--r-card); }
   .home-trade-card__label { font-size: clamp(10px, 3.2vw, 13px); }
   .home-trade-card__band { gap: 5px; }
 }
@@ -261,19 +261,19 @@
 .home-services-heading p { max-width: 36ch; font-size: 15px; line-height: 1.55; margin: 0; }
 .home-editorial-photo {
   overflow: hidden;
-  border-radius: 20px;
+  border-radius: var(--r-card);
   background: #e7d8c8;
 }
 .home-editorial-photo .home-editorial-banner { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
-.home-trade-card__band { justify-content: space-between; border-radius: 14px; padding: 8px 11px; }
+.home-trade-card__band { justify-content: space-between; border-radius: var(--r-card); padding: 8px 11px; }
 .home-trade-card__label { flex: 1; text-overflow: clip; white-space: normal; font-size: clamp(13px, 1.6vw, 17px); line-height: 1.1; }
-.home-trade-card__arrow { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; background: #fff; color: #a63815; border-radius: 50%; }
+.home-trade-card__arrow { display: grid; place-items: center; flex: 0 0 32px; width: 32px; height: 32px; background: #fff; color: #9a3412; border-radius: 50%; }
 @media (max-width: 767px) {
   .afrione-home .home-hero { min-height: auto; }
   .home-services-intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .home-editorial-photo { border-radius: 14px; }
+  .home-editorial-photo { border-radius: var(--r-card); }
   .home-services-heading p { font-size: 14px; }
-  .home-trade-card__band { padding: 6px 7px; gap: 4px; border-radius: 10px; }
+  .home-trade-card__band { padding: 6px 7px; gap: 4px; border-radius: var(--r-control); }
   .home-trade-card__arrow { flex-basis: 27px; width: 27px; height: 27px; }
   .home-trade-card__arrow svg { width: 15px; height: 15px; }
   .home-trade-card__label { font-size: clamp(11px, 3vw, 14px); }
@@ -298,8 +298,8 @@
 }
 .home-hero-copy .home-hero-actions { justify-content: flex-start; margin-bottom: 0; }
 .home-hero-visual { position: relative; margin: 0; min-width: 0; }
-.home-hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 20px; box-shadow: 0 18px 45px rgba(67, 25, 10, .22); }
-.home-hero-visual-caption { margin: 8px 0 0; font-size: 11px; line-height: 1.4; color: #fff; text-align: right; }
+.home-hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: var(--r-card); box-shadow: 0 18px 45px rgba(67, 25, 10, .22); }
+.home-hero-visual-caption { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: #fff; text-align: right; }
 .afrione-home .home-services-intro-simple { display: block; margin-bottom: 24px; }
 .afrione-home .home-services-intro-simple .home-services-heading p { max-width: 55ch; }
 @media (max-width: 850px) {
@@ -307,17 +307,17 @@
   .home-hero-copy { align-items: center; text-align: center; }
   .home-hero-copy .home-hero-actions { justify-content: center; }
   .home-hero-visual { width: min(100%, 680px); justify-self: center; }
-  .home-hero-visual img { border-radius: 15px; }
+  .home-hero-visual img { border-radius: var(--r-card); }
   .home-hero-visual-caption { text-align: center; }
 }
 
 /* Refined photographs: generous but contained, with the text outside the image. */
 .afrione-home .home-hero-visual { width: min(100%, 700px); justify-self: center; }
-.afrione-home .home-hero-visual img { border-radius: 18px; object-fit: contain; }
+.afrione-home .home-hero-visual img { border-radius: var(--r-card); object-fit: contain; }
 .afrione-home .home-service-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); }
 .afrione-home .home-trade-card {
   display: flex; flex-direction: column; aspect-ratio: auto;
-  border-radius: 16px; background: #fff; border: 1px solid var(--ui-border);
+  border-radius: var(--r-card); background: #fff; border: 1px solid var(--ui-border);
   overflow: hidden; min-width: 0; height: 100%;
 }
 .afrione-home .home-trade-card__media { position: relative; inset: auto; aspect-ratio: 16/9; overflow: hidden; border-radius: 0; }
@@ -327,24 +327,24 @@
   border-radius: 0; border: 0; background: #fff; gap: 6px;
 }
 .afrione-home .home-trade-card__label { color: var(--ui-ink); text-shadow: none; font-size: clamp(13px, 1.4vw, 16px); line-height: 1.25; white-space: normal; }
-.afrione-home .home-trade-card__arrow { color: #a63815; background: #fff0e7; flex: 0 0 32px; width: 32px; height: 32px; }
-.afrione-home .home-trade-card:focus-visible { outline: 3px solid #a63815; outline-offset: 3px; }
+.afrione-home .home-trade-card__arrow { color: #9a3412; background: #fff1e8; flex: 0 0 32px; width: 32px; height: 32px; }
+.afrione-home .home-trade-card:focus-visible { outline: 3px solid #9a3412; outline-offset: 3px; }
 .home-how-section { background: #fff; padding: clamp(36px, 6vw, 72px) 0; }
 .home-how-panel {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); align-items: center;
   gap: clamp(22px, 4vw, 56px); padding: clamp(20px, 4vw, 44px);
-  border: 1px solid #eee4da; border-radius: 24px; background: #faf6f0;
+  border: 1px solid #e7e2dd; border-radius: var(--r-card); background: #f7f6f4;
 }
 .home-how-content { min-width: 0; }
 .home-how-title { color: var(--ui-ink); font-size: clamp(29px, 3.3vw, 44px); letter-spacing: -.035em; line-height: 1.1; margin: 0 0 12px; }
 .home-how-intro { color: var(--ui-muted); font-size: 15px; line-height: 1.55; margin: 0 0 22px; max-width: 52ch; }
 .home-how-steps { display: grid; gap: 15px; padding: 0; margin: 0 0 24px; list-style: none; }
 .home-how-step { display: flex; align-items: flex-start; gap: 14px; }
-.home-how-icon { flex: 0 0 42px; height: 42px; display: grid; place-items: center; color: #a63815; background: #f7e4d7; border-radius: 12px; }
+.home-how-icon { flex: 0 0 42px; height: 42px; display: grid; place-items: center; color: #9a3412; background: #fff1e8; border-radius: var(--r-control); }
 .home-how-step h3 { margin: 0 0 3px; font-size: 16px; color: var(--ui-ink); }
 .home-how-step p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ui-muted); }
 .home-how-photo { margin: 0; min-width: 0; width: 100%; max-width: 420px; justify-self: center; display: flex; justify-content: center; }
-.home-how-photo img { display: block; width: 100%; max-height: 490px; height: auto; object-fit: contain; border-radius: 16px; }
+.home-how-photo img { display: block; width: 100%; max-height: 490px; height: auto; object-fit: contain; border-radius: var(--r-card); }
 .home-how-cta { min-height: 44px; }
 @media (max-width: 880px) {
   .afrione-home .home-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -363,11 +363,11 @@
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   align-items: center; gap: clamp(24px, 5vw, 72px);
 }
-.home-how-kicker { color: #a63815; text-transform: uppercase; letter-spacing: .075em; font-size: 12px; font-weight: 700; margin: 0 0 12px; }
+.home-how-kicker { color: #9a3412;  font-size: 12px; font-weight: 700; margin: 0 0 12px; }
 .home-how-intro-layout .home-how-title { font-size: clamp(38px, 5vw, 64px); line-height: 1.01; margin: 0 0 18px; }
 .home-how-intro-layout .home-how-intro { max-width: 42ch; margin-bottom: 20px; }
 .home-how-photo-panel {
-  background: #f3ece4; border-radius: 20px; margin: 0; min-width: 0;
+  background: #f7f6f4; border-radius: var(--r-card); margin: 0; min-width: 0;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden; height: clamp(300px, 34vw, 416px);
 }
@@ -376,7 +376,7 @@
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 2vw, 20px); margin: clamp(24px, 4vw, 40px) 0 0; list-style: none; padding: 0;
 }
-.home-how-step-grid .home-how-step { display: flex; flex-direction: column; padding: 16px; gap: 12px; border: 1px solid var(--ui-border); background: #fff; border-radius: 16px; min-width: 0; }
+.home-how-step-grid .home-how-step { display: flex; flex-direction: column; padding: 16px; gap: 12px; border: 1px solid var(--ui-border); background: #fff; border-radius: var(--r-card); min-width: 0; }
 @media (max-width: 850px) {
   .home-how-intro-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .home-how-photo-panel { height: clamp(265px, 68vw, 360px); }
@@ -402,7 +402,7 @@
 .home-featured-section { padding: clamp(28px, 5vw, 64px) 0; }
 .home-featured-visual { margin: 0 auto clamp(28px, 4vw, 48px); max-width: 940px; width: 100%; }
 .home-featured-visual img { width: 100%; height: auto; display: block; object-fit: contain; border-radius: 0; border: 0; box-shadow: none; }
-.home-featured-visual figcaption { margin-top: 8px; text-align: right; font-size: 11px; line-height: 1.4; color: var(--ui-muted); }
+.home-featured-visual figcaption { margin-top: 8px; text-align: right; font-size: 12px; line-height: 1.4; color: var(--ui-muted); }
 @media (max-width: 640px) {
   .afrione-home .home-hero-centered { padding: calc(84px + env(safe-area-inset-top)) 0 20px; }
   .home-featured-visual { margin-bottom: 26px; }

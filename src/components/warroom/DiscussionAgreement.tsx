@@ -47,8 +47,8 @@ export function DiscussionAgreement({ missionId, role, initialScope, onDiscussio
     } catch(error) { toast.error(error instanceof Error?error.message:'Enregistrement impossible') }
     finally {setBusy(false)}
   }
-  const field={width:'100%',padding:10,border:'1px solid #D8D2C4',borderRadius:8,color:'#273444',background:'white'}
-  return <section className="afrione-form-stack" aria-label="Périmètre et rectificatifs" style={{background:'#fff',border:'1px solid #D8D2C4',borderRadius:16,padding:20,marginBottom:14,color:'#273444'}}>
+  const field={width:'100%',padding:10,border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',color: 'var(--ui-ink)',background:'white'}
+  return <section className="afrione-form-stack" aria-label="Périmètre et rectificatifs" style={{background:'#fff',border:'1px solid #d5cdc5',borderRadius:'var(--r-card)',padding:20,marginBottom:14,color: 'var(--ui-ink)'}}>
     <strong>Périmètre et accord</strong>
     <p style={{fontSize:13}}>Le diagnostic reste préliminaire. Toute prestation supplémentaire doit être décrite et acceptée avant réalisation. Un refus ne crée ni supplément gratuit ni obligation d’intervention.</p>
     {failed && <p role="alert">Impossible de charger l’accord. Les confirmations sont suspendues ; nouvelle tentative automatique.</p>}

@@ -51,16 +51,16 @@ const STATUS_CONFIG: Record<string, { label: string; color: string; bg: string }
   // retombait sur le libellé par défaut « En discussion », alors que personne
   // n'est encore en face.
   diagnostic:  { label: 'Diagnostic en cours',     color: 'var(--ui-muted)', bg: 'rgba(122,122,110,0.1)' },
-  dispatching: { label: 'Recherche d\'un artisan', color: '#E85D26', bg: 'rgba(232,93,38,0.1)'  },
-  negotiation: { label: 'En discussion',          color: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
-  matching:    { label: 'Nouvelle demande',        color: '#E85D26', bg: 'rgba(232,93,38,0.1)'  },
-  scheduled:   { label: 'Intervention programmée', color: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
-  en_route:    { label: 'En route',                color: '#E85D26', bg: 'rgba(232,93,38,0.1)'  },
-  en_cours:    { label: 'Mission en cours',        color: '#2B6B3E', bg: 'rgba(43,107,62,0.12)' },
-  payment:     { label: 'Paiement',               color: '#C9A84C', bg: 'rgba(201,168,76,0.12)' },
-  pending_validation: { label: 'En attente de validation', color: '#2B6B3E', bg: 'rgba(43,107,62,0.12)' },
-  completed:   { label: 'Mission terminée',        color: '#2B6B3E', bg: 'rgba(43,107,62,0.1)'  },
-  disputed:    { label: 'Litige en cours',         color: '#ef4444', bg: 'rgba(239,68,68,0.1)'  },
+  dispatching: { label: 'Recherche d\'un artisan', color: 'var(--accent)', bg: 'rgba(232,93,38,0.1)'  },
+  negotiation: { label: 'En discussion',          color: 'var(--wait)', bg: 'rgba(201,168,76,0.12)' },
+  matching:    { label: 'Nouvelle demande',        color: 'var(--accent)', bg: 'rgba(232,93,38,0.1)'  },
+  scheduled:   { label: 'Intervention programmée', color: 'var(--wait)', bg: 'rgba(201,168,76,0.12)' },
+  en_route:    { label: 'En route',                color: 'var(--accent)', bg: 'rgba(232,93,38,0.1)'  },
+  en_cours:    { label: 'Mission en cours',        color: 'var(--ok)', bg: 'rgba(31,107,58,0.12)' },
+  payment:     { label: 'Paiement',               color: 'var(--wait)', bg: 'rgba(201,168,76,0.12)' },
+  pending_validation: { label: 'En attente de validation', color: 'var(--ok)', bg: 'rgba(31,107,58,0.12)' },
+  completed:   { label: 'Mission terminée',        color: 'var(--ok)', bg: 'rgba(31,107,58,0.1)'  },
+  disputed:    { label: 'Litige en cours',         color: 'var(--danger)', bg: 'rgba(180,35,24,0.1)'  },
   cancelled:   { label: '✗ Annulée',                 color: 'var(--ui-muted)', bg: 'rgba(122,122,110,0.1)' },
 }
 
@@ -1252,15 +1252,15 @@ export default function WarRoomPage() {
   // Accès à la page = une permission comme une autre, lue dans la matrice.
   if (roleReady && !allow('view_mission')) {
     return (
-      <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',height:'100dvh',background:'#F5F0E8',padding:'32px',textAlign:'center'}}>
-        <div style={{width:'64px',height:'64px',borderRadius:'50%',background:'rgba(239,68,68,0.08)',border:'1px solid rgba(239,68,68,0.25)',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'18px'}}>
-          <X size={28} color="#ef4444" />
+      <div style={{display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',height:'100dvh',background: 'var(--ui-canvas)',padding:'32px',textAlign:'center'}}>
+        <div style={{width:'64px',height:'64px',borderRadius:'50%',background:'rgba(180,35,24,0.08)',border:'1px solid rgba(180,35,24,0.25)',display:'flex',alignItems:'center',justifyContent:'center',marginBottom:'18px'}}>
+          <X size={28} color="#b42318" />
         </div>
-        <h1 style={{fontWeight:800,fontSize:'19px',color:'var(--ui-ink)',marginBottom:'8px'}}>Accès non autorisé</h1>
+        <h1 style={{fontWeight:700,fontSize:'19px',color:'var(--ui-ink)',marginBottom:'8px'}}>Accès non autorisé</h1>
         <p style={{fontSize:'14px',color:'var(--ui-muted)',lineHeight:1.6,maxWidth:'380px',marginBottom:'22px'}}>
           Cette conversation appartient à une mission dont vous n'êtes ni le client ni l'artisan.
         </p>
-        <Link href="/dashboard" className="btn-primary" style={{padding:'12px 22px',color:'white',borderRadius:'12px',fontWeight:700,fontSize:'14px',textDecoration:'none'}}>
+        <Link href="/dashboard" className="btn-primary" style={{padding:'12px 22px',color:'white',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',textDecoration:'none'}}>
           Retour à mes missions →
         </Link>
       </div>
@@ -1280,17 +1280,17 @@ export default function WarRoomPage() {
 
             {schedMode === null && (
               <>
-                <h2 style={{fontWeight:800,fontSize:'21px',color:'var(--ui-ink)',marginBottom:'6px'}}>Quand intervenir ?</h2>
+                <h2 style={{fontWeight:700,fontSize:'21px',color:'var(--ui-ink)',marginBottom:'6px'}}>Quand intervenir ?</h2>
                 <p style={{fontSize:'13px',color:'var(--ui-muted)',marginBottom:'24px'}}>Le devis est accepté. Choisissez le moment.</p>
                 <div style={{display:'flex',flexDirection:'column',gap:'12px'}}>
-                  <button onClick={confirmNow} disabled={acting} className="btn-primary afrione-action" style={{padding:'18px 16px',border:'none',borderRadius:'16px',cursor:'pointer',display:'flex',alignItems:'center',gap:'14px',textAlign:'left',opacity:acting?0.6:1,color:'white'}}>
+                  <button onClick={confirmNow} disabled={acting} className="btn-primary afrione-action" style={{padding:'18px 16px',border:'none',borderRadius:'var(--r-card)',cursor:'pointer',display:'flex',alignItems:'center',gap:'14px',textAlign:'left',opacity:acting?0.6:1,color:'white'}}>
                     <span style={{fontSize:'32px',lineHeight:1}}><UiZap className="ui-glyph" aria-hidden="true" /></span>
                     <div>
                       <div style={{fontWeight:700,fontSize:'15px'}}>Maintenant</div>
                       <div style={{fontSize:'12px',opacity:0.8,marginTop:'2px'}}>L'artisan part immédiatement — suivi GPS activé</div>
                     </div>
                   </button>
-                  <button className="afrione-action" onClick={() => setSchedMode('later')} style={{padding:'18px 16px',background:'var(--ui-canvas)',color:'var(--ui-ink)',border:'1px solid rgba(255,255,255,0.1)',borderRadius:'16px',cursor:'pointer',display:'flex',alignItems:'center',gap:'14px',textAlign:'left'}}>
+                  <button className="afrione-action" onClick={() => setSchedMode('later')} style={{padding:'18px 16px',background:'var(--ui-canvas)',color:'var(--ui-ink)',border:'1px solid rgba(255,255,255,0.1)',borderRadius:'var(--r-card)',cursor:'pointer',display:'flex',alignItems:'center',gap:'14px',textAlign:'left'}}>
                     <span style={{fontSize:'32px',lineHeight:1}}><UiCalendarDays className="ui-glyph" aria-hidden="true" /></span>
                     <div>
                       <div style={{fontWeight:700,fontSize:'15px'}}>Programmer</div>
@@ -1306,10 +1306,10 @@ export default function WarRoomPage() {
                 <button className="afrione-action" onClick={() => setSchedMode(null)} style={{background:'none',border:'none',color:'var(--ui-muted)',fontSize:'13px',cursor:'pointer',padding:'0 0 16px',display:'flex',alignItems:'center',gap:'4px'}}>
                   ← Retour
                 </button>
-                <h2 style={{fontWeight:800,fontSize:'21px',color:'var(--ui-ink)',marginBottom:'6px'}}>Choisir la date</h2>
+                <h2 style={{fontWeight:700,fontSize:'21px',color:'var(--ui-ink)',marginBottom:'6px'}}>Choisir la date</h2>
                 <p style={{fontSize:'13px',color:'var(--ui-muted)',marginBottom:'20px'}}>Sélectionnez le jour et l'heure d'intervention.</p>
                 <div style={{marginBottom:'16px'}}>
-                  <label style={{fontSize:'11px',fontWeight:600,color:'var(--ui-muted)',display:'block',marginBottom:'8px',letterSpacing:'0.08em'}}>DATE ET HEURE</label>
+                  <label style={{fontSize: '12px',fontWeight:600,color:'var(--ui-muted)',display:'block',marginBottom:'8px',letterSpacing: '0'}}>Date et heure</label>
                   <input className="afrione-field"
                     type="datetime-local"
                     min={new Date(Date.now() + 60000).toISOString().slice(0, 16)}
@@ -1322,14 +1322,14 @@ export default function WarRoomPage() {
                       }
                     }}
                     style={{
-                      width:'100%', padding:'14px', borderRadius:'12px', fontSize:'15px',
+                      width:'100%', padding:'14px', borderRadius:'var(--r-control)', fontSize:'15px',
                       background:'rgba(255,255,255,0.09)', color:'var(--ui-ink)',
-                      border: schedDate && schedTime ? '1px solid #E85D26' : '1px solid rgba(255,255,255,0.15)',
+                      border: schedDate && schedTime ? '1px solid var(--accent)' : '1px solid rgba(255,255,255,0.15)',
                       outline:'none', boxSizing:'border-box' as const,
                     }}
                   />
                   {schedDate && schedTime && (
-                    <div style={{marginTop:'10px',padding:'10px 14px',background:'rgba(232,93,38,0.12)',borderRadius:'10px',fontSize:'13px',color:'#E85D26',fontWeight:600}}>
+                    <div style={{marginTop:'10px',padding:'10px 14px',background:'rgba(232,93,38,0.12)',borderRadius:'var(--r-control)',fontSize:'13px',color: 'var(--accent)',fontWeight:600}}>
                       <UiCalendarDays className="ui-glyph" aria-hidden="true" /> {new Date(`${schedDate}T${schedTime}`).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à {schedTime}
                     </div>
                   )}
@@ -1338,7 +1338,7 @@ export default function WarRoomPage() {
                   onClick={confirmScheduled}
                   disabled={acting}
                   className="btn-primary afrione-action"
-                  style={{width:'100%',padding:'16px',color:'white',border:'none',borderRadius:'14px',fontSize:'15px',fontWeight:700,cursor:'pointer',opacity:acting?0.6:1}}
+                  style={{width:'100%',padding:'16px',color:'white',border:'none',borderRadius:'var(--r-card)',fontSize:'15px',fontWeight:700,cursor:'pointer',opacity:acting?0.6:1}}
                 >
                   {acting ? 'Confirmation…' : 'Confirmer →'}
                 </button>
@@ -1400,7 +1400,7 @@ export default function WarRoomPage() {
                 : status === 'pending_validation'
                 ? (isArtisan ? 'En attente de validation du client' : 'Valider et libérer le paiement')
                 : status === 'en_route'
-                ? (isArtisan ? 'Démarrer le suivi GPS et signaler ton arrivée' : "L'artisan est en route — suivre son trajet")
+                ? (isArtisan ? 'Démarrer le suivi GPS et signaler votre arrivée' : "L'artisan est en route — suivre son trajet")
                 : (isArtisan ? 'Mission en cours — photos, matériaux, clôture' : 'Mission en cours — suivi, photos, litige')}
             </span>
           </div>
@@ -1412,7 +1412,7 @@ export default function WarRoomPage() {
 
       {/* ─── DRAWER : Matériau non prévu (artisan) ────────────────────── */}
       {showMatSuggest && allow('suggest_material') && (
-        <div style={{background:'#FFFFFF',borderTop:'2px solid #C9A84C',padding:'14px 16px',flexShrink:0}}>
+        <div style={{background:'#FFFFFF',borderTop:'2px solid var(--wait)',padding:'14px 16px',flexShrink:0}}>
           <div style={{maxWidth:'672px',margin:'0 auto'}}>
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'10px'}}>
               <span style={{fontWeight:700,fontSize:'14px',color:'var(--ui-ink)'}}> Matériau non prévu</span>
@@ -1429,12 +1429,12 @@ export default function WarRoomPage() {
                   <input className="afrione-field" value={suggestName} onChange={e => setSuggestName(e.target.value)}
                     placeholder="ex: Joint torique DN20"
                     onKeyDown={e => e.key === 'Enter' && previewMatSuggest()}
-                    style={{padding:'10px 12px',border:'1px solid #D8D2C4',borderRadius:'10px',fontSize:'14px',outline:'none',color:'var(--ui-ink)'}} />
+                    style={{padding:'10px 12px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'14px',outline:'none',color:'var(--ui-ink)'}} />
                   <input className="afrione-field" type="number" value={suggestQty} onChange={e => setSuggestQty(e.target.value)} placeholder="Qté"
-                    style={{padding:'10px 12px',border:'1px solid #D8D2C4',borderRadius:'10px',fontSize:'14px',outline:'none',color:'var(--ui-ink)'}} />
+                    style={{padding:'10px 12px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'14px',outline:'none',color:'var(--ui-ink)'}} />
                 </div>
                 <button className="afrione-action" onClick={previewMatSuggest} disabled={lookingUp || !suggestName.trim()}
-                  style={{width:'100%',padding:'10px',background:suggestName.trim()?'#C9A84C':'#D8D2C4',color:'white',border:'none',borderRadius:'10px',fontWeight:700,fontSize:'13px',cursor:suggestName.trim()?'pointer':'default',opacity:lookingUp?0.6:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
+                  style={{width:'100%',padding:'10px',background:suggestName.trim()?'#7a5200':'#d5cdc5',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'13px',cursor:suggestName.trim()?'pointer':'default',opacity:lookingUp?0.6:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
                   {lookingUp ? <><div style={{width:'12px',height:'12px',border:'2px solid rgba(255,255,255,0.3)',borderTop:'2px solid white',borderRadius:'50%',animation:'spin 1s linear infinite'}}/> Recherche prix IA…</> : 'Chercher le prix'}
                 </button>
               </>
@@ -1444,48 +1444,48 @@ export default function WarRoomPage() {
             {suggestStep === 'preview' && suggestPreview && (
               <div style={{display:'flex',flexDirection:'column',gap:'8px'}}>
                 {/* Fiche produit */}
-                <div style={{background:'white',border:'1.5px solid rgba(201,168,76,0.4)',borderRadius:'12px',overflow:'hidden'}}>
+                <div style={{background:'white',border:'1.5px solid rgba(201,168,76,0.4)',borderRadius:'var(--r-control)',overflow:'hidden'}}>
                   <div style={{padding:'10px 12px',display:'flex',gap:'10px',alignItems:'center'}}>
                     {suggestPreview.photo_url ? (
                       <img src={suggestPreview.photo_url} alt={suggestName}
-                        style={{width:'52px',height:'52px',borderRadius:'8px',objectFit:'cover',flexShrink:0,background:'#EDE8DE'}}
+                        style={{width:'52px',height:'52px',borderRadius:'var(--r-control)',objectFit:'cover',flexShrink:0,background: 'var(--ui-canvas)'}}
                         onError={e => { (e.target as HTMLImageElement).style.display='none' }} />
                     ) : (
-                      <div style={{width:'52px',height:'52px',borderRadius:'8px',background:'rgba(201,168,76,0.1)',border:'1px solid rgba(201,168,76,0.25)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'22px',flexShrink:0}}>
+                      <div style={{width:'52px',height:'52px',borderRadius:'var(--r-control)',background:'rgba(201,168,76,0.1)',border:'1px solid rgba(201,168,76,0.25)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'22px',flexShrink:0}}>
                         <UiPackage className="ui-glyph" aria-hidden="true" />
                       </div>
                     )}
                     <div style={{flex:1,minWidth:0}}>
                       <div style={{fontWeight:700,fontSize:'13px',color:'var(--ui-ink)',marginBottom:'2px'}}>{parseInt(suggestQty)||1 > 1 ? `${parseInt(suggestQty)||1}× ` : ''}{suggestName}</div>
                       {suggestPreview.product_name && suggestPreview.product_name !== suggestName && (
-                        <div style={{fontSize:'11px',color:'var(--ui-muted)',fontStyle:'italic',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{suggestPreview.product_name}</div>
+                        <div style={{fontSize: '12px',color:'var(--ui-muted)',fontStyle:'italic',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{suggestPreview.product_name}</div>
                       )}
                       {suggestPreview.price > 0 ? (
                         <div style={{display:'flex',alignItems:'baseline',gap:'4px',marginTop:'4px'}}>
-                          <span style={{fontFamily: 'var(--font-body)',fontSize:'18px',fontWeight:700,color:'#C9A84C'}}>~{suggestPreview.total.toLocaleString('fr')}</span>
-                          <span style={{fontSize:'11px',color:'var(--ui-muted)'}}>FCFA</span>
+                          <span style={{fontFamily: 'var(--font-body)',fontSize:'18px',fontWeight:700,color: 'var(--wait)'}}>~{suggestPreview.total.toLocaleString('fr')}</span>
+                          <span style={{fontSize: '12px',color:'var(--ui-muted)'}}>FCFA</span>
                         </div>
                       ) : (
-                        <div style={{fontSize:'12px',color:'#E85D26',fontWeight:600,marginTop:'4px'}}> Prix non trouvé — à discuter</div>
+                        <div style={{fontSize:'12px',color: 'var(--accent)',fontWeight:600,marginTop:'4px'}}> Prix non trouvé — à discuter</div>
                       )}
                     </div>
                   </div>
                   {/* Impact sur l'estimation totale */}
                   {pricingSuggestion && suggestPreview.price > 0 && (
                     <div style={{padding:'8px 12px',borderTop:'1px solid rgba(201,168,76,0.15)',background:'rgba(232,93,38,0.04)',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
-                      <span style={{fontSize:'11px',color:'var(--ui-muted)'}}>Nouveau total estimé</span>
-                      <span style={{fontFamily: 'var(--font-body)',fontSize:'14px',fontWeight:700,color:'#E85D26'}}>{suggestPreview.newEstimate.toLocaleString('fr')} <span style={{fontSize:'10px',fontWeight:400}}>FCFA</span></span>
+                      <span style={{fontSize: '12px',color:'var(--ui-muted)'}}>Nouveau total estimé</span>
+                      <span style={{fontFamily: 'var(--font-body)',fontSize:'14px',fontWeight:700,color: 'var(--accent)'}}>{suggestPreview.newEstimate.toLocaleString('fr')} <span style={{fontSize: '12px',fontWeight:400}}>FCFA</span></span>
                     </div>
                   )}
                 </div>
 
                 <div style={{display:'flex',gap:'8px'}}>
                   <button className="afrione-action" onClick={() => { setSuggestStep('input'); setSuggestPreview(null) }}
-                    style={{flex:1,padding:'9px',background:'none',color:'var(--ui-muted)',border:'1px solid #D8D2C4',borderRadius:'10px',fontWeight:600,fontSize:'12px',cursor:'pointer'}}>
+                    style={{flex:1,padding:'9px',background:'none',color:'var(--ui-muted)',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontWeight:600,fontSize:'12px',cursor:'pointer'}}>
                     ← Modifier
                   </button>
                   <button className="afrione-action" onClick={sendMatSuggest} disabled={lookingUp}
-                    style={{flex:2,padding:'9px',background:'#C9A84C',color:'white',border:'none',borderRadius:'10px',fontWeight:700,fontSize:'13px',cursor:'pointer',opacity:lookingUp?0.6:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
+                    style={{flex:2,padding:'9px',background:'#C9A84C',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'13px',cursor:'pointer',opacity:lookingUp?0.6:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
                     {lookingUp ? <><div style={{width:'12px',height:'12px',border:'2px solid rgba(255,255,255,0.3)',borderTop:'2px solid white',borderRadius:'50%',animation:'spin 1s linear infinite'}}/> Envoi…</> : 'Envoyer au client'}
                   </button>
                 </div>
@@ -1497,14 +1497,14 @@ export default function WarRoomPage() {
 
       {/* ─── DRAWER : Requalification du temps (artisan) ──────────────── */}
       {showTimeAdj && allow('adjust_time') && (
-        <div style={{background:'#FFFFFF',borderTop:'2px solid #E85D26',padding:'14px 16px',flexShrink:0}}>
+        <div style={{background:'#FFFFFF',borderTop:'2px solid var(--accent)',padding:'14px 16px',flexShrink:0}}>
           <div style={{maxWidth:'672px',margin:'0 auto'}}>
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'10px'}}>
               <span style={{fontWeight:700,fontSize:'14px',color:'var(--ui-ink)'}}> Requalifier le temps</span>
               <button className="afrione-action" onClick={() => setShowTimeAdj(false)} style={{background:'none',border:'none',cursor:'pointer',color:'var(--ui-muted)'}}><X size={16}/></button>
             </div>
             {pricingSuggestion && (
-              <div style={{background:'rgba(232,93,38,0.06)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'8px',padding:'8px 12px',marginBottom:'10px',fontSize:'12px',color:'var(--ui-muted)'}}>
+              <div style={{background:'rgba(232,93,38,0.06)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'var(--r-control)',padding:'8px 12px',marginBottom:'10px',fontSize:'12px',color:'var(--ui-muted)'}}>
                 Taux horaire actuel ≈ <strong style={{color:'var(--ui-ink)',fontFamily: 'var(--font-body)'}}>
                   {Math.round(pricingSuggestion.decomp.labor / Math.max(0.25, parseDurLow(diagData?.duration_estimate || '2 heures'))).toLocaleString('fr')} FCFA/h
                 </strong>
@@ -1512,19 +1512,19 @@ export default function WarRoomPage() {
             )}
             <div style={{display:'grid',gridTemplateColumns:'1fr 2fr',gap:'8px',marginBottom:'10px'}}>
               <input className="afrione-field" type="number" value={adjHours} onChange={e => setAdjHours(e.target.value)} placeholder="Heures sup."
-                style={{padding:'10px 12px',border:'1px solid #D8D2C4',borderRadius:'10px',fontSize:'14px',outline:'none',color:'var(--ui-ink)'}} />
+                style={{padding:'10px 12px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'14px',outline:'none',color:'var(--ui-ink)'}} />
               <input className="afrione-field" value={adjReason} onChange={e => setAdjReason(e.target.value)} placeholder="Raison (ex: découvert une fuite cachée)"
-                style={{padding:'10px 12px',border:'1px solid #D8D2C4',borderRadius:'10px',fontSize:'14px',outline:'none',color:'var(--ui-ink)'}} />
+                style={{padding:'10px 12px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'14px',outline:'none',color:'var(--ui-ink)'}} />
             </div>
             {adjHours && pricingSuggestion && (
-              <div style={{background:'rgba(232,93,38,0.06)',borderRadius:'8px',padding:'8px 12px',marginBottom:'10px',fontSize:'13px',color:'var(--ui-ink)'}}>
-                Impact MO ≈ <strong style={{fontFamily: 'var(--font-body)',color:'#E85D26'}}>
+              <div style={{background:'rgba(232,93,38,0.06)',borderRadius:'var(--r-control)',padding:'8px 12px',marginBottom:'10px',fontSize:'13px',color:'var(--ui-ink)'}}>
+                Impact MO ≈ <strong style={{fontFamily: 'var(--font-body)',color: 'var(--accent)'}}>
                   +{Math.round(parseFloat(adjHours) * pricingSuggestion.decomp.labor / Math.max(0.25, parseDurLow(diagData?.duration_estimate || '2 heures'))).toLocaleString('fr')} FCFA
                 </strong>
               </div>
             )}
             <button className="afrione-action" onClick={sendTimeAdj} disabled={!adjHours || parseFloat(adjHours) <= 0}
-              style={{width:'100%',padding:'10px',background:adjHours?'#E85D26':'#D8D2C4',color:'white',border:'none',borderRadius:'10px',fontWeight:700,fontSize:'13px',cursor:adjHours?'pointer':'default'}}>
+              style={{width:'100%',padding:'10px',background:adjHours?'#cf450d':'#d5cdc5',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'13px',cursor:adjHours?'pointer':'default'}}>
               Envoyer la requalification →
             </button>
           </div>
@@ -1533,7 +1533,7 @@ export default function WarRoomPage() {
 
       {/* Formulaire devis (drawer inline) */}
       {showDevis && (
-        <div style={{background:'white',borderBottom:'2px solid #E85D26',padding:'16px',flexShrink:0}}>
+        <div style={{background:'white',borderBottom:'2px solid var(--accent)',padding:'16px',flexShrink:0}}>
           <div style={{maxWidth:'672px',margin:'0 auto'}}>
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'12px'}}>
               <span style={{fontWeight:700,fontSize:'15px',color:'var(--ui-ink)'}}> Proposer un devis</span>
@@ -1543,18 +1543,18 @@ export default function WarRoomPage() {
             </div>
             {/* Suggestion moteur de pricing */}
             {pricingSugLoading && (
-              <div style={{display:'flex',alignItems:'center',gap:'8px',padding:'10px 14px',background:'rgba(232,93,38,0.04)',border:'1px solid rgba(232,93,38,0.15)',borderRadius:'10px',marginBottom:'10px'}}>
-                <div style={{width:'12px',height:'12px',border:'2px solid rgba(232,93,38,0.3)',borderTop:'2px solid #E85D26',borderRadius:'50%',animation:'spin 1s linear infinite',flexShrink:0}} />
-                <span style={{fontSize:'11px',color:'var(--ui-muted)'}}>Calcul du moteur AfriOne…</span>
+              <div style={{display:'flex',alignItems:'center',gap:'8px',padding:'10px 14px',background:'rgba(232,93,38,0.04)',border:'1px solid rgba(232,93,38,0.15)',borderRadius:'var(--r-control)',marginBottom:'10px'}}>
+                <div style={{width:'12px',height:'12px',border:'2px solid rgba(232,93,38,0.3)',borderTop:'2px solid var(--accent)',borderRadius:'50%',animation:'spin 1s linear infinite',flexShrink:0}} />
+                <span style={{fontSize: '12px',color:'var(--ui-muted)'}}>Calcul du moteur AfriOne…</span>
               </div>
             )}
             {!pricingSugLoading && pricingSuggestion && (
-              <div style={{background:'rgba(232,93,38,0.05)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'12px',padding:'12px 14px',marginBottom:'10px'}}>
-                <div style={{fontSize:'9px',fontWeight:700,color:'#E85D26',letterSpacing:'0.12em',fontFamily: 'var(--font-body)',marginBottom:'8px'}}>ESTIMATION AGENT AFRIONE · IA</div>
+              <div style={{background:'rgba(232,93,38,0.05)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'var(--r-control)',padding:'12px 14px',marginBottom:'10px'}}>
+                <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',letterSpacing: '0',fontFamily: 'var(--font-body)',marginBottom:'8px'}}>Estimation agent AfriOne · IA</div>
                 <div style={{marginBottom:'8px'}}>
                   <span style={{fontFamily: 'var(--font-body)',fontSize:'22px',fontWeight:700,color:'var(--ui-ink)'}}>{pricingSuggestion.estimate.toLocaleString('fr')}</span>
-                  <span style={{fontSize:'11px',color:'var(--ui-muted)',marginLeft:'4px'}}>FCFA</span>
-                  <div style={{fontSize:'10px',color:'#A09A8E',fontFamily: 'var(--font-body)',marginTop:'1px'}}>
+                  <span style={{fontSize: '12px',color:'var(--ui-muted)',marginLeft:'4px'}}>FCFA</span>
+                  <div style={{fontSize: '12px',color: 'var(--ui-muted)',fontFamily: 'var(--font-body)',marginTop:'1px'}}>
                     [{pricingSuggestion.interval.low.toLocaleString('fr')} – {pricingSuggestion.interval.high.toLocaleString('fr')}] ±8%
                   </div>
                 </div>
@@ -1565,7 +1565,7 @@ export default function WarRoomPage() {
                     {label:"Tsp.",     val: pricingSuggestion.decomp.transport},
                     {label:"Com.+Ass.",val: pricingSuggestion.decomp.premium},
                   ].map(({label, val}) => (
-                    <div key={label} style={{fontSize:'10px',color:'var(--ui-muted)',background:'rgba(0,0,0,0.04)',padding:'3px 8px',borderRadius:'6px'}}>
+                    <div key={label} style={{fontSize: '12px',color:'var(--ui-muted)',background:'rgba(0,0,0,0.04)',padding:'3px 8px',borderRadius:'var(--r-control)'}}>
                       <span style={{color:'var(--ui-ink)',fontWeight:600}}>{label}</span> {val.toLocaleString('fr')}
                     </div>
                   ))}
@@ -1576,7 +1576,7 @@ export default function WarRoomPage() {
             {/* Matériaux demandés par le client + infos vendeur (photo, Jumia, proximité) */}
             {diagData?.items_needed?.length > 0 && (
               <div style={{marginBottom:'10px'}}>
-                <div style={{fontSize:'9px',fontWeight:700,color:'var(--ui-muted)',letterSpacing:'0.12em',fontFamily: 'var(--font-body)',marginBottom:'7px'}}>MATÉRIAUX (CHOIX DU CLIENT)</div>
+                <div style={{fontSize: '12px',fontWeight:700,color:'var(--ui-muted)',letterSpacing: '0',fontFamily: 'var(--font-body)',marginBottom:'7px'}}>Matériaux (choix du client)</div>
                 <div style={{display:'flex',flexDirection:'column',gap:'6px'}}>
                   {diagData.items_needed.map((item: string) => {
                     const matData = materialsProximity.find((m: any) => m.name === item)
@@ -1584,46 +1584,46 @@ export default function WarRoomPage() {
                     const hasPhoto = std?.photo_url && std?.source === 'Jumia CI'
                     const hasVendor = !hasPhoto && std?.vendor_quartier
                     return (
-                      <div key={item} style={{display:'flex',alignItems:'center',gap:'8px',padding:'8px 10px',background:'rgba(201,168,76,0.06)',border:'1px solid rgba(201,168,76,0.2)',borderRadius:'10px'}}>
+                      <div key={item} style={{display:'flex',alignItems:'center',gap:'8px',padding:'8px 10px',background:'rgba(201,168,76,0.06)',border:'1px solid rgba(201,168,76,0.2)',borderRadius:'var(--r-control)'}}>
                         {/* Visuel : photo Jumia ou icône de matériau */}
                         {hasPhoto && std?.source_url ? (
                           <a href={std.source_url} target="_blank" rel="noreferrer" style={{flexShrink:0,display:'block',lineHeight:0}}>
-                            <img src={std.photo_url} alt={item} style={{width:'36px',height:'36px',borderRadius:'6px',objectFit:'cover',background:'#EDE8DE',display:'block'}}
+                            <img src={std.photo_url} alt={item} style={{width:'36px',height:'36px',borderRadius:'var(--r-control)',objectFit:'cover',background: 'var(--ui-canvas)',display:'block'}}
                               onError={e => { (e.target as HTMLImageElement).style.display='none' }} />
                           </a>
                         ) : (
-                          <div style={{width:'36px',height:'36px',borderRadius:'6px',background:'rgba(201,168,76,0.1)',border:'1px solid rgba(201,168,76,0.25)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'18px',flexShrink:0}}>
+                          <div style={{width:'36px',height:'36px',borderRadius:'var(--r-control)',background:'rgba(201,168,76,0.1)',border:'1px solid rgba(201,168,76,0.25)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'18px',flexShrink:0}}>
                             <UiPackage className="ui-glyph" aria-hidden="true" />
                           </div>
                         )}
                         <div style={{flex:1,minWidth:0}}>
-                          <div style={{fontSize:'11px',fontWeight:600,color:'#C9A84C',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{item}</div>
+                          <div style={{fontSize: '12px',fontWeight:600,color: 'var(--wait)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{item}</div>
                           {hasPhoto && std?.source_url && (
                             <a href={std.source_url} target="_blank" rel="noreferrer"
-                              style={{fontSize:'10px',color:'#E85D26',fontWeight:600,textDecoration:'none'}}>
+                              style={{fontSize: '12px',color: 'var(--accent)',fontWeight:600,textDecoration:'none'}}>
                               Jumia CI →
                             </a>
                           )}
                           {hasVendor && std?.km_to_client != null && (
-                            <div style={{fontSize:'10px',color: std.km_to_client <= 3 ? '#2B6B3E' : '#7A7A6E',marginTop:'1px'}}>
+                            <div style={{fontSize: '12px',color: std.km_to_client <= 3 ? '#1f6b3a' : '#6b615a',marginTop:'1px'}}>
                               <UiMapPin className="ui-glyph" aria-hidden="true" /> {std.vendor_quartier} · {std.km_to_client} km du client
                             </div>
                           )}
                           {!hasPhoto && !hasVendor && (
-                            <div style={{fontSize:'10px',color:'#9CA3AF',marginTop:'1px'}}>Photo à venir</div>
+                            <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginTop:'1px'}}>Photo à venir</div>
                           )}
                         </div>
                         {hasVendor && (
-                          <span style={{fontSize:'9px',fontWeight:700,padding:'2px 7px',borderRadius:'20px',flexShrink:0,
-                            background: std.km_to_client <= 3 ? 'rgba(43,107,62,0.1)' : 'rgba(201,168,76,0.1)',
-                            color: std.km_to_client <= 3 ? '#2B6B3E' : '#C9A84C',
-                            border: `1px solid ${std.km_to_client <= 3 ? 'rgba(43,107,62,0.25)' : 'rgba(201,168,76,0.25)'}`,
+                          <span style={{fontSize: '12px',fontWeight:700,padding:'2px 7px',borderRadius:'var(--r-pill)',flexShrink:0,
+                            background: std.km_to_client <= 3 ? 'rgba(31,107,58,0.1)' : 'rgba(201,168,76,0.1)',
+                            color: std.km_to_client <= 3 ? '#1f6b3a' : '#7a5200',
+                            border: `1px solid ${std.km_to_client <= 3 ? 'rgba(31,107,58,0.25)' : 'rgba(201,168,76,0.25)'}`,
                           }}>
                             {std.km_to_client <= 3 ? 'Proche client' : 'Livraison'}
                           </span>
                         )}
                         {hasPhoto && (
-                          <span style={{fontSize:'9px',fontWeight:700,padding:'2px 7px',borderRadius:'20px',flexShrink:0,background:'rgba(232,93,38,0.08)',color:'#E85D26',border:'1px solid rgba(232,93,38,0.2)'}}>
+                          <span style={{fontSize: '12px',fontWeight:700,padding:'2px 7px',borderRadius:'var(--r-pill)',flexShrink:0,background:'rgba(232,93,38,0.08)',color: 'var(--accent)',border:'1px solid rgba(232,93,38,0.2)'}}>
                             Jumia
                           </span>
                         )}
@@ -1636,17 +1636,17 @@ export default function WarRoomPage() {
 
             {/* Économies vs marché */}
             {pricingSuggestion?.below_market && pricingSuggestion.savings_vs_market && pricingSuggestion.savings_vs_market > 0 && (
-              <div style={{background:'rgba(43,107,62,0.06)',border:'1px solid rgba(43,107,62,0.2)',borderRadius:'10px',padding:'8px 12px',marginBottom:'10px',display:'flex',alignItems:'center',gap:'8px'}}>
+              <div style={{background:'rgba(31,107,58,0.06)',border:'1px solid rgba(31,107,58,0.2)',borderRadius:'var(--r-control)',padding:'8px 12px',marginBottom:'10px',display:'flex',alignItems:'center',gap:'8px'}}>
                 <span style={{fontSize:'16px'}}><UiWallet className="ui-glyph" aria-hidden="true" /></span>
-                <div style={{fontSize:'11px',color:'#2B6B3E',fontWeight:600}}>
+                <div style={{fontSize: '12px',color: 'var(--ok)',fontWeight:600}}>
                   Client économise <span style={{fontFamily: 'var(--font-body)'}}>{pricingSuggestion.savings_vs_market.toLocaleString('fr')} FCFA</span> vs marché traditionnel
                 </div>
               </div>
             )}
 
             <div style={{marginBottom:'10px'}}>
-              <label style={{fontSize:'11px',fontWeight:600,color:'var(--ui-muted)',display:'block',marginBottom:'4px'}}>MONTANT CALCULÉ PAR AFRIONE (FCFA)</label>
-              <div style={{background:'var(--ui-canvas)',border:'1.5px solid #E85D26',borderRadius:'10px',padding:'12px 16px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
+              <label style={{fontSize: '12px',fontWeight:600,color:'var(--ui-muted)',display:'block',marginBottom:'4px'}}>Montant calculé par AfriOne (FCFA)</label>
+              <div style={{background:'var(--ui-canvas)',border:'1.5px solid var(--accent)',borderRadius:'var(--r-control)',padding:'12px 16px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
                 <span style={{fontFamily: 'var(--font-body)',fontSize:'22px',fontWeight:700,color:'var(--ui-ink)'}}>
                   {(() => {
                     const matExtra = messages
@@ -1657,16 +1657,16 @@ export default function WarRoomPage() {
                     return ((pricingSuggestion?.estimate ?? 0) + matExtra).toLocaleString('fr')
                   })()} FCFA
                 </span>
-                <span style={{fontSize:'10px',color:'#9CA3AF',fontFamily: 'var(--font-body)'}}> Fixé par AfriOne</span>
+                <span style={{fontSize: '12px',color: 'var(--ui-muted)',fontFamily: 'var(--font-body)'}}> Fixé par AfriOne</span>
               </div>
               {pricingSuggestion && (
-                <div style={{fontSize:'10px',color:'#9CA3AF',marginTop:'4px'}}>
+                <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginTop:'4px'}}>
                   Fourchette : [{pricingSuggestion.interval.low.toLocaleString('fr')} – {pricingSuggestion.interval.high.toLocaleString('fr')}] FCFA · Ajustable via matériaux ou temps
                 </div>
               )}
             </div>
             <div style={{marginBottom:'12px'}}>
-              <label style={{fontSize:'11px',fontWeight:600,color:'var(--ui-muted)',display:'block',marginBottom:'4px'}}>DESCRIPTION DU TRAVAIL</label>
+              <label style={{fontSize: '12px',fontWeight:600,color:'var(--ui-muted)',display:'block',marginBottom:'4px'}}>Description du travail</label>
               <input
                 type="text"
                 value={devisDesc}
@@ -1676,7 +1676,7 @@ export default function WarRoomPage() {
               />
             </div>
             <button onClick={sendDevis} disabled={acting} className="btn-primary afrione-action"
-              style={{width:'100%',padding:'12px',color:'white',border:'none',borderRadius:'12px',fontWeight:700,fontSize:'14px',cursor:'pointer',opacity:acting?0.6:1}}>
+              style={{width:'100%',padding:'12px',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:'pointer',opacity:acting?0.6:1}}>
               {acting ? 'Envoi…' : 'Envoyer le devis →'}
             </button>
           </div>
@@ -1690,7 +1690,7 @@ export default function WarRoomPage() {
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'8px'}}>
               <div style={{display:'flex',alignItems:'center',gap:'7px'}}>
                 <span style={{fontSize:'13px'}}><UiClipboardList className="ui-glyph" aria-hidden="true" /></span>
-                <span style={{fontSize:'10px',fontWeight:700,color:'#E85D26',letterSpacing:'0.1em',fontFamily: 'var(--font-body)'}}>FICHE TECHNIQUE — DIAGNOSTIC CLIENT</span>
+                <span style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',letterSpacing: '0',fontFamily: 'var(--font-body)'}}>Fiche technique — diagnostic client</span>
               </div>
               <button className="afrione-action" onClick={() => setShowDiagPanel(false)} style={{background:'none',border:'none',cursor:'pointer',color:'var(--ui-muted)',padding:'2px',lineHeight:0}}>
                 <X size={14} />
@@ -1698,32 +1698,32 @@ export default function WarRoomPage() {
             </div>
 
             {/* Infos clés */}
-            {diagData.selected_products?.length>0 && <section style={{padding:10,border:'1px solid var(--ui-border)',borderRadius:10,marginBottom:8,fontSize:12}}>
+            {diagData.selected_products?.length>0 && <section style={{padding:10,border:'1px solid var(--ui-border)',borderRadius:'var(--r-control)',marginBottom:8,fontSize:12}}>
               <strong>Produits choisis dans le diagnostic</strong>
               {diagData.selected_products.map((p:any)=><p key={p.id}><a href={p.offer.source_url} target="_blank" rel="noopener noreferrer" style={{textDecoration:'underline'}}>{p.offer.name} — {p.offer.source}</a> · {p.offer.price.toLocaleString('fr-FR')} FCFA / {p.offer.unit} · compatibilité à confirmer</p>)}
             </section>}
             <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'5px',marginBottom:'8px'}}>
-              <div style={{background:'var(--ui-canvas)',borderRadius:'8px',padding:'7px 8px',textAlign:'center'}}>
-                <div style={{fontSize:'11px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'1px'}}>{diagData.category || '—'}</div>
-                <div style={{fontSize:'9px',color:'#9CA3AF',fontFamily: 'var(--font-body)'}}>CATÉGORIE</div>
+              <div style={{background:'var(--ui-canvas)',borderRadius:'var(--r-control)',padding:'7px 8px',textAlign:'center'}}>
+                <div style={{fontSize: '12px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'1px'}}>{diagData.category || '—'}</div>
+                <div style={{fontSize: '12px',color: 'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>Catégorie</div>
               </div>
-              <div style={{background:'var(--ui-canvas)',borderRadius:'8px',padding:'7px 8px',textAlign:'center'}}>
-                <div style={{fontSize:'11px',fontWeight:700,color: diagData.urgency === 'emergency' ? '#ef4444' : diagData.urgency === 'high' ? '#E85D26' : diagData.urgency === 'medium' ? '#C9A84C' : '#2B6B3E',marginBottom:'1px'}}>
+              <div style={{background:'var(--ui-canvas)',borderRadius:'var(--r-control)',padding:'7px 8px',textAlign:'center'}}>
+                <div style={{fontSize: '12px',fontWeight:700,color: diagData.urgency === 'emergency' ? '#b42318' : diagData.urgency === 'high' ? '#cf450d' : diagData.urgency === 'medium' ? '#7a5200' : '#1f6b3a',marginBottom:'1px'}}>
                   {diagData.urgency === 'emergency' ? 'URGENCE' : diagData.urgency === 'high' ? 'Urgent' : diagData.urgency === 'medium' ? 'Normal' : 'Faible'}
                 </div>
-                <div style={{fontSize:'9px',color:'#9CA3AF',fontFamily: 'var(--font-body)'}}>URGENCE</div>
+                <div style={{fontSize: '12px',color: 'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>Urgence</div>
               </div>
-              <div style={{background:'var(--ui-canvas)',borderRadius:'8px',padding:'7px 8px',textAlign:'center'}}>
-                <div style={{fontSize:'10px',fontWeight:700,color:'#C9A84C',fontFamily: 'var(--font-body)',marginBottom:'1px'}}>
+              <div style={{background:'var(--ui-canvas)',borderRadius:'var(--r-control)',padding:'7px 8px',textAlign:'center'}}>
+                <div style={{fontSize: '12px',fontWeight:700,color: 'var(--wait)',fontFamily: 'var(--font-body)',marginBottom:'1px'}}>
                   {diagData.price_min && diagData.price_max ? `${diagData.price_min.toLocaleString()}–${diagData.price_max.toLocaleString()}` : '—'}
                 </div>
-                <div style={{fontSize:'9px',color:'#9CA3AF',fontFamily: 'var(--font-body)'}}>FCFA EST.</div>
+                <div style={{fontSize: '12px',color: 'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>FCFA EST.</div>
               </div>
             </div>
 
             {/* Notes techniques */}
             {diagData.technical_notes && (
-              <div style={{background:'rgba(232,93,38,0.08)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'9px',padding:'9px 11px',marginBottom:'7px'}}>
+              <div style={{background:'rgba(232,93,38,0.08)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'var(--r-control)',padding:'9px 11px',marginBottom:'7px'}}>
                 <p style={{fontSize:'12px',color:'var(--ui-ink)',lineHeight:'1.55',margin:0}}>{diagData.technical_notes}</p>
               </div>
             )}
@@ -1736,11 +1736,11 @@ export default function WarRoomPage() {
                   const std = matData?.tiers?.standard
                   const isJumia = std?.source === 'Jumia CI' && std?.source_url
                   const isPhysical = !isJumia && std?.vendor_quartier
-                  const proxColor = std?.km_to_client <= 3 ? '#2B6B3E' : 'var(--ui-muted)'
-                  const proxBg    = std?.km_to_client <= 3 ? 'rgba(43,107,62,0.15)' : 'rgba(107,114,128,0.08)'
-                  const proxBd    = std?.km_to_client <= 3 ? 'rgba(43,107,62,0.3)' : 'rgba(107,114,128,0.2)'
+                  const proxColor = std?.km_to_client <= 3 ? '#1f6b3a' : 'var(--ui-muted)'
+                  const proxBg    = std?.km_to_client <= 3 ? 'rgba(31,107,58,0.15)' : 'rgba(107,97,90,0.08)'
+                  const proxBd    = std?.km_to_client <= 3 ? 'rgba(31,107,58,0.3)' : 'rgba(107,97,90,0.2)'
                   return (
-                    <div key={item} style={{display:'flex',alignItems:'center',gap:'7px',padding:'6px 8px',background:'var(--ui-canvas)',borderRadius:'8px'}}>
+                    <div key={item} style={{display:'flex',alignItems:'center',gap:'7px',padding:'6px 8px',background:'var(--ui-canvas)',borderRadius:'var(--r-control)'}}>
                       {/* Visuel : photo Jumia ou icône */}
                       {isJumia && std?.photo_url ? (
                         <a href={std.source_url} target="_blank" rel="noreferrer" style={{flexShrink:0,display:'block',lineHeight:0}}>
@@ -1753,20 +1753,20 @@ export default function WarRoomPage() {
                         </div>
                       )}
                       {/* Nom */}
-                      <span style={{fontSize:'10px',fontWeight:600,color:'#C9A84C',flex:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{item}</span>
+                      <span style={{fontSize: '12px',fontWeight:600,color: 'var(--wait)',flex:1,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{item}</span>
                       {/* Tag */}
                       {isJumia && (
-                        <a href={std.source_url} target="_blank" rel="noreferrer" style={{fontSize:'9px',fontWeight:700,color:'#E85D26',textDecoration:'none',background:'rgba(232,93,38,0.1)',padding:'2px 7px',borderRadius:'20px',border:'1px solid rgba(232,93,38,0.25)',flexShrink:0}}>
+                        <a href={std.source_url} target="_blank" rel="noreferrer" style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',textDecoration:'none',background:'rgba(232,93,38,0.1)',padding:'2px 7px',borderRadius:'var(--r-pill)',border:'1px solid rgba(232,93,38,0.25)',flexShrink:0}}>
                           Jumia →
                         </a>
                       )}
                       {isPhysical && (
-                        <span style={{fontSize:'9px',color:proxColor,background:proxBg,padding:'2px 7px',borderRadius:'20px',border:`1px solid ${proxBd}`,flexShrink:0,whiteSpace:'nowrap'}}>
+                        <span style={{fontSize: '12px',color:proxColor,background:proxBg,padding:'2px 7px',borderRadius:'var(--r-pill)',border:`1px solid ${proxBd}`,flexShrink:0,whiteSpace:'nowrap'}}>
                           <UiMapPin className="ui-glyph" aria-hidden="true" /> {std.vendor_quartier}{std.km_to_client != null ? ` · ${std.km_to_client}km` : ''}
                         </span>
                       )}
                       {!isJumia && !isPhysical && (
-                        <span style={{fontSize:'9px',color:'#9CA3AF',flexShrink:0}}>Photo à venir</span>
+                        <span style={{fontSize: '12px',color: 'var(--ui-muted)',flexShrink:0}}>Photo à venir</span>
                       )}
                     </div>
                   )
@@ -1778,7 +1778,7 @@ export default function WarRoomPage() {
             {diagData.photos?.length > 0 && (
               <div style={{display:'grid',gridTemplateColumns:'repeat(5,1fr)',gap:'4px'}}>
                 {diagData.photos.map((url: string, i: number) => (
-                  <a key={i} href={url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:'6px',overflow:'hidden',background:'rgba(255,255,255,0.07)'}}>
+                  <a key={i} href={url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:'var(--r-control)',overflow:'hidden',background:'rgba(255,255,255,0.07)'}}>
                     <img src={url} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}} />
                   </a>
                 ))}
@@ -1786,7 +1786,7 @@ export default function WarRoomPage() {
             )}
 
             {diagData.duration_estimate && (
-              <div style={{marginTop:'6px',fontSize:'10px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>
+              <div style={{marginTop:'6px',fontSize: '12px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>
                  Durée estimée : {diagData.duration_estimate}
               </div>
             )}
@@ -1802,14 +1802,14 @@ export default function WarRoomPage() {
             {allow('cancel_mission') && (
               showCancelConfirm ? (
                 <div style={{marginBottom:'8px',display:'flex',flexDirection:'column',gap:'8px'}}>
-                  <div style={{padding:'12px 14px',background:'rgba(239,68,68,0.06)',border:'1px solid rgba(239,68,68,0.2)',borderRadius:'12px',fontSize:'12.5px',color:'#ef4444',fontWeight:600,textAlign:'center'}}>
+                  <div style={{padding:'12px 14px',background:'rgba(180,35,24,0.06)',border:'1px solid rgba(180,35,24,0.2)',borderRadius:'var(--r-control)',fontSize:'12.5px',color: 'var(--danger)',fontWeight:600,textAlign:'center'}}>
                     Confirmer l’annulation de la mission ?
                   </div>
                   <div style={{display:'flex',gap:'8px'}}>
-                    <button className="afrione-action" onClick={() => setShowCancelConfirm(false)} disabled={cancelling} style={{flex:1,padding:'11px',background:'white',border:'1.5px solid #D8D2C4',borderRadius:'10px',color:'var(--ui-muted)',fontWeight:600,fontSize:'13px',cursor:'pointer'}}>
+                    <button className="afrione-action" onClick={() => setShowCancelConfirm(false)} disabled={cancelling} style={{flex:1,padding:'11px',background:'white',border:'1.5px solid #d5cdc5',borderRadius:'var(--r-control)',color:'var(--ui-muted)',fontWeight:600,fontSize:'13px',cursor:'pointer'}}>
                       Non, continuer
                     </button>
-                    <button className="afrione-action" onClick={cancelMission} disabled={cancelling} style={{flex:1,padding:'11px',background:'#ef4444',color:'white',border:'none',borderRadius:'10px',fontWeight:700,fontSize:'13px',cursor:cancelling?'not-allowed':'pointer',opacity:cancelling?0.6:1}}>
+                    <button className="afrione-action" onClick={cancelMission} disabled={cancelling} style={{flex:1,padding:'11px',background: 'var(--danger)',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'13px',cursor:cancelling?'not-allowed':'pointer',opacity:cancelling?0.6:1}}>
                       {cancelling ? 'Annulation…' : 'Oui, annuler'}
                     </button>
                   </div>
@@ -1839,7 +1839,7 @@ export default function WarRoomPage() {
           )}
           {loading ? (
             <div style={{textAlign:'center',padding:'40px'}}>
-              <div style={{width:'32px',height:'32px',border:'3px solid rgba(232,93,38,0.2)',borderTop:'3px solid #E85D26',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto'}} />
+              <div style={{width:'32px',height:'32px',border:'3px solid rgba(232,93,38,0.2)',borderTop:'3px solid var(--accent)',borderRadius:'50%',animation:'spin 1s linear infinite',margin:'0 auto'}} />
             </div>
           ) : messages.length === 0 && standardDiscussion ? (
             <div className="warroom-thread-empty">
@@ -1851,15 +1851,15 @@ export default function WarRoomPage() {
               {/* Bulle d'accueil AfriOne IA */}
               <div style={{display:'flex',gap:'10px',alignItems:'flex-start'}}>
                 <div style={{
-                  width:'34px',height:'34px',flexShrink:0,borderRadius:'10px',
-                  background:'linear-gradient(135deg,#E85D26,#C9A84C)',
+                  width:'34px',height:'34px',flexShrink:0,borderRadius:'var(--r-control)',
+                  background:'linear-gradient(135deg,#cf450d,#7a5200)',
                   display:'flex',alignItems:'center',justifyContent:'center',fontSize:'16px',
                   boxShadow:'0 2px 8px rgba(232,93,38,0.25)',
                 }}><UiSparkles className="ui-glyph" aria-hidden="true" /></div>
                 <div style={{flex:1}}>
                   <div style={{
-                    background:'white',border:'1.5px solid #D8D2C4',
-                    borderRadius:'16px',borderBottomLeftRadius:'4px',
+                    background:'white',border:'1.5px solid #d5cdc5',
+                    borderRadius:'var(--r-card)',borderBottomLeftRadius:'4px',
                     padding:'14px 16px',boxShadow:'0 2px 10px rgba(0,0,0,0.05)',
                   }}>
                     {/* Salutation + nom */}
@@ -1879,20 +1879,20 @@ export default function WarRoomPage() {
                             </p>
                           )}
                           <div style={{display:'flex',gap:'6px',flexWrap:'wrap'}}>
-                            <span style={{fontSize:'11px',background:'rgba(232,93,38,0.08)',border:'1px solid rgba(232,93,38,0.2)',padding:'2px 9px',borderRadius:'20px',color:'#E85D26',fontWeight:600}}>{diagData.category}</span>
-                            <span style={{fontSize:'11px',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.2)',padding:'2px 9px',borderRadius:'20px',color:'#C9A84C',fontWeight:600}}>
+                            <span style={{fontSize: '12px',background:'rgba(232,93,38,0.08)',border:'1px solid rgba(232,93,38,0.2)',padding:'2px 9px',borderRadius:'var(--r-pill)',color: 'var(--accent)',fontWeight:600}}>{diagData.category}</span>
+                            <span style={{fontSize: '12px',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.2)',padding:'2px 9px',borderRadius:'var(--r-pill)',color: 'var(--wait)',fontWeight:600}}>
                               {diagData.urgency === 'emergency' ? 'Urgence' : diagData.urgency === 'high' ? 'Urgent' : diagData.urgency === 'medium' ? 'Normal' : 'Faible'}
                             </span>
                             {diagData.duration_estimate && (
-                              <span style={{fontSize:'11px',background:'rgba(0,0,0,0.04)',border:'1px solid rgba(0,0,0,0.08)',padding:'2px 9px',borderRadius:'20px',color:'var(--ui-muted)'}}><UiClock3 className="ui-glyph" aria-hidden="true" /> {diagData.duration_estimate}</span>
+                              <span style={{fontSize: '12px',background:'rgba(0,0,0,0.04)',border:'1px solid rgba(0,0,0,0.08)',padding:'2px 9px',borderRadius:'var(--r-pill)',color:'var(--ui-muted)'}}><UiClock3 className="ui-glyph" aria-hidden="true" /> {diagData.duration_estimate}</span>
                             )}
                           </div>
                           {diagData.items_needed?.length > 0 && (
                             <div>
-                              <div style={{fontSize:'10px',fontWeight:700,color:'var(--ui-muted)',letterSpacing:'0.08em',marginBottom:'4px'}}>MATÉRIAUX PROBABLES</div>
+                              <div style={{fontSize: '12px',fontWeight:700,color:'var(--ui-muted)',letterSpacing: '0',marginBottom:'4px'}}>Matériaux probables</div>
                               <div style={{display:'flex',flexWrap:'wrap',gap:'4px'}}>
                                 {diagData.items_needed.map((it: string) => (
-                                  <span key={it} style={{fontSize:'11px',background:'rgba(201,168,76,0.06)',border:'1px solid rgba(201,168,76,0.25)',padding:'2px 8px',borderRadius:'14px',color:'#C9A84C'}}>{it}</span>
+                                  <span key={it} style={{fontSize: '12px',background:'rgba(201,168,76,0.06)',border:'1px solid rgba(201,168,76,0.25)',padding:'2px 8px',borderRadius:'var(--r-card)',color: 'var(--wait)'}}>{it}</span>
                                 ))}
                               </div>
                             </div>
@@ -1906,8 +1906,8 @@ export default function WarRoomPage() {
                           <p style={{fontSize:'13px',color:'var(--ui-ink)',lineHeight:'1.55',margin:0}}>
                             {diagData.ai_summary || `Votre demande de <strong>${diagData.category}</strong> a été transmise à ${artisanName}${artisanMetier ? ` (${artisanMetier})` : ''}.`}
                           </p>
-                          <div style={{padding:'10px 12px',background:'rgba(201,168,76,0.07)',border:'1px solid rgba(201,168,76,0.2)',borderRadius:'10px',fontSize:'12px',color:'var(--ui-muted)',lineHeight:'1.55'}}>
-                            <strong style={{color:'#C9A84C'}}>Prochaine étape :</strong> {artisanName} va analyser votre situation et vous envoyer un devis. Vous pouvez lui envoyer un message dès maintenant.
+                          <div style={{padding:'10px 12px',background:'rgba(201,168,76,0.07)',border:'1px solid rgba(201,168,76,0.2)',borderRadius:'var(--r-control)',fontSize:'12px',color:'var(--ui-muted)',lineHeight:'1.55'}}>
+                            <strong style={{color: 'var(--wait)'}}>Prochaine étape :</strong> {artisanName} va analyser votre situation et vous envoyer un devis. Vous pouvez lui envoyer un message dès maintenant.
                           </div>
                         </div>
                       )
@@ -1919,7 +1919,7 @@ export default function WarRoomPage() {
                       </p>
                     )}
                   </div>
-                  <div style={{fontSize:'10px',color:'#A09A8E',marginTop:'4px',marginLeft:'4px'}}>AfriOne IA · maintenant</div>
+                  <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginTop:'4px',marginLeft:'4px'}}>AfriOne IA · maintenant</div>
                 </div>
               </div>
             </div>
@@ -1936,7 +1936,7 @@ export default function WarRoomPage() {
               const accepted = resp.action === 'approved'
               return (
                 <div key={msg.id} style={{textAlign:'center',padding:'6px 0'}}>
-                  <span style={{fontSize:'12px',color: accepted ? '#2B6B3E' : '#E85D26',background: accepted ? 'rgba(43,107,62,0.08)' : 'rgba(232,93,38,0.08)',padding:'5px 14px',borderRadius:'20px',display:'inline-block',fontWeight:600}}>
+                  <span style={{fontSize:'12px',color: accepted ? '#1f6b3a' : '#cf450d',background: accepted ? 'rgba(31,107,58,0.08)' : 'rgba(232,93,38,0.08)',padding:'5px 14px',borderRadius:'var(--r-pill)',display:'inline-block',fontWeight:600}}>
                     {accepted ? `✓ Matériau accepté : ${resp.name}` : `✗ Matériau refusé : ${resp.name}`}
                   </span>
                 </div>
@@ -1964,19 +1964,19 @@ export default function WarRoomPage() {
               try { proofData = JSON.parse(msg.text) } catch {}
               return (
                 <div key={msg.id} style={{textAlign:'center',padding:'8px 0'}}>
-                  <div style={{display:'inline-block',background:'white',border:'1px solid #D8D2C4',borderRadius:'16px',padding:'14px',maxWidth:'85%',textAlign:'left'}}>
-                    <div style={{fontSize:'11px',fontWeight:700,color:'#2B6B3E',marginBottom:'10px',display:'flex',alignItems:'center',gap:'5px'}}>
+                  <div style={{display:'inline-block',background:'white',border:'1px solid #d5cdc5',borderRadius:'var(--r-card)',padding:'14px',maxWidth:'85%',textAlign:'left'}}>
+                    <div style={{fontSize: '12px',fontWeight:700,color: 'var(--ok)',marginBottom:'10px',display:'flex',alignItems:'center',gap:'5px'}}>
                       <Camera size={12}/> PHOTOS DE CHANTIER
                     </div>
                     <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'6px',marginBottom: proofData.notes ? '10px' : '0'}}>
                       {(proofData.urls || []).map((url: string, i: number) => (
-                        <a key={i} href={url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:'8px',overflow:'hidden',background:'#EDE8DE'}}>
+                        <a key={i} href={url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:'var(--r-control)',overflow:'hidden',background: 'var(--ui-canvas)'}}>
                           <img src={url} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}} />
                         </a>
                       ))}
                     </div>
                     {proofData.notes && <div style={{fontSize:'12px',color:'var(--ui-muted)',fontStyle:'italic'}}>{proofData.notes}</div>}
-                    <div style={{fontSize:'10px',color:'var(--ui-muted)',marginTop:'6px'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+                    <div style={{fontSize: '12px',color:'var(--ui-muted)',marginTop:'6px'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
                   </div>
                 </div>
               )
@@ -1996,11 +1996,11 @@ export default function WarRoomPage() {
               return (
                 <div key={msg.id} style={{display:'flex',justifyContent: isMe ? 'flex-end' : 'flex-start'}}>
                   <div style={{
-                    maxWidth:'85%',border:`2px solid ${isClientProposal ? '#C9A84C' : '#E85D26'}`,borderRadius:'16px',overflow:'hidden',
+                    maxWidth:'85%',border:`2px solid ${isClientProposal ? '#7a5200' : '#cf450d'}`,borderRadius:'var(--r-card)',overflow:'hidden',
                     background:'white',boxShadow:`0 4px 16px ${isClientProposal ? 'rgba(201,168,76,0.1)' : 'rgba(232,93,38,0.1)'}`,
                   }}>
                     <div style={{background: isClientProposal ? 'rgba(201,168,76,0.07)' : 'rgba(232,93,38,0.06)',padding:'12px 16px',borderBottom:`1px solid ${isClientProposal ? 'rgba(201,168,76,0.15)' : 'rgba(232,93,38,0.15)'}`}}>
-                      <div style={{fontSize:'11px',fontWeight:700,color: isClientProposal ? '#C9A84C' : '#E85D26',letterSpacing:'0.05em'}}>
+                      <div style={{fontSize: '12px',fontWeight:700,color: isClientProposal ? '#7a5200' : '#cf450d',letterSpacing: '0'}}>
                         {isClientProposal ? 'CONTRE-PROPOSITION CLIENT' : 'DEVIS ARTISAN'}
                       </div>
                     </div>
@@ -2016,20 +2016,20 @@ export default function WarRoomPage() {
                         isClientProposal ? (
                           /* Artisan répond à une contre-proposition client */
                           <div style={{display:'flex',gap:'8px'}}>
-                            <button className="afrione-action" onClick={() => acceptCounterProposal(devisData.amount)} style={{flex:1,padding:'10px',background:'#2B6B3E',color:'white',border:'none',borderRadius:'10px',fontWeight:700,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
+                            <button className="afrione-action" onClick={() => acceptCounterProposal(devisData.amount)} style={{flex:1,padding:'10px',background: 'var(--ok)',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
                               <CheckCircle size={14}/> Accepter ce tarif
                             </button>
-                            <button className="afrione-action" onClick={refuseDevis} style={{flex:1,padding:'10px',background:'none',color:'var(--ui-muted)',border:'1px solid #D8D2C4',borderRadius:'10px',fontWeight:600,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
+                            <button className="afrione-action" onClick={refuseDevis} style={{flex:1,padding:'10px',background:'none',color:'var(--ui-muted)',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontWeight:600,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
                               <X size={14}/> Contrer
                             </button>
                           </div>
                         ) : (
                           /* Client répond à un devis artisan */
                           <div style={{display:'flex',gap:'8px'}}>
-                            <button className="afrione-action" onClick={() => acceptDevis(devisData.amount)} style={{flex:1,padding:'10px',background:'#2B6B3E',color:'white',border:'none',borderRadius:'10px',fontWeight:700,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
+                            <button className="afrione-action" onClick={() => acceptDevis(devisData.amount)} style={{flex:1,padding:'10px',background: 'var(--ok)',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
                               <CheckCircle size={14}/> Accepter & Payer
                             </button>
-                            <button className="afrione-action" onClick={refuseDevis} style={{flex:1,padding:'10px',background:'none',color:'var(--ui-muted)',border:'1px solid #D8D2C4',borderRadius:'10px',fontWeight:600,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
+                            <button className="afrione-action" onClick={refuseDevis} style={{flex:1,padding:'10px',background:'none',color:'var(--ui-muted)',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontWeight:600,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px'}}>
                               <X size={14}/> Refuser
                             </button>
                           </div>
@@ -2042,7 +2042,7 @@ export default function WarRoomPage() {
                         </div>
                       )}
                     </div>
-                    <div style={{padding:'4px 16px 10px',fontSize:'11px',color:'var(--ui-muted)'}}>
+                    <div style={{padding:'4px 16px 10px',fontSize: '12px',color:'var(--ui-muted)'}}>
                       {new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
                     </div>
                   </div>
@@ -2054,23 +2054,23 @@ export default function WarRoomPage() {
             if (msg.type === 'brief') {
               let brief: any = {}
               try { brief = JSON.parse(msg.text) } catch {}
-              const urgencyColor: Record<string, string> = { low:'#2B6B3E', medium:'#C9A84C', high:'#E85D26', emergency:'#ef4444' }
+              const urgencyColor: Record<string, string> = { low:'#1f6b3a', medium:'#7a5200', high:'#cf450d', emergency:'#b42318' }
               const urgencyIcon: Record<string, string> = { low:'', medium:'', high:'', emergency:'' }
               const urg = brief.urgency || 'medium'
               return (
                 <div key={msg.id} style={{padding:'4px 0'}}>
                   <div style={{
-                    background:'white',border:'1.5px solid #D8D2C4',borderRadius:'20px',
+                    background:'white',border:'1.5px solid #d5cdc5',borderRadius:'var(--r-card)',
                     overflow:'hidden',boxShadow:'0 2px 12px rgba(0,0,0,0.06)',
                     maxWidth:'92%',
                   }}>
                     {/* En-tête fiche */}
                     <div style={{background:'#FFFFFF',padding:'14px 18px',display:'flex',alignItems:'center',gap:'10px'}}>
-                      <div style={{width:'32px',height:'32px',background:'rgba(232,93,38,0.2)',borderRadius:'9px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                      <div style={{width:'32px',height:'32px',background:'rgba(232,93,38,0.2)',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
                         <span style={{fontSize:'16px'}}><UiClipboardList className="ui-glyph" aria-hidden="true" /></span>
                       </div>
                       <div>
-                        <div style={{fontSize:'11px',fontWeight:700,color:'#E85D26',letterSpacing:'0.1em',fontFamily: 'var(--font-body)'}}>FICHE TECHNIQUE</div>
+                        <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',letterSpacing: '0',fontFamily: 'var(--font-body)'}}>Fiche technique</div>
                         <div style={{fontSize:'12px',color:'rgba(255,255,255,0.5)',marginTop:'1px'}}>Diagnostic IA · Transmis automatiquement</div>
                       </div>
                     </div>
@@ -2078,28 +2078,28 @@ export default function WarRoomPage() {
                     <div style={{padding:'16px 18px',display:'flex',flexDirection:'column',gap:'12px'}}>
                       {/* Infos clés */}
                       <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'8px'}}>
-                        <div style={{background:'#F5F0E8',borderRadius:'10px',padding:'10px',textAlign:'center'}}>
-                          <div style={{fontSize:'11px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'2px'}}>{brief.category || '—'}</div>
-                          <div style={{fontSize:'9px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>CATÉGORIE</div>
+                        <div style={{background: 'var(--ui-canvas)',borderRadius:'var(--r-control)',padding:'10px',textAlign:'center'}}>
+                          <div style={{fontSize: '12px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'2px'}}>{brief.category || '—'}</div>
+                          <div style={{fontSize: '12px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>Catégorie</div>
                         </div>
-                        <div style={{background:'#F5F0E8',borderRadius:'10px',padding:'10px',textAlign:'center'}}>
-                          <div style={{fontSize:'11px',fontWeight:700,color:urgencyColor[urg],marginBottom:'2px'}}>{urgencyIcon[urg]} {urg === 'low' ? 'Normal' : urg === 'medium' ? 'Modéré' : urg === 'high' ? 'Urgent' : 'URGENCE'}</div>
-                          <div style={{fontSize:'9px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>URGENCE</div>
+                        <div style={{background: 'var(--ui-canvas)',borderRadius:'var(--r-control)',padding:'10px',textAlign:'center'}}>
+                          <div style={{fontSize: '12px',fontWeight:700,color:urgencyColor[urg],marginBottom:'2px'}}>{urgencyIcon[urg]} {urg === 'low' ? 'Normal' : urg === 'medium' ? 'Modéré' : urg === 'high' ? 'Urgent' : 'URGENCE'}</div>
+                          <div style={{fontSize: '12px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>Urgence</div>
                         </div>
                         {(brief.price_min || brief.price_max) ? (
-                          <div style={{background:'#F5F0E8',borderRadius:'10px',padding:'10px',textAlign:'center'}}>
-                            <div style={{fontSize:'10px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'2px',fontFamily: 'var(--font-body)'}}>
+                          <div style={{background: 'var(--ui-canvas)',borderRadius:'var(--r-control)',padding:'10px',textAlign:'center'}}>
+                            <div style={{fontSize: '12px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'2px',fontFamily: 'var(--font-body)'}}>
                               {(brief.price_min||0).toLocaleString()}–{(brief.price_max||0).toLocaleString()}
                             </div>
-                            <div style={{fontSize:'9px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>FCFA EST.</div>
+                            <div style={{fontSize: '12px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)'}}>FCFA EST.</div>
                           </div>
                         ) : null}
                       </div>
 
                       {/* Notes techniques */}
                       {brief.technical_notes && (
-                        <div style={{background:'rgba(232,93,38,0.04)',border:'1px solid rgba(232,93,38,0.15)',borderRadius:'12px',padding:'12px 14px'}}>
-                          <div style={{fontSize:'9px',fontWeight:700,color:'#E85D26',letterSpacing:'0.1em',marginBottom:'6px',fontFamily: 'var(--font-body)'}}>NOTES POUR L'ARTISAN</div>
+                        <div style={{background:'rgba(232,93,38,0.04)',border:'1px solid rgba(232,93,38,0.15)',borderRadius:'var(--r-control)',padding:'12px 14px'}}>
+                          <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',letterSpacing: '0',marginBottom:'6px',fontFamily: 'var(--font-body)'}}>Notes pour l'artisan</div>
                           <p style={{fontSize:'13px',color:'var(--ui-ink)',lineHeight:'1.5',margin:0}}>{brief.technical_notes}</p>
                         </div>
                       )}
@@ -2107,10 +2107,10 @@ export default function WarRoomPage() {
                       {/* Matériel */}
                       {(brief.items_needed||[]).length > 0 && (
                         <div>
-                          <div style={{fontSize:'9px',fontWeight:700,color:'var(--ui-muted)',letterSpacing:'0.1em',marginBottom:'6px',fontFamily: 'var(--font-body)'}}>MATÉRIEL PROBABLE</div>
+                          <div style={{fontSize: '12px',fontWeight:700,color:'var(--ui-muted)',letterSpacing: '0',marginBottom:'6px',fontFamily: 'var(--font-body)'}}>Matériel probable</div>
                           <div style={{display:'flex',flexWrap:'wrap',gap:'5px'}}>
                             {brief.items_needed.map((item: string) => (
-                              <span key={item} style={{fontSize:'11px',background:'rgba(232,93,38,0.07)',border:'1px solid rgba(232,93,38,0.2)',padding:'3px 10px',borderRadius:'20px',color:'#E85D26',fontWeight:500}}>{item}</span>
+                              <span key={item} style={{fontSize: '12px',background:'rgba(232,93,38,0.07)',border:'1px solid rgba(232,93,38,0.2)',padding:'3px 10px',borderRadius:'var(--r-pill)',color: 'var(--accent)',fontWeight:500}}>{item}</span>
                             ))}
                           </div>
                         </div>
@@ -2119,10 +2119,10 @@ export default function WarRoomPage() {
                       {/* Photos client */}
                       {(brief.photos||[]).length > 0 && (
                         <div>
-                          <div style={{fontSize:'9px',fontWeight:700,color:'var(--ui-muted)',letterSpacing:'0.1em',marginBottom:'6px',fontFamily: 'var(--font-body)'}}> PHOTOS DU CLIENT</div>
+                          <div style={{fontSize: '12px',fontWeight:700,color:'var(--ui-muted)',letterSpacing: '0',marginBottom:'6px',fontFamily: 'var(--font-body)'}}> Photos du client</div>
                           <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'5px'}}>
                             {brief.photos.map((url: string, i: number) => (
-                              <a key={i} href={url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:'8px',overflow:'hidden',background:'#EDE8DE'}}>
+                              <a key={i} href={url} target="_blank" rel="noreferrer" style={{display:'block',aspectRatio:'1',borderRadius:'var(--r-control)',overflow:'hidden',background: 'var(--ui-canvas)'}}>
                                 <img src={url} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}} />
                               </a>
                             ))}
@@ -2130,7 +2130,7 @@ export default function WarRoomPage() {
                         </div>
                       )}
 
-                      <div style={{fontSize:'10px',color:'var(--ui-muted)',textAlign:'right'}}>
+                      <div style={{fontSize: '12px',color:'var(--ui-muted)',textAlign:'right'}}>
                         {new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
                       </div>
                     </div>
@@ -2158,13 +2158,13 @@ export default function WarRoomPage() {
 
               return (
                 <div key={msg.id} style={{display:'flex',justifyContent:isMe?'flex-end':'flex-start'}}>
-                  <div style={{maxWidth:'86%',background:'white',border:'1.5px solid rgba(201,168,76,0.45)',borderRadius:'16px',overflow:'hidden',boxShadow:'0 2px 12px rgba(201,168,76,0.08)'}}>
+                  <div style={{maxWidth:'86%',background:'white',border:'1.5px solid rgba(201,168,76,0.45)',borderRadius:'var(--r-card)',overflow:'hidden',boxShadow:'0 2px 12px rgba(201,168,76,0.08)'}}>
                     {/* Header */}
                     <div style={{background:'rgba(201,168,76,0.08)',padding:'8px 14px',display:'flex',gap:'8px',alignItems:'center',borderBottom:'1px solid rgba(201,168,76,0.12)'}}>
                       <span style={{fontSize:'14px'}}><UiPackage className="ui-glyph" aria-hidden="true" /></span>
-                      <span style={{fontSize:'10px',fontWeight:700,color:'#C9A84C',fontFamily: 'var(--font-body)',letterSpacing:'0.1em'}}>MATÉRIAU NON PRÉVU</span>
+                      <span style={{fontSize: '12px',fontWeight:700,color: 'var(--wait)',fontFamily: 'var(--font-body)',letterSpacing: '0'}}>Matériau non prévu</span>
                       {d.source && (
-                        <span style={{marginLeft:'auto',fontSize:'9px',padding:'2px 7px',borderRadius:'10px',background:'rgba(232,93,38,0.08)',color:'#E85D26',fontWeight:600,border:'1px solid rgba(232,93,38,0.2)'}}>
+                        <span style={{marginLeft:'auto',fontSize: '12px',padding:'2px 7px',borderRadius:'var(--r-control)',background:'rgba(232,93,38,0.08)',color: 'var(--accent)',fontWeight:600,border:'1px solid rgba(232,93,38,0.2)'}}>
                           {d.source}
                         </span>
                       )}
@@ -2173,13 +2173,13 @@ export default function WarRoomPage() {
                     <div style={{padding:'12px 14px',display:'flex',gap:'12px',alignItems:'flex-start'}}>
                       {/* Photo produit */}
                       {d.photo_url ? (
-                        <a href={d.source_url || '#'} target="_blank" rel="noreferrer" style={{flexShrink:0,display:'block',lineHeight:0,borderRadius:'10px',overflow:'hidden',width:'72px',height:'72px',background:'#F5F0E8'}}>
+                        <a href={d.source_url || '#'} target="_blank" rel="noreferrer" style={{flexShrink:0,display:'block',lineHeight:0,borderRadius:'var(--r-control)',overflow:'hidden',width:'72px',height:'72px',background: 'var(--ui-canvas)'}}>
                           <img src={d.photo_url} alt={d.product_name || d.name}
                             style={{width:'72px',height:'72px',objectFit:'cover',display:'block'}}
                             onError={e => { (e.target as HTMLImageElement).parentElement!.style.display='none' }} />
                         </a>
                       ) : (
-                        <div style={{width:'72px',height:'72px',borderRadius:'10px',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.2)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0}}>
+                        <div style={{width:'72px',height:'72px',borderRadius:'var(--r-control)',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.2)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'28px',flexShrink:0}}>
                           <UiPackage className="ui-glyph" aria-hidden="true" />
                         </div>
                       )}
@@ -2192,33 +2192,33 @@ export default function WarRoomPage() {
                         </div>
                         {/* Nom produit Jumia si différent */}
                         {d.product_name && d.product_name !== d.name && (
-                          <div style={{fontSize:'11px',color:'var(--ui-muted)',marginBottom:'4px',fontStyle:'italic',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
+                          <div style={{fontSize: '12px',color:'var(--ui-muted)',marginBottom:'4px',fontStyle:'italic',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>
                             {d.product_name}
                           </div>
                         )}
                         {d.brand && (
-                          <div style={{fontSize:'10px',color:'#A09A8E',marginBottom:'6px'}}>{d.brand}</div>
+                          <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginBottom:'6px'}}>{d.brand}</div>
                         )}
 
                         {/* Prix */}
                         {hasPrice ? (
                           <div style={{display:'flex',flexDirection:'column',gap:'2px'}}>
                             <div style={{display:'flex',alignItems:'baseline',gap:'4px'}}>
-                              <span style={{fontFamily: 'var(--font-body)',fontSize:'20px',fontWeight:700,color:'#C9A84C'}}>
+                              <span style={{fontFamily: 'var(--font-body)',fontSize:'20px',fontWeight:700,color: 'var(--wait)'}}>
                                 ~{localTotal.toLocaleString('fr')}
                               </span>
-                              <span style={{fontSize:'11px',color:'var(--ui-muted)'}}>FCFA</span>
-                              <span style={{fontSize:'10px',color:'#2B6B3E',background:'rgba(43,107,62,0.08)',padding:'1px 6px',borderRadius:'4px',fontWeight:600}}>prix local</span>
+                              <span style={{fontSize: '12px',color:'var(--ui-muted)'}}>FCFA</span>
+                              <span style={{fontSize: '12px',color: 'var(--ok)',background:'rgba(31,107,58,0.08)',padding:'1px 6px',borderRadius:'4px',fontWeight:600}}>prix local</span>
                             </div>
                             {webTotal > 0 && (
-                              <div style={{fontSize:'11px',color:'var(--ui-muted)'}}>
+                              <div style={{fontSize: '12px',color:'var(--ui-muted)'}}>
                                 Jumia : <span style={{fontFamily: 'var(--font-body)',fontWeight:600}}>{webTotal.toLocaleString('fr')}</span> FCFA
-                                {d.qty > 1 && <span style={{color:'#A09A8E'}}> ({d.web_price?.toLocaleString('fr')}/u)</span>}
+                                {d.qty > 1 && <span style={{color: 'var(--ui-muted)'}}> ({d.web_price?.toLocaleString('fr')}/u)</span>}
                               </div>
                             )}
                           </div>
                         ) : (
-                          <div style={{fontSize:'12px',color:'#E85D26',fontWeight:600}}> Prix non trouvé — à discuter</div>
+                          <div style={{fontSize:'12px',color: 'var(--accent)',fontWeight:600}}> Prix non trouvé — à discuter</div>
                         )}
                       </div>
                     </div>
@@ -2226,7 +2226,7 @@ export default function WarRoomPage() {
                     {/* Footer — lien Jumia */}
                     {d.source_url && (
                       <a href={d.source_url} target="_blank" rel="noreferrer"
-                        style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',padding:'8px',borderTop:'1px solid rgba(201,168,76,0.12)',fontSize:'12px',fontWeight:600,color:'#E85D26',textDecoration:'none',background:'rgba(232,93,38,0.03)'}}>
+                        style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',padding:'8px',borderTop:'1px solid rgba(201,168,76,0.12)',fontSize:'12px',fontWeight:600,color: 'var(--accent)',textDecoration:'none',background:'rgba(232,93,38,0.03)'}}>
                         Voir sur {d.source || 'Jumia'} →
                       </a>
                     )}
@@ -2236,15 +2236,15 @@ export default function WarRoomPage() {
                       <div style={{borderTop:'1px solid rgba(201,168,76,0.12)'}}>
                         <div style={{padding:'8px 14px',background:'rgba(232,93,38,0.04)',display:'flex',gap:'8px',alignItems:'flex-start'}}>
                           <span style={{fontSize:'13px',flexShrink:0}}><UiCircle className="ui-glyph" aria-hidden="true" /></span>
-                          <p style={{fontSize:'11px',color:'var(--ui-muted)',margin:0,lineHeight:'1.55'}}>
+                          <p style={{fontSize: '12px',color:'var(--ui-muted)',margin:0,lineHeight:'1.55'}}>
                             Prix estimatif non validé par AfriOne. Acceptez si le tarif vous convient, ou refusez et demandez des précisions à votre artisan.
                           </p>
                         </div>
                         <div style={{display:'flex',gap:'8px',padding:'10px 14px'}}>
-                          <button className="afrione-action" onClick={() => sendMatResponse(msg.id, d.name, 'approved')} style={{flex:1,padding:'9px',background:'#2B6B3E',color:'white',border:'none',borderRadius:'10px',fontWeight:700,fontSize:'12px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
+                          <button className="afrione-action" onClick={() => sendMatResponse(msg.id, d.name, 'approved')} style={{flex:1,padding:'9px',background: 'var(--ok)',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'12px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
                             <CheckCircle size={13}/> Accepter
                           </button>
-                          <button className="afrione-action" onClick={() => { sendMatResponse(msg.id, d.name, 'rejected'); setInput(`Pouvez-vous m'expliquer pourquoi ce matériau (${d.name}) est nécessaire ?`) }} style={{flex:1,padding:'9px',background:'none',color:'#E85D26',border:'1.5px solid rgba(232,93,38,0.4)',borderRadius:'10px',fontWeight:700,fontSize:'12px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
+                          <button className="afrione-action" onClick={() => { sendMatResponse(msg.id, d.name, 'rejected'); setInput(`Pouvez-vous m'expliquer pourquoi ce matériau (${d.name}) est nécessaire ?`) }} style={{flex:1,padding:'9px',background:'none',color: 'var(--accent)',border:'1.5px solid rgba(232,93,38,0.4)',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'12px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
                             <X size={13}/> Négocier
                           </button>
                         </div>
@@ -2254,13 +2254,13 @@ export default function WarRoomPage() {
                     {/* Badge statut — réponse déjà donnée */}
                     {(isApproved || isRejected) && (
                       <div style={{padding:'8px 14px',borderTop:'1px solid rgba(201,168,76,0.12)',display:'flex',alignItems:'center',gap:'6px'}}>
-                        <span style={{fontSize:'11px',fontWeight:700,color: isApproved ? '#2B6B3E' : '#E85D26'}}>
+                        <span style={{fontSize: '12px',fontWeight:700,color: isApproved ? '#1f6b3a' : '#cf450d'}}>
                           {isApproved ? '✓ Accepté par le client' : '✗ Refusé — ne sera pas inclus dans le devis'}
                         </span>
                       </div>
                     )}
 
-                    <div style={{padding:'4px 14px 8px',fontSize:'10px',color:'var(--ui-muted)'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+                    <div style={{padding:'4px 14px 8px',fontSize: '12px',color:'var(--ui-muted)'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
                   </div>
                 </div>
               )
@@ -2273,30 +2273,30 @@ export default function WarRoomPage() {
               const canDiscuss = role === 'client' && !isMe
               return (
                 <div key={msg.id} style={{padding:'6px 0'}}>
-                  <div style={{background:'white',border:'1.5px solid rgba(232,93,38,0.35)',borderRadius:'14px',overflow:'hidden',maxWidth:'90%'}}>
+                  <div style={{background:'white',border:'1.5px solid rgba(232,93,38,0.35)',borderRadius:'var(--r-card)',overflow:'hidden',maxWidth:'90%'}}>
                     <div style={{background:'rgba(232,93,38,0.06)',padding:'8px 14px',borderBottom:'1px solid rgba(232,93,38,0.12)'}}>
-                      <div style={{fontSize:'10px',fontWeight:700,color:'#E85D26',fontFamily: 'var(--font-body)',letterSpacing:'0.1em'}}> TEMPS SUPPLÉMENTAIRE — NON CONFIRMÉ</div>
+                      <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',fontFamily: 'var(--font-body)',letterSpacing: '0'}}> Temps supplémentaire — non confirmé</div>
                     </div>
                     <div style={{padding:'12px 14px'}}>
                       <div style={{fontSize:'15px',color:'var(--ui-ink)',fontWeight:700,marginBottom:'4px'}}>
                         +{d.extra_hours}h de travail
                         <span style={{fontSize:'13px',fontWeight:500,color:'var(--ui-muted)',marginLeft:'8px'}}>
-                          → +<span style={{fontFamily: 'var(--font-body)',fontWeight:700,color:'#E85D26'}}>{(d.labor_impact||0).toLocaleString('fr')} FCFA</span>
+                          → +<span style={{fontFamily: 'var(--font-body)',fontWeight:700,color: 'var(--accent)'}}>{(d.labor_impact||0).toLocaleString('fr')} FCFA</span>
                         </span>
                       </div>
                       {d.reason && <div style={{fontSize:'12px',color:'var(--ui-muted)',marginBottom:'8px',fontStyle:'italic'}}>{d.reason}</div>}
                       {canDiscuss && (
-                        <div style={{marginTop:'8px',padding:'8px 10px',background:'rgba(232,93,38,0.04)',borderRadius:'8px',border:'1px solid rgba(232,93,38,0.12)'}}>
-                          <p style={{fontSize:'11px',color:'var(--ui-muted)',margin:'0 0 8px',lineHeight:'1.55'}}>
+                        <div style={{marginTop:'8px',padding:'8px 10px',background:'rgba(232,93,38,0.04)',borderRadius:'var(--r-control)',border:'1px solid rgba(232,93,38,0.12)'}}>
+                          <p style={{fontSize: '12px',color:'var(--ui-muted)',margin:'0 0 8px',lineHeight:'1.55'}}>
                              Ce supplément n'est pas encore validé par AfriOne. Discutez avec votre artisan avant d'accepter le devis final.
                           </p>
                           <button className="afrione-action" onClick={() => setInput(`Concernant les ${d.extra_hours}h supplémentaires — pouvez-vous préciser ce qui a nécessité ce temps additionnel ?`)}
-                            style={{padding:'7px 12px',background:'none',border:'1px solid rgba(232,93,38,0.4)',borderRadius:'8px',color:'#E85D26',fontWeight:600,fontSize:'11px',cursor:'pointer'}}>
+                            style={{padding:'7px 12px',background:'none',border:'1px solid rgba(232,93,38,0.4)',borderRadius:'var(--r-control)',color: 'var(--accent)',fontWeight:600,fontSize: '12px',cursor:'pointer'}}>
                              Demander une explication
                           </button>
                         </div>
                       )}
-                      <div style={{fontSize:'10px',color:'#A09A8E',marginTop:'8px'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+                      <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginTop:'8px'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
                     </div>
                   </div>
                 </div>
@@ -2310,13 +2310,13 @@ export default function WarRoomPage() {
               const canValidate = msg.sender_role === 'artisan' && allow('answer_quote') && !acting && !messages.some(m => m.sender_role === 'artisan' && ['devis', 'quotation', 'price_proposal'].includes(m.type) && m.created_at > msg.created_at)
               return (
                 <div key={msg.id} style={{padding:'4px 0'}}>
-                  <div style={{background:'white',border:'2px solid var(--ui-border)',borderRadius:'18px',overflow:'hidden',maxWidth:'94%',boxShadow:'0 4px 20px rgba(0,0,0,0.1)'}}>
+                  <div style={{background:'white',border:'2px solid var(--ui-border)',borderRadius:'var(--r-card)',overflow:'hidden',maxWidth:'94%',boxShadow:'0 4px 20px rgba(0,0,0,0.1)'}}>
                     {/* Header */}
                     <div style={{background:'#FFFFFF',padding:'12px 18px',display:'flex',alignItems:'center',gap:'10px'}}>
                       <span style={{fontSize:'18px'}}><UiScale className="ui-glyph" aria-hidden="true" /></span>
                       <div>
-                        <div style={{fontSize:'10px',fontWeight:700,color:'#E85D26',fontFamily: 'var(--font-body)',letterSpacing:'0.1em'}}>PROPOSITION FINALE · VALIDATION REQUISE</div>
-                        <div style={{fontSize:'11px',color:'var(--ui-muted)',marginTop:'1px'}}>Construit depuis diagnostic + ajustements discutés</div>
+                        <div style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',fontFamily: 'var(--font-body)',letterSpacing: '0'}}>Proposition finale · validation requise</div>
+                        <div style={{fontSize: '12px',color:'var(--ui-muted)',marginTop:'1px'}}>Construit depuis diagnostic + ajustements discutés</div>
                       </div>
                     </div>
                     <div style={{padding:'16px 18px',display:'flex',flexDirection:'column',gap:'7px'}}>
@@ -2328,19 +2328,19 @@ export default function WarRoomPage() {
                       {/* Extra materials */}
                       {(d.extra_materials||[]).map((m: any, i: number) => (
                         <div key={`em${i}`} style={{display:'flex',justifyContent:'space-between',fontSize:'12px'}}>
-                          <span style={{color:'#C9A84C'}}><UiPackage className="ui-glyph" aria-hidden="true" /> {m.qty>1?`${m.qty}× `:''}{m.name}</span>
-                          <span style={{fontFamily: 'var(--font-body)',color:'#C9A84C',fontWeight:600}}>+{(m.total||0).toLocaleString('fr')} F</span>
+                          <span style={{color: 'var(--wait)'}}><UiPackage className="ui-glyph" aria-hidden="true" /> {m.qty>1?`${m.qty}× `:''}{m.name}</span>
+                          <span style={{fontFamily: 'var(--font-body)',color: 'var(--wait)',fontWeight:600}}>+{(m.total||0).toLocaleString('fr')} F</span>
                         </div>
                       ))}
                       {/* Time adjustments */}
                       {(d.time_adjustments||[]).map((t: any, i: number) => (
                         <div key={`ta${i}`} style={{display:'flex',justifyContent:'space-between',fontSize:'12px'}}>
-                          <span style={{color:'#E85D26'}}> Temps +{t.extra_hours}h</span>
-                          <span style={{fontFamily: 'var(--font-body)',color:'#E85D26',fontWeight:600}}>+{(t.labor_impact||0).toLocaleString('fr')} F</span>
+                          <span style={{color: 'var(--accent)'}}> Temps +{t.extra_hours}h</span>
+                          <span style={{fontFamily: 'var(--font-body)',color: 'var(--accent)',fontWeight:600}}>+{(t.labor_impact||0).toLocaleString('fr')} F</span>
                         </div>
                       ))}
                       {/* Divider + Total */}
-                      <div style={{borderTop:'1.5px solid #D8D2C4',paddingTop:'12px',marginTop:'4px',display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
+                      <div style={{borderTop:'1.5px solid #d5cdc5',paddingTop:'12px',marginTop:'4px',display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
                         <span style={{fontWeight:700,fontSize:'15px',color:'var(--ui-ink)'}}>Total</span>
                         <div style={{textAlign:'right'}}>
                           <span style={{fontFamily: 'var(--font-body)',fontSize:'26px',fontWeight:700,color:'var(--ui-ink)'}}>{(d.total||0).toLocaleString('fr')}</span>
@@ -2350,10 +2350,10 @@ export default function WarRoomPage() {
                       {/* Action */}
                       {canValidate ? (
                         <div style={{marginTop:'4px',display:'flex',gap:'8px'}}>
-                          <button className="afrione-action" onClick={() => acceptDevis(d.total)} style={{flex:1,padding:'12px',background:'#2B6B3E',color:'white',border:'none',borderRadius:'12px',fontWeight:700,fontSize:'14px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'7px'}}>
+                          <button className="afrione-action" onClick={() => acceptDevis(d.total)} style={{flex:1,padding:'12px',background: 'var(--ok)',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'7px'}}>
                             <CheckCircle size={15}/> Je valide & Paye
                           </button>
-                          <button className="afrione-action" onClick={refuseDevis} style={{padding:'12px 14px',background:'none',color:'var(--ui-muted)',border:'1px solid #D8D2C4',borderRadius:'12px',fontWeight:600,fontSize:'13px',cursor:'pointer'}}>
+                          <button className="afrione-action" onClick={refuseDevis} style={{padding:'12px 14px',background:'none',color:'var(--ui-muted)',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontWeight:600,fontSize:'13px',cursor:'pointer'}}>
                             <X size={14}/>
                           </button>
                         </div>
@@ -2363,7 +2363,7 @@ export default function WarRoomPage() {
                         </div>
                       ) : null}
                     </div>
-                    <div style={{padding:'0 18px 10px',fontSize:'10px',color:'var(--ui-muted)'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+                    <div style={{padding:'0 18px 10px',fontSize: '12px',color:'var(--ui-muted)'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
                   </div>
                 </div>
               )
@@ -2378,40 +2378,40 @@ export default function WarRoomPage() {
               const laborFixed: number = upd.labor_fixed ?? 0
               return (
                 <div key={msg.id} style={{padding:'4px 0'}}>
-                  <div style={{background:'white',border:'2px solid #2B6B3E',borderRadius:'16px',overflow:'hidden',maxWidth:'92%',boxShadow:'0 2px 10px rgba(43,107,62,0.08)'}}>
-                    <div style={{background:'rgba(43,107,62,0.07)',padding:'10px 16px',borderBottom:'1px solid rgba(43,107,62,0.12)',display:'flex',alignItems:'center',gap:'8px'}}>
+                  <div style={{background:'white',border:'2px solid var(--ok)',borderRadius:'var(--r-card)',overflow:'hidden',maxWidth:'92%',boxShadow:'0 2px 10px rgba(31,107,58,0.08)'}}>
+                    <div style={{background:'rgba(31,107,58,0.07)',padding:'10px 16px',borderBottom:'1px solid rgba(31,107,58,0.12)',display:'flex',alignItems:'center',gap:'8px'}}>
                       <span style={{fontSize:'14px'}}><UiReceiptText className="ui-glyph" aria-hidden="true" /></span>
                       <div>
-                        <div style={{fontSize:'10px',fontWeight:700,color:'#2B6B3E',letterSpacing:'0.1em',fontFamily: 'var(--font-body)'}}>MATÉRIAUX ACHETÉS — ARTISAN</div>
-                        <div style={{fontSize:'11px',color:'var(--ui-muted)',marginTop:'1px'}}>Main d'œuvre fixée · seuls les matériaux sont justifiés ici</div>
+                        <div style={{fontSize: '12px',fontWeight:700,color: 'var(--ok)',letterSpacing: '0',fontFamily: 'var(--font-body)'}}>Matériaux achetés — artisan</div>
+                        <div style={{fontSize: '12px',color:'var(--ui-muted)',marginTop:'1px'}}>Main d'œuvre fixée · seuls les matériaux sont justifiés ici</div>
                       </div>
                     </div>
                     <div style={{padding:'12px 16px',display:'flex',flexDirection:'column',gap:'8px'}}>
                       {upd.diag_change_note && (
-                        <div style={{background:'rgba(232,93,38,0.06)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'10px',padding:'8px 12px',fontSize:'12px',color:'var(--ui-ink)',lineHeight:'1.5'}}>
-                          <span style={{fontWeight:700,color:'#E85D26'}}> Diagnostic modifié : </span>{upd.diag_change_note}
+                        <div style={{background:'rgba(232,93,38,0.06)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'var(--r-control)',padding:'8px 12px',fontSize:'12px',color:'var(--ui-ink)',lineHeight:'1.5'}}>
+                          <span style={{fontWeight:700,color: 'var(--accent)'}}> Diagnostic modifié : </span>{upd.diag_change_note}
                         </div>
                       )}
                       {/* Main d'œuvre fixe */}
                       {laborFixed > 0 && (
-                        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'6px 10px',background:'rgba(201,168,76,0.07)',borderRadius:'8px'}}>
+                        <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'6px 10px',background:'rgba(201,168,76,0.07)',borderRadius:'var(--r-control)'}}>
                           <span style={{fontSize:'12px',color:'var(--ui-muted)'}}> Main d'œuvre (fixe)</span>
-                          <span style={{fontFamily: 'var(--font-body)',fontSize:'13px',fontWeight:700,color:'#C9A84C'}}>{laborFixed.toLocaleString('fr')} F</span>
+                          <span style={{fontFamily: 'var(--font-body)',fontSize:'13px',fontWeight:700,color: 'var(--wait)'}}>{laborFixed.toLocaleString('fr')} F</span>
                         </div>
                       )}
                       {/* Matériaux */}
                       {mats.map((m: any, i: number) => (
-                        <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'5px 10px',background:'rgba(0,0,0,0.02)',borderRadius:'8px'}}>
+                        <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'5px 10px',background:'rgba(0,0,0,0.02)',borderRadius:'var(--r-control)'}}>
                           <span style={{fontSize:'12px',color:'var(--ui-ink)',flex:1}}>{m.qty > 1 ? `${m.qty}× ` : ''}{m.name}</span>
                           <span style={{fontFamily: 'var(--font-body)',fontSize:'12px',color:'var(--ui-ink)',fontWeight:600,flexShrink:0}}>{(m.qty * m.prix_unitaire).toLocaleString('fr')} F</span>
                         </div>
                       ))}
                       {/* Total */}
-                      <div style={{borderTop:'1px solid #D8D2C4',paddingTop:'8px',display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
+                      <div style={{borderTop:'1px solid #d5cdc5',paddingTop:'8px',display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
                         <span style={{fontWeight:700,fontSize:'13px',color:'var(--ui-ink)'}}>Total</span>
                         <span style={{fontFamily: 'var(--font-body)',fontSize:'20px',fontWeight:700,color:'var(--ui-ink)'}}>{(upd.total ?? matTotal + laborFixed).toLocaleString('fr')} <span style={{fontSize:'12px',color:'var(--ui-muted)',fontFamily:'inherit'}}>FCFA</span></span>
                       </div>
-                      <div style={{fontSize:'10px',color:'var(--ui-muted)'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+                      <div style={{fontSize: '12px',color:'var(--ui-muted)'}}>{new Date(msg.created_at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
                     </div>
                   </div>
                 </div>
@@ -2434,7 +2434,7 @@ export default function WarRoomPage() {
 
       {/* ─── DRAWER MISE À JOUR MATÉRIAUX (artisan, en_cours) ──────────── */}
       {showMatUpdate && allow('declare_materials') && (
-        <div style={{background:'white',borderTop:'2px solid #2B6B3E',padding:'16px',flexShrink:0,maxHeight:'70vh',overflowY:'auto'}}>
+        <div style={{background:'white',borderTop:'2px solid var(--ok)',padding:'16px',flexShrink:0,maxHeight:'70vh',overflowY:'auto'}}>
           <div style={{maxWidth:'672px',margin:'0 auto'}}>
             <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'12px'}}>
               <span style={{fontWeight:700,fontSize:'15px',color:'var(--ui-ink)'}}> Matériaux achetés</span>
@@ -2442,23 +2442,23 @@ export default function WarRoomPage() {
             </div>
 
             {/* Info règle : MO fixe */}
-            <div style={{background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.3)',borderRadius:'10px',padding:'10px 12px',marginBottom:'12px',fontSize:'12px',color:'var(--ui-muted)',lineHeight:'1.6'}}>
-              <strong style={{color:'#C9A84C'}}>Règle AfriOne :</strong> La main d'œuvre ({pricingSuggestion ? `${pricingSuggestion.decomp.labor.toLocaleString('fr')} FCFA` : 'calculée au diagnostic'}) est <strong>fixe et non négociable</strong>. Vous ne justifiez ici que les matériaux réellement achetés.
+            <div style={{background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.3)',borderRadius:'var(--r-control)',padding:'10px 12px',marginBottom:'12px',fontSize:'12px',color:'var(--ui-muted)',lineHeight:'1.6'}}>
+              <strong style={{color: 'var(--wait)'}}>Règle AfriOne :</strong> La main d'œuvre ({pricingSuggestion ? `${pricingSuggestion.decomp.labor.toLocaleString('fr')} FCFA` : 'calculée au diagnostic'}) est <strong>fixe et non négociable</strong>. Vous ne justifiez ici que les matériaux réellement achetés.
             </div>
 
             {/* Diagnostic changé ? */}
             <div style={{marginBottom:'12px'}}>
-              <label style={{fontSize:'11px',fontWeight:600,color:'var(--ui-muted)',display:'block',marginBottom:'4px',textTransform:'uppercase',letterSpacing:'0.05em'}}>Diagnostic modifié ? (optionnel)</label>
+              <label style={{fontSize: '12px',fontWeight:600,color:'var(--ui-muted)',display:'block',marginBottom:'4px',textTransform: 'none',letterSpacing: '0'}}>Diagnostic modifié ? (optionnel)</label>
               <input className="afrione-field" value={diagChangeNote} onChange={e => setDiagChangeNote(e.target.value)}
                 placeholder="ex: J'ai découvert une fuite supplémentaire sous l'évier"
-                style={{width:'100%',padding:'9px 12px',border:'1px solid #D8D2C4',borderRadius:'10px',fontSize:'13px',outline:'none',boxSizing:'border-box' as const,color:'var(--ui-ink)'}} />
+                style={{width:'100%',padding:'9px 12px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'13px',outline:'none',boxSizing:'border-box' as const,color:'var(--ui-ink)'}} />
             </div>
 
             {/* Liste matériaux ajoutés */}
             {purchasedMats.length > 0 && (
               <div style={{marginBottom:'12px',display:'flex',flexDirection:'column',gap:'6px'}}>
                 {purchasedMats.map((m, i) => (
-                  <div key={i} style={{display:'flex',alignItems:'center',gap:'8px',padding:'7px 10px',background:'rgba(43,107,62,0.05)',border:'1px solid rgba(43,107,62,0.2)',borderRadius:'8px'}}>
+                  <div key={i} style={{display:'flex',alignItems:'center',gap:'8px',padding:'7px 10px',background:'rgba(31,107,58,0.05)',border:'1px solid rgba(31,107,58,0.2)',borderRadius:'var(--r-control)'}}>
                     <div style={{flex:1,fontSize:'13px',color:'var(--ui-ink)'}}>{m.qty > 1 ? `${m.qty}× ` : ''}{m.name}</div>
                     <div style={{fontFamily: 'var(--font-body)',fontSize:'13px',fontWeight:600,color:'var(--ui-ink)',flexShrink:0}}>{(m.qty*m.prix_unitaire).toLocaleString('fr')} F</div>
                     <button className="afrione-action" onClick={() => setPurchasedMats(ms => ms.filter((_,j) => j !== i))} style={{background:'none',border:'none',cursor:'pointer',color:'var(--ui-muted)',padding:'0',lineHeight:0,flexShrink:0}}>
@@ -2470,25 +2470,25 @@ export default function WarRoomPage() {
             )}
 
             {/* Formulaire ajout article */}
-            <div style={{background:'rgba(0,0,0,0.02)',border:'1px dashed #D8D2C4',borderRadius:'10px',padding:'10px',marginBottom:'12px'}}>
-              <div style={{fontSize:'11px',fontWeight:600,color:'var(--ui-muted)',marginBottom:'8px',textTransform:'uppercase',letterSpacing:'0.05em'}}>Ajouter un article</div>
+            <div style={{background:'rgba(0,0,0,0.02)',border:'1px dashed #d5cdc5',borderRadius:'var(--r-control)',padding:'10px',marginBottom:'12px'}}>
+              <div style={{fontSize: '12px',fontWeight:600,color:'var(--ui-muted)',marginBottom:'8px',textTransform: 'none',letterSpacing: '0'}}>Ajouter un article</div>
               <div style={{display:'grid',gridTemplateColumns:'2fr 1fr 1fr',gap:'8px',marginBottom:'8px'}}>
                 <input className="afrione-field" value={newMatName} onChange={e => setNewMatName(e.target.value)} placeholder="Nom du matériau"
-                  style={{padding:'8px 10px',border:'1px solid #D8D2C4',borderRadius:'8px',fontSize:'13px',outline:'none',color:'var(--ui-ink)'}} />
+                  style={{padding:'8px 10px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'13px',outline:'none',color:'var(--ui-ink)'}} />
                 <input className="afrione-field" type="number" value={newMatQty} onChange={e => setNewMatQty(e.target.value)} placeholder="Qté"
-                  style={{padding:'8px 10px',border:'1px solid #D8D2C4',borderRadius:'8px',fontSize:'13px',outline:'none',color:'var(--ui-ink)'}} />
+                  style={{padding:'8px 10px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'13px',outline:'none',color:'var(--ui-ink)'}} />
                 <input className="afrione-field" type="number" value={newMatPrix} onChange={e => setNewMatPrix(e.target.value)} placeholder="Prix/u FCFA"
-                  style={{padding:'8px 10px',border:'1px solid #D8D2C4',borderRadius:'8px',fontSize:'13px',outline:'none',color:'var(--ui-ink)'}} />
+                  style={{padding:'8px 10px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'13px',outline:'none',color:'var(--ui-ink)'}} />
               </div>
               <button className="afrione-action" onClick={addPurchasedMat} disabled={!newMatName.trim() || !newMatPrix}
-                style={{width:'100%',padding:'8px',background:'transparent',border:'1px dashed rgba(43,107,62,0.5)',borderRadius:'8px',color:'#2B6B3E',fontWeight:600,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',opacity:!newMatName.trim()||!newMatPrix?0.4:1}}>
+                style={{width:'100%',padding:'8px',background:'transparent',border:'1px dashed rgba(31,107,58,0.5)',borderRadius:'var(--r-control)',color: 'var(--ok)',fontWeight:600,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',opacity:!newMatName.trim()||!newMatPrix?0.4:1}}>
                 <Plus size={13}/> Ajouter
               </button>
             </div>
 
             {/* Total récapitulatif */}
             {purchasedMats.length > 0 && (
-              <div style={{background:'#F5F0E8',borderRadius:'10px',padding:'10px 14px',marginBottom:'12px',display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
+              <div style={{background: 'var(--ui-canvas)',borderRadius:'var(--r-control)',padding:'10px 14px',marginBottom:'12px',display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
                 <span style={{fontSize:'12px',color:'var(--ui-muted)'}}>Total matériaux + MO</span>
                 <span style={{fontFamily: 'var(--font-body)',fontSize:'18px',fontWeight:700,color:'var(--ui-ink)'}}>
                   {((pricingSuggestion?.decomp.labor ?? 0) + purchasedMats.reduce((s,m) => s+m.qty*m.prix_unitaire,0)).toLocaleString('fr')} F
@@ -2497,7 +2497,7 @@ export default function WarRoomPage() {
             )}
 
             <button className="afrione-action" onClick={sendMatUpdate} disabled={sendingMatUpdate || !purchasedMats.length}
-              style={{width:'100%',padding:'12px',background:purchasedMats.length?'#2B6B3E':'#D8D2C4',color:'white',border:'none',borderRadius:'12px',fontWeight:700,fontSize:'14px',cursor:purchasedMats.length?'pointer':'default',opacity:sendingMatUpdate?0.6:1}}>
+              style={{width:'100%',padding:'12px',background:purchasedMats.length?'#1f6b3a':'#d5cdc5',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:purchasedMats.length?'pointer':'default',opacity:sendingMatUpdate?0.6:1}}>
               {sendingMatUpdate ? 'Envoi…' : 'Envoyer au client →'}
             </button>
           </div>
@@ -2515,7 +2515,7 @@ export default function WarRoomPage() {
                 {/* Matériau non prévu */}
                 <button className="afrione-action" onClick={() => { setShowMatSuggest(true); setShowTimeAdj(false); loadPricingSuggestion() }} style={{
                   flex:1,minWidth:'130px',padding:'9px 10px',background:'rgba(201,168,76,0.08)',
-                  border:'1px dashed #C9A84C',borderRadius:'10px',color:'#C9A84C',
+                  border:'1px dashed var(--wait)',borderRadius:'var(--r-control)',color: 'var(--wait)',
                   fontWeight:600,fontSize:'12px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',
                 }}>
                    Matériau non prévu
@@ -2523,7 +2523,7 @@ export default function WarRoomPage() {
                 {/* Requalifier le temps */}
                 <button className="afrione-action" onClick={() => { setShowTimeAdj(true); setShowMatSuggest(false); loadPricingSuggestion() }} style={{
                   flex:1,minWidth:'130px',padding:'9px 10px',background:'rgba(232,93,38,0.06)',
-                  border:'1px dashed rgba(232,93,38,0.6)',borderRadius:'10px',color:'#E85D26',
+                  border:'1px dashed rgba(232,93,38,0.6)',borderRadius:'var(--r-control)',color: 'var(--accent)',
                   fontWeight:600,fontSize:'12px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',
                 }}>
                    +Temps
@@ -2531,7 +2531,7 @@ export default function WarRoomPage() {
                 {/* Proposition finale (si des ajustements existent) ou devis simple */}
                 {messages.some(m => m.type === 'material_suggest' || m.type === 'time_adjust') ? (
                   <button onClick={openFinalProposal} disabled={acting} className="btn-primary afrione-action" style={{
-                    width:'100%',marginTop:'4px',padding:'11px',color:'white',border:'none',borderRadius:'10px',
+                    width:'100%',marginTop:'4px',padding:'11px',color:'white',border:'none',borderRadius:'var(--r-control)',
                     fontWeight:700,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px',
                     opacity: acting ? 0.6 : 1,
                   }}>
@@ -2540,7 +2540,7 @@ export default function WarRoomPage() {
                 ) : (
                   <button className="afrione-action" onClick={openDevis} style={{
                     width:'100%',marginTop:'4px',padding:'10px',background:'rgba(232,93,38,0.08)',
-                    border:'1px dashed #E85D26',borderRadius:'10px',color:'#E85D26',
+                    border:'1px dashed var(--accent)',borderRadius:'var(--r-control)',color: 'var(--accent)',
                     fontWeight:600,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px',
                   }}>
                      Proposer un devis
@@ -2553,8 +2553,8 @@ export default function WarRoomPage() {
             {allow('declare_materials') && !showMatUpdate && (
               <div style={{marginBottom:'8px'}}>
                 <button className="afrione-action" onClick={() => { setShowMatUpdate(true); loadPricingSuggestion() }} style={{
-                  width:'100%',padding:'10px',background:'rgba(43,107,62,0.08)',
-                  border:'1px dashed #2B6B3E',borderRadius:'10px',color:'#2B6B3E',
+                  width:'100%',padding:'10px',background:'rgba(31,107,58,0.08)',
+                  border:'1px dashed var(--ok)',borderRadius:'var(--r-control)',color: 'var(--ok)',
                   fontWeight:600,fontSize:'13px',cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'6px',
                 }}>
                    Déclarer les matériaux achetés
@@ -2564,9 +2564,9 @@ export default function WarRoomPage() {
 
             {/* Confirmation proposition finale — artisan review + total modifiable */}
             {showProposalConfirm && proposalDraft && allow('send_final_proposal') && (
-              <div style={{marginBottom:'8px',background:'white',border:'2px solid var(--ui-border)',borderRadius:'16px',overflow:'hidden'}}>
+              <div style={{marginBottom:'8px',background:'white',border:'2px solid var(--ui-border)',borderRadius:'var(--r-card)',overflow:'hidden'}}>
                 <div style={{background:'#FFFFFF',padding:'10px 14px',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-                  <span style={{fontSize:'10px',fontWeight:700,color:'#E85D26',fontFamily: 'var(--font-body)',letterSpacing:'0.1em'}}> CONFIRMATION PROPOSITION</span>
+                  <span style={{fontSize: '12px',fontWeight:700,color: 'var(--accent)',fontFamily: 'var(--font-body)',letterSpacing: '0'}}> Confirmation proposition</span>
                   <button className="afrione-action" onClick={() => setShowProposalConfirm(false)} style={{background:'none',border:'none',color:'var(--ui-muted)',cursor:'pointer',padding:'2px'}}>
                     <X size={14}/>
                   </button>
@@ -2577,18 +2577,18 @@ export default function WarRoomPage() {
                     <span style={{fontFamily: 'var(--font-body)',fontWeight:600,color:'var(--ui-ink)'}}>{(proposalDraft.baseEstimate||0).toLocaleString('fr')} F</span>
                   </div>
                   {(proposalDraft.matSuggests||[]).map((m: any, i: number) => (
-                    <div key={i} style={{display:'flex',justifyContent:'space-between',fontSize:'12px',color:'#C9A84C'}}>
+                    <div key={i} style={{display:'flex',justifyContent:'space-between',fontSize:'12px',color: 'var(--wait)'}}>
                       <span><UiPackage className="ui-glyph" aria-hidden="true" /> {m.qty>1?`${m.qty}× `:''}{m.name}</span>
                       <span style={{fontFamily: 'var(--font-body)',fontWeight:600}}>+{(m.total||0).toLocaleString('fr')} F</span>
                     </div>
                   ))}
                   {(proposalDraft.timeAdjs||[]).map((t: any, i: number) => (
-                    <div key={i} style={{display:'flex',justifyContent:'space-between',fontSize:'12px',color:'#E85D26'}}>
+                    <div key={i} style={{display:'flex',justifyContent:'space-between',fontSize:'12px',color: 'var(--accent)'}}>
                       <span> +{t.extra_hours}h</span>
                       <span style={{fontFamily: 'var(--font-body)',fontWeight:600}}>+{(t.labor_impact||0).toLocaleString('fr')} F</span>
                     </div>
                   ))}
-                  <div style={{borderTop:'1px solid #D8D2C4',paddingTop:'10px',marginTop:'2px',display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
+                  <div style={{borderTop:'1px solid #d5cdc5',paddingTop:'10px',marginTop:'2px',display:'flex',justifyContent:'space-between',alignItems:'baseline'}}>
                     <span style={{fontWeight:700,fontSize:'14px',color:'var(--ui-ink)'}}>Total</span>
                     <div>
                       <span style={{fontFamily: 'var(--font-body)',fontSize:'24px',fontWeight:700,color:'var(--ui-ink)'}}>{parseInt(proposalTotal||'0').toLocaleString('fr')}</span>
@@ -2597,7 +2597,7 @@ export default function WarRoomPage() {
                   </div>
                   <button onClick={sendFinalProposal} disabled={acting} className="btn-primary afrione-action" style={{
                     marginTop:'4px',padding:'12px',color:'white',border:'none',
-                    borderRadius:'10px',fontWeight:700,fontSize:'14px',cursor:'pointer',
+                    borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:'pointer',
                     display:'flex',alignItems:'center',justifyContent:'center',gap:'6px',opacity:acting?0.6:1,
                   }}>
                     <CheckCircle size={15}/> Envoyer la proposition
@@ -2617,7 +2617,7 @@ export default function WarRoomPage() {
               <div style={{marginBottom:'8px'}}>
                 <button onClick={() => { setSchedMode(null); setShowScheduling(true) }} className="btn-primary afrione-action" style={{
                   width:'100%',padding:'12px',color:'white',
-                  border:'none',borderRadius:'12px',fontWeight:700,fontSize:'14px',cursor:'pointer',
+                  border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:'pointer',
                   display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',
                 }}>
                    Choisir le moment de l'intervention →
@@ -2627,10 +2627,10 @@ export default function WarRoomPage() {
 
             {/* Artisan : le client n'a pas encore fixé la date (payment) */}
             {isArtisan && status === 'payment' && (
-              <div style={{marginBottom:'8px',padding:'12px 14px',background:'rgba(43,107,62,0.06)',border:'1px solid rgba(43,107,62,0.25)',borderRadius:'12px',display:'flex',alignItems:'center',gap:'10px'}}>
+              <div style={{marginBottom:'8px',padding:'12px 14px',background:'rgba(31,107,58,0.06)',border:'1px solid rgba(31,107,58,0.25)',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',gap:'10px'}}>
                 <span style={{fontSize:'20px'}}><UiWallet className="ui-glyph" aria-hidden="true" /></span>
                 <div style={{flex:1}}>
-                  <div style={{fontWeight:700,fontSize:'13px',color:'#2B6B3E'}}>Paiement reçu en escrow</div>
+                  <div style={{fontWeight:700,fontSize:'13px',color: 'var(--ok)'}}>Paiement reçu en escrow</div>
                   <div style={{fontSize:'12px',color:'var(--ui-muted)',marginTop:'2px'}}>Le client choisit le moment de l'intervention.</div>
                 </div>
               </div>
@@ -2638,7 +2638,7 @@ export default function WarRoomPage() {
 
             {/* Les deux : bandeau date programmée (scheduled) */}
             {status === 'scheduled' && (
-              <div style={{marginBottom:'8px',padding:'12px 14px',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.35)',borderRadius:'12px',display:'flex',alignItems:'center',gap:'10px'}}>
+              <div style={{marginBottom:'8px',padding:'12px 14px',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.35)',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',gap:'10px'}}>
                 <span style={{fontSize:'20px'}}><UiCalendarDays className="ui-glyph" aria-hidden="true" /></span>
                 <div style={{flex:1}}>
                   <div style={{fontWeight:700,fontSize:'13px',color:'var(--ui-ink)'}}>Intervention programmée</div>
@@ -2664,7 +2664,7 @@ export default function WarRoomPage() {
                   router.push(`/suivi/${missionId}`)
                 }} disabled={acting} className="btn-primary afrione-action" style={{
                   width:'100%',padding:'12px',color:'white',
-                  border:'none',borderRadius:'12px',fontWeight:700,fontSize:'14px',cursor:'pointer',
+                  border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',cursor:'pointer',
                   display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',
                   opacity: acting ? 0.6 : 1,
                 }}>
@@ -2679,7 +2679,7 @@ export default function WarRoomPage() {
                 <Link href={`/suivi/${missionId}`} className="btn-primary" style={{
                   display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',
                   width:'100%',padding:'12px',color:'white',
-                  borderRadius:'12px',fontWeight:700,fontSize:'14px',textDecoration:'none',
+                  borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',textDecoration:'none',
                 }}>
                    Voir le suivi en direct →
                 </Link>
@@ -2688,31 +2688,31 @@ export default function WarRoomPage() {
 
             {/* Contre-proposition client (après refus devis) */}
             {showCounterProposal && (allow('counter_offer') || allow('answer_counter_offer')) && (
-              <div style={{marginBottom:'10px',background:'white',border:'2px solid #E85D26',borderRadius:'14px',overflow:'hidden'}}>
+              <div style={{marginBottom:'10px',background:'white',border:'2px solid var(--accent)',borderRadius:'var(--r-card)',overflow:'hidden'}}>
                 <div style={{background:'rgba(232,93,38,0.06)',padding:'10px 14px',borderBottom:'1px solid rgba(232,93,38,0.15)',display:'flex',alignItems:'center',justifyContent:'space-between'}}>
-                  <span style={{fontWeight:700,fontSize:'13px',color:'#E85D26'}}> Refuser le devis</span>
+                  <span style={{fontWeight:700,fontSize:'13px',color: 'var(--accent)'}}> Refuser le devis</span>
                   <button className="afrione-action" onClick={() => { setShowCounterProposal(false); setCounterAmount('') }} style={{background:'none',border:'none',cursor:'pointer',color:'var(--ui-muted)',padding:'2px',lineHeight:0}}><X size={14}/></button>
                 </div>
                 <div style={{padding:'12px 14px',display:'flex',flexDirection:'column',gap:'10px'}}>
                   <div>
-                    <label style={{fontSize:'10px',fontWeight:700,color:'var(--ui-muted)',display:'block',marginBottom:'5px',letterSpacing:'0.08em'}}>VOTRE CONTRE-PROPOSITION (optionnel)</label>
+                    <label style={{fontSize: '12px',fontWeight:700,color:'var(--ui-muted)',display:'block',marginBottom:'5px',letterSpacing: '0'}}>VOTRE CONTRE-PROPOSITION (optionnel)</label>
                     <div style={{display:'flex',gap:'8px'}}>
                       <input className="afrione-field"
                         type="text" inputMode="numeric"
                         value={counterAmount}
                         onChange={e => setCounterAmount(e.target.value)}
                         placeholder="Ex: 38 000 FCFA"
-                        style={{flex:1,padding:'10px 12px',border:'1.5px solid #D8D2C4',borderRadius:'10px',fontSize:'14px',outline:'none',color:'var(--ui-ink)',fontWeight:600}}
+                        style={{flex:1,padding:'10px 12px',border:'1.5px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'14px',outline:'none',color:'var(--ui-ink)',fontWeight:600}}
                       />
                     </div>
                   </div>
                   <div style={{display:'flex',gap:'8px'}}>
                     <button className="afrione-action" onClick={() => sendRefusal(false)} disabled={acting}
-                      style={{flex:1,padding:'10px',background:'none',color:'var(--ui-muted)',border:'1px solid #D8D2C4',borderRadius:'10px',fontWeight:600,fontSize:'12px',cursor:'pointer',opacity:acting?0.6:1}}>
+                      style={{flex:1,padding:'10px',background:'none',color:'var(--ui-muted)',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontWeight:600,fontSize:'12px',cursor:'pointer',opacity:acting?0.6:1}}>
                       Refuser sans contre-offre
                     </button>
                     <button className="afrione-action" onClick={() => sendRefusal(true)} disabled={acting || !counterAmount.trim()}
-                      style={{flex:2,padding:'10px',background:counterAmount.trim()?'#E85D26':'#D8D2C4',color:'white',border:'none',borderRadius:'10px',fontWeight:700,fontSize:'12px',cursor:counterAmount.trim()?'pointer':'default',opacity:acting?0.6:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
+                      style={{flex:2,padding:'10px',background:counterAmount.trim()?'#cf450d':'#d5cdc5',color:'white',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'12px',cursor:counterAmount.trim()?'pointer':'default',opacity:acting?0.6:1,display:'flex',alignItems:'center',justifyContent:'center',gap:'5px'}}>
                       <CheckCircle size={13}/> Envoyer ma contre-offre
                     </button>
                   </div>
@@ -2724,8 +2724,8 @@ export default function WarRoomPage() {
                 role-display: étiquette au-dessus du champ de saisie, l'envoi
                 reste gardé par `send_message`. */}
             {role === 'client' && prefillMsg && input === prefillMsg && (
-              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'6px',padding:'6px 10px',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.25)',borderRadius:'8px'}}>
-                <span style={{fontSize:'11px',color:'#C9A84C',fontWeight:600,display:'flex',alignItems:'center',gap:'5px'}}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'6px',padding:'6px 10px',background:'rgba(201,168,76,0.08)',border:'1px solid rgba(201,168,76,0.25)',borderRadius:'var(--r-control)'}}>
+                <span style={{fontSize: '12px',color: 'var(--wait)',fontWeight:600,display:'flex',alignItems:'center',gap:'5px'}}>
                   Message prérempli · vous pouvez le modifier
                 </span>
                 <button className="afrione-action" onClick={() => setInput('')} style={{background:'none',border:'none',cursor:'pointer',color:'var(--ui-muted)',padding:'0',lineHeight:0}}>
@@ -2739,7 +2739,7 @@ export default function WarRoomPage() {
                 l'artisan) pouvait écrire dans la conversation, et ses messages
                 étaient enregistrés comme venant du prestataire. */}
             {!allow('send_message') || !discussionEnabled ? (
-              <div style={{padding:'11px 14px',background:'#F5F0E8',border:'1px solid #D8D2C4',borderRadius:'12px',fontSize:'12.5px',color:'var(--ui-muted)',textAlign:'center'}}>
+              <div style={{padding:'11px 14px',background: 'var(--ui-canvas)',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',fontSize:'12.5px',color:'var(--ui-muted)',textAlign:'center'}}>
                 {role === 'admin'
                   ? 'Conversation en lecture seule.'
                   : !discussionEnabled ? "Sans discussion libre : utilisez les devis et rectificatifs ci-dessus." : "La conversation est close pour cette mission."}
@@ -2751,7 +2751,7 @@ export default function WarRoomPage() {
         </div>
       ) : isCancelled ? (
         /* Mission annulée — surtout pas de demande d'avis */
-        <div style={{background:'#F5F0E8',borderTop:'1px solid #D8D2C4',padding:'16px',flexShrink:0}}>
+        <div style={{background: 'var(--ui-canvas)',borderTop:'1px solid #d5cdc5',padding:'16px',flexShrink:0}}>
           <div style={{maxWidth:'672px',margin:'0 auto',textAlign:'center'}}>
             <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',marginBottom:'8px'}}>
               <X size={16} color="var(--ui-muted)" />
@@ -2759,7 +2759,7 @@ export default function WarRoomPage() {
             </div>
             <p style={{fontSize:'13px',color:'var(--ui-muted)',lineHeight:1.5}}>
               {role === 'artisan'
-                ? "Cette mission a été annulée. Elle ne compte pas dans tes statistiques."
+                ? "Cette mission a été annulée. Elle ne compte pas dans vos statistiques."
                 : role === 'admin'
                 ? "Mission annulée — vue administrateur, aucune action disponible."
                 : "Cette mission a été annulée. Si un paiement a été effectué, vérifiez son statut avant de relancer une demande."}
@@ -2770,7 +2770,7 @@ export default function WarRoomPage() {
               <Link href="/mode-select" className="btn-primary" style={{
                 display:'inline-flex',alignItems:'center',justifyContent:'center',gap:'8px',
                 marginTop:'14px',padding:'12px 20px',color:'white',
-                borderRadius:'12px',fontWeight:700,fontSize:'14px',textDecoration:'none',
+                borderRadius:'var(--r-control)',fontWeight:700,fontSize:'14px',textDecoration:'none',
               }}>
                 Relancer une demande →
               </Link>
@@ -2779,11 +2779,11 @@ export default function WarRoomPage() {
         </div>
       ) : (
         /* Mission terminée — avis client */
-        <div style={{background:'#F5F0E8',borderTop:'1px solid #D8D2C4',padding:'16px',flexShrink:0}}>
+        <div style={{background: 'var(--ui-canvas)',borderTop:'1px solid #d5cdc5',padding:'16px',flexShrink:0}}>
           <div style={{maxWidth:'672px',margin:'0 auto'}}>
             <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',marginBottom:'16px'}}>
-              <CheckCircle size={16} color="#2B6B3E" />
-              <span style={{fontWeight:700,color:'#2B6B3E',fontSize:'14px'}}>Mission terminée</span>
+              <CheckCircle size={16} color="#1f6b3a" />
+              <span style={{fontWeight:700,color: 'var(--ok)',fontSize:'14px'}}>Mission terminée</span>
             </div>
 
             {/* L'avis appartient au client. Le test précédent (`isArtisan ?`)
@@ -2794,17 +2794,17 @@ export default function WarRoomPage() {
                 {role === 'artisan' ? 'Bravo ! La mission est bouclée.' : 'Mission terminée.'}
               </p>
             ) : hasReviewed ? (
-              <div style={{textAlign:'center',padding:'16px',background:'white',borderRadius:'14px',border:'1px solid #D8D2C4'}}>
+              <div style={{textAlign:'center',padding:'16px',background:'white',borderRadius:'var(--r-card)',border:'1px solid #d5cdc5'}}>
                 <div style={{display:'flex',justifyContent:'center',gap:'4px',marginBottom:'8px'}}>
                   {[1,2,3,4,5].map(s => (
-                    <Star key={s} size={18} fill={s <= rating ? '#C9A84C' : 'none'} color={s <= rating ? '#C9A84C' : '#D8D2C4'} />
+                    <Star key={s} size={18} fill={s <= rating ? '#C9A84C' : 'none'} color={s <= rating ? '#C9A84C' : '#d5cdc5'} />
                   ))}
                 </div>
                 <p style={{fontSize:'14px',fontWeight:600,color:'var(--ui-ink)',marginBottom:'4px'}}>Merci pour votre avis !</p>
                 <p style={{fontSize:'12px',color:'var(--ui-muted)'}}>Votre retour est visible sur le profil de l'artisan.</p>
               </div>
             ) : (
-              <div style={{background:'white',borderRadius:'16px',padding:'16px',border:'1px solid #D8D2C4'}}>
+              <div style={{background:'white',borderRadius:'var(--r-card)',padding:'16px',border:'1px solid #d5cdc5'}}>
                 <div style={{fontWeight:700,fontSize:'15px',color:'var(--ui-ink)',marginBottom:'4px'}}>Comment s'est passée la mission ?</div>
                 <p style={{fontSize:'13px',color:'var(--ui-muted)',marginBottom:'16px'}}>Votre avis aide l'artisan et les futurs clients.</p>
 
@@ -2819,13 +2819,13 @@ export default function WarRoomPage() {
                     >
                       <Star size={36}
                         fill={(hoverRating || rating) >= s ? '#C9A84C' : 'none'}
-                        color={(hoverRating || rating) >= s ? '#C9A84C' : '#D8D2C4'}
+                        color={(hoverRating || rating) >= s ? '#C9A84C' : '#d5cdc5'}
                       />
                     </button>
                   ))}
                 </div>
                 {rating > 0 && (
-                  <div style={{textAlign:'center',fontSize:'13px',fontWeight:600,color:'#C9A84C',marginBottom:'14px'}}>
+                  <div style={{textAlign:'center',fontSize:'13px',fontWeight:600,color: 'var(--wait)',marginBottom:'14px'}}>
                     {['','Décevant','Peut mieux faire','Correct','Très bien','Excellent !'][rating]}
                   </div>
                 )}
@@ -2835,7 +2835,7 @@ export default function WarRoomPage() {
                   onChange={e => setReviewText(e.target.value)}
                   placeholder="Décrivez votre expérience (optionnel)…"
                   rows={3}
-                  style={{width:'100%',padding:'10px 12px',border:'1px solid #D8D2C4',borderRadius:'10px',
+                  style={{width:'100%',padding:'10px 12px',border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',
                     fontSize:'14px',resize:'none',fontFamily:'inherit',outline:'none',
                     boxSizing:'border-box',marginBottom:'12px',color:'var(--ui-ink)'}}
                 />
@@ -2843,8 +2843,8 @@ export default function WarRoomPage() {
                   onClick={submitReview}
                   disabled={submittingReview || rating === 0}
                   style={{width:'100%',padding:'13px',
-                    background: rating > 0 ? '#E85D26' : '#D8D2C4',
-                    color:'white',border:'none',borderRadius:'12px',
+                    background: rating > 0 ? '#cf450d' : '#d5cdc5',
+                    color:'white',border:'none',borderRadius:'var(--r-control)',
                     fontWeight:700,fontSize:'14px',
                     cursor: rating > 0 ? 'pointer' : 'default',
                     opacity: submittingReview ? 0.6 : 1}}

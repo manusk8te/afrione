@@ -45,16 +45,16 @@ export default function WarRoomPreview() {
   const action = label_ ? { label: label_, onClick: open_ } : null
 
   return (
-    <div style={{ minHeight: '100vh', background: '#f1ece6', padding: '12px' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--ui-canvas)', padding: '12px' }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center', marginBottom: 12, font: '600 13px Inter, sans-serif' }}>
         {(['client', 'artisan'] as const).map(r => (
           <button key={r} onClick={() => setRole(r)} aria-pressed={role === r}
-            style={{ padding: '8px 14px', borderRadius: 999, border: '1px solid #c9b8aa', background: role === r ? '#c2410c' : '#fff', color: role === r ? '#fff' : '#1f1611', cursor: 'pointer' }}>
+            style={{ padding: '8px 14px', borderRadius: 'var(--r-pill)', border: '1px solid #d5cdc5', background: role === r ? '#cf450d' : '#fff', color: role === r ? '#fff' : '#1f1a17', cursor: 'pointer' }}>
             Vue {r}
           </button>
         ))}
         <select value={status} onChange={e => setStatus(e.target.value)} aria-label="Statut"
-          style={{ padding: '8px 12px', borderRadius: 999, border: '1px solid #c9b8aa', background: '#fff' }}>
+          style={{ padding: '8px 12px', borderRadius: 'var(--r-pill)', border: '1px solid #d5cdc5', background: '#fff' }}>
           {STATUSES.map(s => <option key={s.value} value={s.value}>{s.label}</option>)}
         </select>
       </div>

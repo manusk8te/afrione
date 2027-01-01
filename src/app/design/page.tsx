@@ -13,7 +13,7 @@ const TRADES = [
   { Icon: Paintbrush, label: 'Peinture' },
 ]
 
-const label: React.CSSProperties = { fontSize: 11, letterSpacing: '0.1em', textTransform: 'uppercase', opacity: 0.85, marginBottom: 10 }
+const label: React.CSSProperties = { fontSize: 12, letterSpacing: '0', textTransform: 'none', opacity: 0.85, marginBottom: 10 }
 
 export default function DesignPage() {
   const [open, setOpen] = useState<Demo>(null)

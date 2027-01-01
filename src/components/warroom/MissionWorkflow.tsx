@@ -20,7 +20,7 @@ export default function MissionWorkflow({missionId,role,onMission}:{missionId:st
  return <section id="paiement-jeko" aria-label="Suivi sécurisé de la mission" className="card" style={{marginBottom:16}}>
  <h2 style={{fontSize:18,marginBottom:10}}>Suivi de la mission</h2>
  {error&&<p role="alert">{error}</p>}{!m&&!error&&<p>Chargement…</p>}
- {m&&<><p>{labels[m.status]||m.status}</p>{m.is_test&&<p style={{color:'#B7471B'}}>MISSION DE TEST — aucun fonds réel ni intervention réelle.</p>}
+ {m&&<><p>{labels[m.status]||m.status}</p>{m.is_test&&<p style={{color: 'var(--accent-ink)'}}>MISSION DE TEST — aucun fonds réel ni intervention réelle.</p>}
  {m.status==='negotiation'&&!m.provider_accepted_at&&<p>Le prestataire doit accepter la demande avant de proposer un devis.</p>}
  {role==='artisan'&&m.status==='negotiation'&&!m.provider_accepted_at&&<div style={{display:'flex',gap:8,marginTop:12}}><button className="btn-primary afrione-action" disabled={busy} onClick={()=>act('accept_assignment')}>Accepter la demande</button><button className="afrione-action" disabled={busy} onClick={()=>act('reject_assignment')}>Refuser la demande</button></div>}
  {role==='client'&&m.status==='en_route'&&m.artisan_arrived_at&&<button className="btn-primary afrione-action" disabled={busy} onClick={()=>act('confirm_arrival')}>Je confirme que le prestataire est arrivé</button>}

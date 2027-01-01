@@ -1,4 +1,5 @@
 'use client'
+import PageHeader from '@/components/layout/PageHeader'
 export const dynamic = 'force-dynamic'
 import { Bell as UiBell, Circle as UiCircle, ClipboardList as UiClipboardList, Info as UiInfo, Lightbulb as UiLightbulb, MapPin as UiMapPin, MessageCircle as UiMessageCircle, Siren as UiSiren, Wallet as UiWallet, Zap as UiZap } from 'lucide-react'
 import { useState, useEffect, useRef, useCallback } from 'react'
@@ -366,7 +367,7 @@ export default function ArtisanDashboardPage() {
         loadUrgentDispatch()
         toast('Mission urgente disponible !', {
           duration: 8000,
-          style: { background: '#E85D26', color: 'white', fontWeight: 700 },
+          style: { background: 'var(--accent)', color: 'white', fontWeight: 700 },
         })
       })
       .on('postgres_changes', {
@@ -406,7 +407,7 @@ export default function ArtisanDashboardPage() {
       data = await res.json().catch(() => ({}))
     } catch {
       setRespondingUrgent(false)
-      toast.error('Connexion perdue — ta réponse n\'est pas partie. Réessaie.')
+      toast.error('Connexion perdue — votre réponse n\'est pas partie. Réessayez.')
       return
     }
 
@@ -444,7 +445,7 @@ export default function ArtisanDashboardPage() {
         // concurrent. La carte reste ouverte : s'il clôture l'autre mission
         // avant expiration, il peut encore prendre celle-ci.
         case 'artisan_busy':
-          toast.error(data.error || 'Tu as déjà une mission en cours.', { duration: 7000 })
+          toast.error(data.error || 'Vous avez déjà une mission en cours.', { duration: 7000 })
           break
         case 'attempt_not_found':
         case 'mission_not_found':
@@ -641,7 +642,7 @@ export default function ArtisanDashboardPage() {
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center" style={{background:'var(--ui-canvas)'}}>
-      <div style={{width:'40px',height:'40px',border:'4px solid rgba(232,93,38,0.2)',borderTop:'4px solid #E85D26',borderRadius:'50%',animation:'spin 1s linear infinite'}} />
+      <div style={{width:'40px',height:'40px',border:'4px solid rgba(232,93,38,0.2)',borderTop:'4px solid var(--accent)',borderRadius:'50%',animation:'spin 1s linear infinite'}} />
     </div>
   )
 
@@ -653,32 +654,32 @@ export default function ArtisanDashboardPage() {
     return (
       <div key={offer.id} id={`offer-${offer.mission_id}`} tabIndex={-1} style={{
         marginBottom: '12px',
-        background: 'linear-gradient(135deg, #1A0A00, #2D1200)',
+        background: 'linear-gradient(135deg, #1f1a17, #2D1200)',
         border: '2px solid rgba(232,93,38,0.6)',
-        borderRadius: '20px',
+        borderRadius: 'var(--r-card)',
         padding: '20px',
         boxShadow: '0 0 40px rgba(232,93,38,0.25)',
         animation: 'urgentPulse 2s ease-in-out infinite',
       }}>
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
-          <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'linear-gradient(135deg,#E85D26,#ff7043)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: '0 4px 12px rgba(232,93,38,0.5)' }}>
+          <div style={{ width: '36px', height: '36px', borderRadius: 'var(--r-control)', background: 'linear-gradient(135deg,#cf450d,#cf450d)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, boxShadow: '0 4px 12px rgba(232,93,38,0.5)' }}>
             <Zap size={18} color="white" />
           </div>
           <div>
-            <div style={{ fontSize: '13px', fontWeight: 800, color: '#E85D26', letterSpacing: '0.08em' }}>MISSION URGENTE</div>
-            <div style={{ fontSize: '11px', color: 'rgba(255,255,255,0.4)' }}>Le premier artisan qui accepte prend la mission</div>
+            <div style={{ fontSize: '13px', fontWeight: 700, color: 'var(--accent)', letterSpacing: '0' }}>Mission urgente</div>
+            <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>Le premier artisan qui accepte prend la mission</div>
           </div>
           {/* Countdown */}
           <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
             <div style={{
-              fontSize: '28px', fontWeight: 900, fontFamily: 'var(--font-body)',
-              color: urgentTimeLeft > 30000 ? '#E85D26' : urgentTimeLeft > 12000 ? '#C9A84C' : '#ef4444',
+              fontSize: '28px', fontWeight: 700, fontFamily: 'var(--font-body)',
+              color: urgentTimeLeft > 30000 ? '#cf450d' : urgentTimeLeft > 12000 ? '#7a5200' : '#b42318',
               lineHeight: 1,
             }}>
               {Math.ceil(urgentTimeLeft / 1000)}s
             </div>
-            <div style={{ fontSize: '10px', color: 'rgba(255,255,255,0.3)' }}>restantes</div>
+            <div style={{ fontSize: '12px', color: 'rgba(255,255,255,0.3)' }}>restantes</div>
           </div>
         </div>
 
@@ -687,14 +688,14 @@ export default function ArtisanDashboardPage() {
           <div style={{
             height: '100%',
             width: `${Math.min(100, (urgentTimeLeft / URGENT_WINDOW_MS) * 100)}%`,
-            background: urgentTimeLeft > 30000 ? '#E85D26' : urgentTimeLeft > 12000 ? '#C9A84C' : '#ef4444',
+            background: urgentTimeLeft > 30000 ? '#cf450d' : urgentTimeLeft > 12000 ? '#7a5200' : '#b42318',
             borderRadius: '4px',
             transition: 'width 0.2s linear, background 0.5s',
           }} />
         </div>
 
         {/* Infos mission */}
-        <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: '12px', padding: '12px 14px', marginBottom: '16px' }}>
+        <div style={{ background: 'rgba(255,255,255,0.04)', borderRadius: 'var(--r-control)', padding: '12px 14px', marginBottom: '16px' }}>
           <div style={{ fontSize: '16px', fontWeight: 700, color: 'white', marginBottom: '4px' }}>
             {offer.category || 'Intervention'}
           </div>
@@ -711,14 +712,14 @@ export default function ArtisanDashboardPage() {
           <button className="afrione-action"
             onClick={() => !respondingUrgent && respondUrgent(offer.mission_id, 'refused')}
             disabled={respondingUrgent}
-            style={{ padding: '14px', background: 'rgba(239,68,68,0.12)', border: '1.5px solid rgba(239,68,68,0.4)', borderRadius: '12px', color: '#ef4444', fontSize: '14px', fontWeight: 700, cursor: respondingUrgent ? 'not-allowed' : 'pointer', opacity: respondingUrgent ? 0.5 : 1 }}
+            style={{ padding: '14px', background: 'rgba(180,35,24,0.12)', border: '1.5px solid rgba(180,35,24,0.4)', borderRadius: 'var(--r-control)', color: 'var(--danger)', fontSize: '14px', fontWeight: 700, cursor: respondingUrgent ? 'not-allowed' : 'pointer', opacity: respondingUrgent ? 0.5 : 1 }}
           >
             ✕ Refuser
           </button>
           <button className="afrione-action"
             onClick={() => !respondingUrgent && respondUrgent(offer.mission_id, 'accepted')}
             disabled={respondingUrgent}
-            style={{ padding: '14px', background: respondingUrgent ? 'rgba(232,93,38,0.3)' : 'linear-gradient(135deg,#E85D26,#ff7043)', border: 'none', borderRadius: '12px', color: 'white', fontSize: '14px', fontWeight: 800, cursor: respondingUrgent ? 'not-allowed' : 'pointer', boxShadow: respondingUrgent ? 'none' : '0 4px 16px rgba(232,93,38,0.45)' }}
+            style={{ padding: '14px', background: respondingUrgent ? 'rgba(232,93,38,0.3)' : 'linear-gradient(135deg,#cf450d,#cf450d)', border: 'none', borderRadius: 'var(--r-control)', color: 'white', fontSize: '14px', fontWeight: 700, cursor: respondingUrgent ? 'not-allowed' : 'pointer', boxShadow: respondingUrgent ? 'none' : '0 4px 16px rgba(232,93,38,0.45)' }}
           >
             {respondingUrgent ? '…' : 'Accepter'}
           </button>
@@ -743,7 +744,7 @@ export default function ArtisanDashboardPage() {
             </button>
             <button type="button" className="artisan-top__avatar" onClick={() => fileInputRef.current?.click()} title="Changer la photo" aria-label="Changer la photo de profil">
               {uploadingAvatar
-                ? <span className="wr-spinner" style={{borderColor:'rgba(194,65,12,0.3)',borderTopColor:'#c2410c'}} />
+                ? <span className="wr-spinner" style={{borderColor:'rgba(207,69,13,0.3)',borderTopColor:'#cf450d'}} />
                 : avatarUrl
                   ? <img src={avatarUrl} alt="" />
                   : <span>{userName[0].toUpperCase()}</span>}
@@ -754,12 +755,7 @@ export default function ArtisanDashboardPage() {
       </header>
 
       {/* ── En-tête orange compact : titre + cloche de notifications ── */}
-      <section className="afrione-gradient" style={{ position: 'relative', minHeight: '104px', display: 'flex', alignItems: 'center' }}>
-        <div className="page-container" style={{ position: 'relative', zIndex: 10, padding: isMobile ? '22px 16px' : '26px 32px', maxWidth: '896px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-          <div>
-            <p style={{ margin: '0 0 6px', color: 'rgba(255,255,255,0.9)', fontSize: 11, fontWeight: 700, letterSpacing: '0.12em' }}>ESPACE ARTISAN</p>
-            <h1 style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(24px, 4vw, 34px)', fontWeight: 800, color: 'white', margin: 0 }}>Mon tableau de bord</h1>
-          </div>
+      <PageHeader width="narrow" title="Mon tableau de bord" subtitle="Vos demandes, vos missions et votre argent.">
           <NotificationBell
             pushStatus={pushStatus}
             enabling={enablingPush}
@@ -790,8 +786,7 @@ export default function ArtisanDashboardPage() {
               })),
             ]}
           />
-        </div>
-      </section>
+      </PageHeader>
 
       <div className="page-container" style={{padding:isMobile?'20px 16px 48px':'28px 32px 64px',maxWidth:'896px',position:'relative'}}>
 
@@ -799,12 +794,12 @@ export default function ArtisanDashboardPage() {
         <div className="acard" style={{padding:'20px',marginBottom:'20px',display:'flex',alignItems:'center',gap:'14px',flexWrap:isMobile?'wrap':'nowrap'}}>
           <div
             onClick={() => fileInputRef.current?.click()}
-            style={{width:'72px',height:'72px',borderRadius:'16px',overflow:'hidden',cursor:'pointer',border:'2px dashed var(--ui-border)',flexShrink:0,background:'var(--ui-canvas)',display:'flex',alignItems:'center',justifyContent:'center',position:'relative'}}
+            style={{width:'72px',height:'72px',borderRadius:'var(--r-card)',overflow:'hidden',cursor:'pointer',border:'2px dashed var(--ui-border)',flexShrink:0,background:'var(--ui-canvas)',display:'flex',alignItems:'center',justifyContent:'center',position:'relative'}}
             title="Changer la photo"
           >
             {avatarUrl
               ? <img src={avatarUrl} alt="" style={{width:'100%',height:'100%',objectFit:'cover'}} />
-              : <Camera size={24} style={{color:'#8B95A5'}} />
+              : <Camera size={24} style={{color: 'var(--ui-muted)'}} />
             }
             <div style={{position:'absolute',inset:0,background:'rgba(0,0,0,0.4)',display:'flex',alignItems:'center',justifyContent:'center',opacity:0,transition:'opacity 0.2s'}}
               onMouseEnter={e => (e.currentTarget.style.opacity='1')}
@@ -824,7 +819,7 @@ export default function ArtisanDashboardPage() {
                 </span>
                 <span style={{fontSize:'13px',color:'var(--ui-muted)'}}>{artisan.mission_count || completedMissions.length} missions</span>
                 {artisan.kyc_status === 'approved' && (
-                  <span style={{fontSize:'13px',color:'#2B6B3E',background:'rgba(43,107,62,0.1)',padding:'2px 8px',borderRadius:'20px'}}>✓ KYC Vérifié</span>
+                  <span style={{fontSize:'13px',color: 'var(--ok)',background:'rgba(31,107,58,0.1)',padding:'2px 8px',borderRadius:'var(--r-pill)'}}>✓ KYC Vérifié</span>
                 )}
               </div>
             )}
@@ -838,23 +833,23 @@ export default function ArtisanDashboardPage() {
         </div>
 
         {/* Tabs */}
-        <div className="mobile-artisan-tabs" style={{display:'flex',background:'#FFFFFF',border:'1px solid var(--ui-border)',borderRadius:'12px',padding:'4px',marginBottom:'20px',gap:'4px',overflowX:'auto',boxShadow:NEU_SMALL}}>
+        <div className="mobile-artisan-tabs" style={{display:'flex',background:'#FFFFFF',border:'1px solid var(--ui-border)',borderRadius:'var(--r-control)',padding:'4px',marginBottom:'20px',gap:'4px',overflowX:'auto',boxShadow:NEU_SMALL}}>
           {TABS.map(t => {
             const isActive = tab === t.id
             const sharedStyle: React.CSSProperties = {
-              flexShrink:0,padding:isMobile?'10px 12px':'10px',borderRadius:'8px',border:'none',cursor:'pointer',
+              flexShrink:0,padding:isMobile?'10px 12px':'10px',borderRadius:'var(--r-control)',border:'none',cursor:'pointer',
               display:'flex',alignItems:'center',justifyContent:'center',gap:'5px',
               fontSize:isMobile?'12px':'13px',fontWeight:500,transition:'all 0.2s',position:'relative',
               background: isActive ? '#FFFFFF' : 'transparent',
               boxShadow: isActive ? NEU_SMALL : 'none',
-              color: isActive ? '#E85D26' : 'var(--ui-muted)',
+              color: isActive ? '#cf450d' : 'var(--ui-muted)',
               textDecoration:'none',
             }
             const content = (
               <>
                 <t.icon size={13} /> {t.label}
                 {t.id === 'messages' && hasUrgentOffers ? (
-                  <span style={{position:'absolute',top:'4px',right:'4px',fontSize:'11px',animation:'urgentPulse 1s ease-in-out infinite'}}><UiSiren className="ui-glyph" aria-hidden="true" /></span>
+                  <span style={{position:'absolute',top:'4px',right:'4px',fontSize: '12px',animation:'urgentPulse 1s ease-in-out infinite'}}><UiSiren className="ui-glyph" aria-hidden="true" /></span>
                 ) : t.id === 'messages' && unreadCount > 0 && (
                   <span className="afrione-gradient" style={{position:'absolute',top:'6px',right:'6px',width:'16px',height:'16px',borderRadius:'50%',fontSize:'10px',color:'white',display:'flex',alignItems:'center',justifyContent:'center',fontWeight:700}}>
                     {unreadCount > 9 ? '9+' : unreadCount}
@@ -923,7 +918,7 @@ export default function ArtisanDashboardPage() {
             {missions.filter(m => m.status === 'scheduled' && m.scheduled_at).length > 0 && (
               <div>
                 <div style={{display:'flex',alignItems:'center',gap:'8px',marginBottom:'10px'}}>
-                  <Calendar size={15} color="#C9A84C" />
+                  <Calendar size={15} color="#7a5200" />
                   <span className="font-display" style={{fontSize:'15px',fontWeight:700,color:'var(--ui-ink)'}}>Prochaines interventions</span>
                 </div>
                 {missions.filter(m => m.status === 'scheduled' && m.scheduled_at).map(m => {
@@ -937,24 +932,24 @@ export default function ArtisanDashboardPage() {
                     : isTomorrow ? `Demain à ${timeStr}`
                     : `${d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})} à ${timeStr}`
                   return (
-                    <div key={m.id} style={{background:'#FFFFFF',boxShadow:NEU_SHADOW,borderRadius:'20px',padding:'16px',display:'flex',alignItems:'center',gap:'14px',border:`2px solid ${isToday?'#E85D26':'rgba(201,168,76,0.4)'}`,marginBottom:'8px'}}>
+                    <div key={m.id} style={{background:'#FFFFFF',boxShadow:NEU_SHADOW,borderRadius:'var(--r-card)',padding:'16px',display:'flex',alignItems:'center',gap:'14px',border:`2px solid ${isToday?'#cf450d':'rgba(201,168,76,0.4)'}`,marginBottom:'8px'}}>
                       <div style={{
-                        width:'52px',height:'52px',flexShrink:0,borderRadius:'12px',
+                        width:'52px',height:'52px',flexShrink:0,borderRadius:'var(--r-control)',
                         background: isToday ? 'rgba(232,93,38,0.08)' : 'rgba(201,168,76,0.08)',
                         display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',
                       }}>
-                        <span className={isToday ? 'afrione-gradient-text' : ''} style={{fontSize:'10px',fontWeight:700,color: isToday?undefined:'#C9A84C',textTransform:'uppercase'}}>
+                        <span className={isToday ? 'afrione-gradient-text' : ''} style={{fontSize: '12px',fontWeight:700,color: isToday?undefined:'#7a5200',textTransform: 'none'}}>
                           {d.toLocaleDateString('fr-FR',{month:'short'})}
                         </span>
-                        <span style={{fontSize:'22px',fontWeight:800,color:'var(--ui-ink)',lineHeight:1}}>{d.getDate()}</span>
+                        <span style={{fontSize:'22px',fontWeight:700,color:'var(--ui-ink)',lineHeight:1}}>{d.getDate()}</span>
                       </div>
                       <div style={{flex:1,minWidth:0}}>
                         <div style={{fontWeight:700,fontSize:'14px',color:'var(--ui-ink)'}}>{m.users?.name || 'Client'}</div>
-                        <div className={isToday ? 'afrione-gradient-text' : ''} style={{fontSize:'13px',fontWeight:600,color:isToday?undefined:'#C9A84C',marginTop:'2px'}}>{dateLabel}</div>
+                        <div className={isToday ? 'afrione-gradient-text' : ''} style={{fontSize:'13px',fontWeight:600,color:isToday?undefined:'#7a5200',marginTop:'2px'}}>{dateLabel}</div>
                         {!isToday && diffDays > 0 && <div style={{fontSize:'12px',color:'var(--ui-muted)'}}>Dans {diffDays} jour{diffDays>1?'s':''}</div>}
                       </div>
                       <Link href={`/suivi/${m.id}`} className="afrione-gradient" style={{
-                        padding:'8px 14px',color:'white',borderRadius:'10px',
+                        padding:'8px 14px',color:'white',borderRadius:'var(--r-control)',
                         fontSize:'12px',fontWeight:700,textDecoration:'none',flexShrink:0,
                       }}>
                          Démarrer
@@ -1081,7 +1076,7 @@ export default function ArtisanDashboardPage() {
                 onChange={e => setBio(e.target.value)}
                 placeholder="Décrivez votre expertise, vos années d'expérience, votre façon de travailler..."
                 rows={4}
-                style={{width:'100%',padding:'12px',border:'1.5px solid var(--ui-border)',borderRadius:'10px',fontSize:'14px',color:'var(--ui-ink)',resize:'vertical',fontFamily:'inherit',outline:'none',boxSizing:'border-box',background:'#FFFFFF'}}
+                style={{width:'100%',padding:'12px',border:'1.5px solid var(--ui-border)',borderRadius:'var(--r-control)',fontSize:'14px',color:'var(--ui-ink)',resize:'vertical',fontFamily:'inherit',outline:'none',boxSizing:'border-box',background:'#FFFFFF'}}
               />
               <div style={{fontSize:'12px',color:'var(--ui-muted)',marginTop:'4px',textAlign:'right'}}>{bio.length}/500 caractères</div>
             </div>
@@ -1094,18 +1089,18 @@ export default function ArtisanDashboardPage() {
               </p>
               <div style={{display:'flex',gap:'12px',flexWrap:'wrap'}}>
                 <div style={{flex:1,minWidth:'150px'}}>
-                  <label style={{fontSize:'11px',fontWeight:700,color:'var(--ui-muted)',display:'block',marginBottom:'6px',letterSpacing:'0.06em'}}>TARIF HORAIRE</label>
+                  <label style={{fontSize: '12px',fontWeight:700,color:'var(--ui-muted)',display:'block',marginBottom:'6px',letterSpacing: '0'}}>Tarif horaire</label>
                   <div style={{position:'relative'}}>
                     <input className="afrione-field"
                       type="text" inputMode="numeric"
                       value={tarifMin || ''}
                       onChange={e => setTarifMin(parseInt(e.target.value.replace(/\D/g, ''), 10) || 0)}
                       placeholder="3000"
-                      style={{width:'100%',padding:'12px 58px 12px 12px',border:'1.5px solid var(--ui-border)',borderRadius:'10px',fontSize:'15px',fontWeight:600,color:'var(--ui-ink)',outline:'none',boxSizing:'border-box',background:'#FFFFFF'}}
+                      style={{width:'100%',padding:'12px 58px 12px 12px',border:'1.5px solid var(--ui-border)',borderRadius:'var(--r-control)',fontSize:'15px',fontWeight:600,color:'var(--ui-ink)',outline:'none',boxSizing:'border-box',background:'#FFFFFF'}}
                     />
-                    <span style={{position:'absolute',right:'12px',top:'50%',transform:'translateY(-50%)',fontSize:'12px',color:'#8B95A5',fontWeight:600,pointerEvents:'none'}}>FCFA/h</span>
+                    <span style={{position:'absolute',right:'12px',top:'50%',transform:'translateY(-50%)',fontSize:'12px',color: 'var(--ui-muted)',fontWeight:600,pointerEvents:'none'}}>FCFA/h</span>
                   </div>
-                  <div style={{fontSize:'11px',color:'#8B95A5',marginTop:'5px'}}>Minimum légal : 866 FCFA/h</div>
+                  <div style={{fontSize: '12px',color: 'var(--ui-muted)',marginTop:'5px'}}>Minimum légal : 866 FCFA/h</div>
                 </div>
               </div>
             </div>
@@ -1114,26 +1109,26 @@ export default function ArtisanDashboardPage() {
             <div className="acard" style={{padding:'20px'}}>
               <h3 className="font-display" style={{fontSize:'16px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'16px'}}>Informations</h3>
               {questionnaireStatus === 'approved' ? (
-              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'12px 16px',background:'rgba(232,93,38,0.04)',border:'1px solid rgba(232,93,38,0.15)',borderRadius:'10px'}}>
+              <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'12px 16px',background:'rgba(232,93,38,0.04)',border:'1px solid rgba(232,93,38,0.15)',borderRadius:'var(--r-control)'}}>
                 <div>
                   <div style={{fontSize:'12px',color:'var(--ui-muted)',marginBottom:'2px'}}>Années d'expérience</div>
                   <div style={{fontSize:'16px',fontWeight:700,color:'var(--ui-ink)',fontFamily: 'var(--font-body)'}}>{yearsExp > 0 ? `${yearsExp} ans` : '—'}</div>
                 </div>
-                <div style={{fontSize:'11px',color:'#E85D26',fontWeight:600,textAlign:'right'}}>
+                <div style={{fontSize: '12px',color: 'var(--accent)',fontWeight:600,textAlign:'right'}}>
                    Fixé via questionnaire<br/>
-                  <span style={{color:'#9CA3AF',fontWeight:400}}>validé par AfriOne</span>
+                  <span style={{color: 'var(--ui-muted)',fontWeight:400}}>validé par AfriOne</span>
                 </div>
               </div>
               ) : (
                 <div>
-                  <label htmlFor="years-exp" style={{fontSize:'11px',fontWeight:700,color:'var(--ui-muted)',display:'block',marginBottom:'6px',letterSpacing:'0.06em'}}>ANNÉES D’EXPÉRIENCE</label>
+                  <label htmlFor="years-exp" style={{fontSize: '12px',fontWeight:700,color:'var(--ui-muted)',display:'block',marginBottom:'6px',letterSpacing: '0'}}>Années d’expérience</label>
                   <div style={{position:'relative',maxWidth:'260px'}}>
                     <input id="years-exp" className="afrione-field"
                       type="text" inputMode="numeric"
                       value={yearsExp || ''}
                       onChange={e => setYearsExp(parseInt(e.target.value.replace(/\D/g, ''), 10) || 0)}
                       placeholder="5"
-                      style={{width:'100%',padding:'12px 44px 12px 12px',border:'1.5px solid var(--ui-border)',borderRadius:'10px',fontSize:'16px',fontWeight:600,color:'var(--ui-ink)',outline:'none',boxSizing:'border-box'}}
+                      style={{width:'100%',padding:'12px 44px 12px 12px',border:'1.5px solid var(--ui-border)',borderRadius:'var(--r-control)',fontSize:'16px',fontWeight:600,color:'var(--ui-ink)',outline:'none',boxSizing:'border-box'}}
                     />
                     <span style={{position:'absolute',right:'12px',top:'50%',transform:'translateY(-50%)',fontSize:'12px',color:'var(--ui-muted)',fontWeight:600,pointerEvents:'none'}}>ans</span>
                   </div>
@@ -1147,7 +1142,7 @@ export default function ArtisanDashboardPage() {
               <h3 className="font-display" style={{fontSize:'16px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'12px'}}>Spécialités</h3>
               <div style={{display:'flex',flexWrap:'wrap',gap:'8px',marginBottom:'12px'}}>
                 {specialties.map(s => (
-                  <span key={s}  style={{color:'#9a3412',display:'inline-flex',alignItems:'center',gap:'6px',padding:'6px 12px',background:'rgba(232,93,38,0.08)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'20px',fontSize:'13px'}}>
+                  <span key={s}  style={{color: 'var(--accent-ink)',display:'inline-flex',alignItems:'center',gap:'6px',padding:'6px 12px',background:'rgba(232,93,38,0.08)',border:'1px solid rgba(232,93,38,0.2)',borderRadius:'var(--r-pill)',fontSize:'13px'}}>
                     {s}
                     <button onClick={() => setSpecialties(prev => prev.filter(x => x !== s))} className="afrione-gradient-text afrione-action" style={{background:'none',border:'none',cursor:'pointer',padding:0,display:'flex'}}>
                       <X size={12} />
@@ -1161,12 +1156,12 @@ export default function ArtisanDashboardPage() {
                   onChange={e => setNewSpecialty(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && newSpecialty.trim()) { setSpecialties(p => [...p, newSpecialty.trim()]); setNewSpecialty('') }}}
                   placeholder="Ajouter une spécialité..."
-                  style={{flex:1,padding:'10px 12px',border:'1.5px solid var(--ui-border)',borderRadius:'10px',fontSize:'14px',color:'var(--ui-ink)',outline:'none',background:'#FFFFFF'}}
+                  style={{flex:1,padding:'10px 12px',border:'1.5px solid var(--ui-border)',borderRadius:'var(--r-control)',fontSize:'14px',color:'var(--ui-ink)',outline:'none',background:'#FFFFFF'}}
                 />
                 <button
                   onClick={() => { if (newSpecialty.trim()) { setSpecialties(p => [...p, newSpecialty.trim()]); setNewSpecialty('') }}}
                   className="afrione-gradient afrione-action"
-                  style={{padding:'10px 16px',color:'white',border:'none',borderRadius:'10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'13px',fontWeight:600}}
+                  style={{padding:'10px 16px',color:'white',border:'none',borderRadius:'var(--r-control)',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'13px',fontWeight:600}}
                 >
                   <Plus size={14} /> Ajouter
                 </button>
@@ -1182,8 +1177,8 @@ export default function ArtisanDashboardPage() {
               <div style={{display:'flex',flexWrap:'wrap',gap:'8px'}}>
                 {QUARTIERS_ABJ.map(q => (
                   <button className="afrione-action" key={q} onClick={() => toggleQuartier(q)} style={{
-                    padding:'8px 16px',borderRadius:'20px',fontSize:'13px',fontWeight:500,cursor:'pointer',transition:'all 0.15s',border:'none',
-                    background: quartiers.includes(q) ? '#E85D26' : 'var(--ui-canvas)',
+                    padding:'8px 16px',borderRadius:'var(--r-pill)',fontSize:'13px',fontWeight:500,cursor:'pointer',transition:'all 0.15s',border:'none',
+                    background: quartiers.includes(q) ? '#cf450d' : 'var(--ui-canvas)',
                     boxShadow: quartiers.includes(q) ? 'none' : NEU_SMALL,
                     color: quartiers.includes(q) ? '#FFFFFF' : 'var(--ui-muted)',
                   }}>{q}</button>
@@ -1196,7 +1191,7 @@ export default function ArtisanDashboardPage() {
               <h3 className="font-display" style={{fontSize:'16px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'12px'}}>Certifications & Diplômes</h3>
               <div style={{display:'flex',flexDirection:'column',gap:'8px',marginBottom:'12px'}}>
                 {certifications.map((c, i) => (
-                  <div key={i} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 14px',background:'rgba(43,107,62,0.05)',border:'1px solid rgba(43,107,62,0.2)',borderRadius:'10px'}}>
+                  <div key={i} style={{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'10px 14px',background:'rgba(31,107,58,0.05)',border:'1px solid rgba(31,107,58,0.2)',borderRadius:'var(--r-control)'}}>
                     <span style={{fontSize:'14px',color:'var(--ui-ink)'}}>{c}</span>
                     <button className="afrione-action" onClick={() => setCertifications(prev => prev.filter((_, j) => j !== i))} style={{background:'none',border:'none',cursor:'pointer',color:'var(--ui-muted)',display:'flex'}}>
                       <Trash2 size={14} />
@@ -1210,11 +1205,11 @@ export default function ArtisanDashboardPage() {
                   onChange={e => setNewCertif(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && newCertif.trim()) { setCertifications(p => [...p, newCertif.trim()]); setNewCertif('') }}}
                   placeholder="Ex: CAP Plomberie, Habilitation électrique..."
-                  style={{flex:1,padding:'10px 12px',border:'1.5px solid var(--ui-border)',borderRadius:'10px',fontSize:'14px',color:'var(--ui-ink)',outline:'none',background:'#FFFFFF'}}
+                  style={{flex:1,padding:'10px 12px',border:'1.5px solid var(--ui-border)',borderRadius:'var(--r-control)',fontSize:'14px',color:'var(--ui-ink)',outline:'none',background:'#FFFFFF'}}
                 />
                 <button className="afrione-action"
                   onClick={() => { if (newCertif.trim()) { setCertifications(p => [...p, newCertif.trim()]); setNewCertif('') }}}
-                  style={{padding:'10px 16px',background:'#2B6B3E',color:'white',border:'none',borderRadius:'10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'13px',fontWeight:600}}
+                  style={{padding:'10px 16px',background: 'var(--ok)',color:'white',border:'none',borderRadius:'var(--r-control)',cursor:'pointer',display:'flex',alignItems:'center',gap:'4px',fontSize:'13px',fontWeight:600}}
                 >
                   <Plus size={14} /> Ajouter
                 </button>
@@ -1224,23 +1219,23 @@ export default function ArtisanDashboardPage() {
             {/* Mon entreprise */}
             <div className="acard" style={{padding:'20px'}}>
               <h3 className="font-display" style={{fontSize:'16px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'4px',display:'flex',alignItems:'center',gap:'8px'}}>
-                <Building2 size={16} color="#60a5fa" /> Mon entreprise
+                <Building2 size={16} color="#6b615a" /> Mon entreprise
               </h3>
               <p style={{fontSize:'12px',color:'var(--ui-muted)',marginBottom:'16px'}}>Rattachez-vous à une structure pour apparaître dans son catalogue.</p>
 
               {/* État 1 — affilié */}
               {artisanEntreprise && (
-                <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',padding:'12px 14px',background:'rgba(96,165,250,0.06)',border:'1px solid rgba(96,165,250,0.2)',borderRadius:'12px'}}>
+                <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px',padding:'12px 14px',background:'rgba(107,97,90,0.06)',border:'1px solid rgba(107,97,90,0.2)',borderRadius:'var(--r-control)'}}>
                   <div style={{display:'flex',alignItems:'center',gap:'10px',minWidth:0}}>
-                    <div style={{width:'36px',height:'36px',background:'rgba(96,165,250,0.15)',borderRadius:'8px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-                      <Building2 size={16} color="#60a5fa" />
+                    <div style={{width:'36px',height:'36px',background:'rgba(107,97,90,0.15)',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                      <Building2 size={16} color="#6b615a" />
                     </div>
                     <div style={{minWidth:0}}>
                       <div style={{fontSize:'14px',fontWeight:700,color:'var(--ui-ink)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{artisanEntreprise.name}</div>
-                      <div style={{fontSize:'11px',color:'#2B6B3E',fontWeight:600}}>✓ Membre actif</div>
+                      <div style={{fontSize: '12px',color: 'var(--ok)',fontWeight:600}}>✓ Membre actif</div>
                     </div>
                   </div>
-                  <button className="afrione-action" onClick={leaveEntreprise} style={{display:'flex',alignItems:'center',gap:'5px',padding:'7px 12px',background:'rgba(239,68,68,0.08)',border:'1px solid rgba(239,68,68,0.2)',borderRadius:'8px',color:'#ef4444',fontSize:'12px',cursor:'pointer',flexShrink:0,fontWeight:600}}>
+                  <button className="afrione-action" onClick={leaveEntreprise} style={{display:'flex',alignItems:'center',gap:'5px',padding:'7px 12px',background:'rgba(180,35,24,0.08)',border:'1px solid rgba(180,35,24,0.2)',borderRadius:'var(--r-control)',color: 'var(--danger)',fontSize:'12px',cursor:'pointer',flexShrink:0,fontWeight:600}}>
                     <LogOut size={12}/> Quitter
                   </button>
                 </div>
@@ -1248,22 +1243,22 @@ export default function ArtisanDashboardPage() {
 
               {/* État 2 — demande en attente */}
               {!artisanEntreprise && pendingRequest && (
-                <div style={{padding:'12px 14px',background:'rgba(201,168,76,0.06)',border:'1px solid rgba(201,168,76,0.25)',borderRadius:'12px'}}>
+                <div style={{padding:'12px 14px',background:'rgba(201,168,76,0.06)',border:'1px solid rgba(201,168,76,0.25)',borderRadius:'var(--r-control)'}}>
                   <div style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:'12px'}}>
                     <div style={{display:'flex',alignItems:'center',gap:'10px',minWidth:0}}>
-                      <div style={{width:'36px',height:'36px',background:'rgba(201,168,76,0.15)',borderRadius:'8px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-                        <Building2 size={16} color="#C9A84C" />
+                      <div style={{width:'36px',height:'36px',background:'rgba(201,168,76,0.15)',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                        <Building2 size={16} color="#7a5200" />
                       </div>
                       <div style={{minWidth:0}}>
                         <div style={{fontSize:'14px',fontWeight:700,color:'var(--ui-ink)',overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{(pendingRequest.entreprises as any)?.name}</div>
-                        <div style={{fontSize:'11px',color:'#C9A84C',fontWeight:600}}> En attente de validation</div>
+                        <div style={{fontSize: '12px',color: 'var(--wait)',fontWeight:600}}> En attente de validation</div>
                       </div>
                     </div>
-                    <button className="afrione-action" onClick={cancelRequest} style={{display:'flex',alignItems:'center',gap:'5px',padding:'7px 12px',background:'rgba(239,68,68,0.08)',border:'1px solid rgba(239,68,68,0.2)',borderRadius:'8px',color:'#ef4444',fontSize:'12px',cursor:'pointer',flexShrink:0,fontWeight:600}}>
+                    <button className="afrione-action" onClick={cancelRequest} style={{display:'flex',alignItems:'center',gap:'5px',padding:'7px 12px',background:'rgba(180,35,24,0.08)',border:'1px solid rgba(180,35,24,0.2)',borderRadius:'var(--r-control)',color: 'var(--danger)',fontSize:'12px',cursor:'pointer',flexShrink:0,fontWeight:600}}>
                       <X size={12}/> Annuler
                     </button>
                   </div>
-                  <p style={{fontSize:'11px',color:'var(--ui-muted)',marginTop:'8px',marginBottom:0}}>L'administrateur de l'entreprise doit valider votre demande.</p>
+                  <p style={{fontSize: '12px',color:'var(--ui-muted)',marginTop:'8px',marginBottom:0}}>L'administrateur de l'entreprise doit valider votre demande.</p>
                 </div>
               )}
 
@@ -1276,24 +1271,24 @@ export default function ArtisanDashboardPage() {
                       value={entrepriseSearch}
                       onChange={e => searchEntreprises(e.target.value)}
                       placeholder="Rechercher une entreprise par nom…"
-                      style={{width:'100%',padding:'11px 12px 11px 36px',border:'1.5px solid var(--ui-border)',borderRadius:'10px',fontSize:'14px',color:'var(--ui-ink)',outline:'none',boxSizing:'border-box',background:'#FFFFFF'}}
+                      style={{width:'100%',padding:'11px 12px 11px 36px',border:'1.5px solid var(--ui-border)',borderRadius:'var(--r-control)',fontSize:'14px',color:'var(--ui-ink)',outline:'none',boxSizing:'border-box',background:'#FFFFFF'}}
                     />
                   </div>
                   {entrepriseResults.length > 0 && (
-                    <div style={{position:'absolute',top:'calc(100% + 4px)',left:0,right:0,background:'#FFFFFF',border:'1px solid var(--ui-border)',borderRadius:'12px',overflow:'hidden',zIndex:20,boxShadow:'var(--ui-shadow-soft)'}}>
+                    <div style={{position:'absolute',top:'calc(100% + 4px)',left:0,right:0,background:'#FFFFFF',border:'1px solid var(--ui-border)',borderRadius:'var(--r-control)',overflow:'hidden',zIndex:20,boxShadow:'var(--ui-shadow-soft)'}}>
                       {entrepriseResults.map(e => (
                         <button className="afrione-action" key={e.id} onClick={() => requestJoinEntreprise(e)} disabled={joiningEntreprise}
                           style={{width:'100%',display:'flex',alignItems:'center',gap:'10px',padding:'12px 14px',background:'none',border:'none',borderBottom:'1px solid var(--ui-canvas)',cursor:'pointer',textAlign:'left'}}
                           onMouseEnter={el => (el.currentTarget.style.background='var(--ui-canvas)')}
                           onMouseLeave={el => (el.currentTarget.style.background='none')}>
-                          <div style={{width:'32px',height:'32px',background:'rgba(96,165,250,0.1)',borderRadius:'8px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
-                            <Building2 size={14} color="#60a5fa" />
+                          <div style={{width:'32px',height:'32px',background:'rgba(107,97,90,0.1)',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+                            <Building2 size={14} color="#6b615a" />
                           </div>
                           <div style={{flex:1,minWidth:0}}>
                             <div style={{fontSize:'13px',fontWeight:600,color:'var(--ui-ink)'}}>{e.name}</div>
-                            <div style={{fontSize:'11px',color:'var(--ui-muted)'}}>{(e.secteurs||[]).slice(0,3).join(' · ')}</div>
+                            <div style={{fontSize: '12px',color:'var(--ui-muted)'}}>{(e.secteurs||[]).slice(0,3).join(' · ')}</div>
                           </div>
-                          <span style={{fontSize:'12px',color:'#60a5fa',fontWeight:600,flexShrink:0}}>Demander →</span>
+                          <span style={{fontSize:'12px',color: 'var(--ui-muted)',fontWeight:600,flexShrink:0}}>Demander →</span>
                         </button>
                       ))}
                     </div>
@@ -1310,10 +1305,10 @@ export default function ArtisanDashboardPage() {
               onClick={saveProfile}
               disabled={saving}
               className={(saving ? '' : 'afrione-gradient') + ' afrione-action'}
-              style={{padding:'14px',background: saving ? 'var(--ui-border)' : undefined,color: saving ? '#8B95A5' : 'white',border:'none',borderRadius:'12px',fontSize:'15px',fontWeight:700,cursor: saving ? 'not-allowed' : 'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px'}}
+              style={{padding:'14px',background: saving ? 'var(--ui-border)' : undefined,color: saving ? '#6b615a' : 'white',border:'none',borderRadius:'var(--r-control)',fontSize:'15px',fontWeight:700,cursor: saving ? 'not-allowed' : 'pointer',display:'flex',alignItems:'center',justifyContent:'center',gap:'8px'}}
             >
               {saving ? (
-                <><div style={{width:'16px',height:'16px',border:'2px solid rgba(139,149,165,0.3)',borderTop:'2px solid #8B95A5',borderRadius:'50%',animation:'spin 1s linear infinite'}} /> Sauvegarde...</>
+                <><div style={{width:'16px',height:'16px',border:'2px solid rgba(107,97,90,0.3)',borderTop:'2px solid var(--ui-muted)',borderRadius:'50%',animation:'spin 1s linear infinite'}} /> Sauvegarde...</>
               ) : (
                 <><Save size={16} /> Sauvegarder le profil</>
               )}
@@ -1336,7 +1331,7 @@ export default function ArtisanDashboardPage() {
                   onClick={() => portfolioInputRef.current?.click()}
                   disabled={saving}
                   className="afrione-gradient afrione-action"
-                  style={{padding:'10px 16px',color:'white',border:'none',borderRadius:'10px',cursor:'pointer',display:'flex',alignItems:'center',gap:'6px',fontSize:'13px',fontWeight:600,flexShrink:0}}
+                  style={{padding:'10px 16px',color:'white',border:'none',borderRadius:'var(--r-control)',cursor:'pointer',display:'flex',alignItems:'center',gap:'6px',fontSize:'13px',fontWeight:600,flexShrink:0}}
                 >
                   <Upload size={14} /> Ajouter des photos
                 </button>
@@ -1346,7 +1341,7 @@ export default function ArtisanDashboardPage() {
               {allPhotos.length === 0 ? (
                 <div
                   onClick={() => portfolioInputRef.current?.click()}
-                  style={{border:'2px dashed var(--ui-border)',borderRadius:'16px',padding:'64px',textAlign:'center',cursor:'pointer',background:'var(--ui-canvas)'}}
+                  style={{border:'2px dashed var(--ui-border)',borderRadius:'var(--r-card)',padding:'64px',textAlign:'center',cursor:'pointer',background:'var(--ui-canvas)'}}
                 >
                   <Camera size={40} style={{margin:'0 auto 16px',color:'var(--ui-border)'}} />
                   <p style={{fontWeight:600,color:'var(--ui-ink)',fontSize:'15px',marginBottom:'8px'}}>Aucune photo pour l'instant</p>
@@ -1355,24 +1350,24 @@ export default function ArtisanDashboardPage() {
               ) : (
                 <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'8px'}}>
                   {allPhotos.map((p, i) => (
-                    <div key={i} style={{position:'relative',aspectRatio:'1',borderRadius:'12px',overflow:'hidden',background:'var(--ui-canvas)',cursor:'pointer'}}
+                    <div key={i} style={{position:'relative',aspectRatio:'1',borderRadius:'var(--r-control)',overflow:'hidden',background:'var(--ui-canvas)',cursor:'pointer'}}
                     onClick={() => { if (confirmDeletePhoto === p.url) setConfirmDeletePhoto(null) }}>
                       <img src={p.url} alt={p.category} style={{width:'100%',height:'100%',objectFit:'cover'}} />
                       {/* Confirmation overlay */}
                       {confirmDeletePhoto === p.url && p.source === 'manual' && (
-                        <div style={{position:'absolute',inset:0,background:'rgba(239,68,68,0.92)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'8px',padding:'12px'}}>
-                          <span style={{color:'white',fontSize:'11px',fontWeight:700,textAlign:'center'}}>Supprimer cette photo ?</span>
+                        <div style={{position:'absolute',inset:0,background:'rgba(180,35,24,0.92)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'8px',padding:'12px'}}>
+                          <span style={{color:'white',fontSize: '12px',fontWeight:700,textAlign:'center'}}>Supprimer cette photo ?</span>
                           <button className="afrione-action" onClick={e => { e.stopPropagation(); removePortfolioPhoto(p.url) }}
-                            style={{padding:'6px 16px',background:'white',color:'#ef4444',border:'none',borderRadius:'8px',fontWeight:700,fontSize:'12px',cursor:'pointer'}}>
+                            style={{padding:'6px 16px',background:'white',color: 'var(--danger)',border:'none',borderRadius:'var(--r-control)',fontWeight:700,fontSize:'12px',cursor:'pointer'}}>
                             Confirmer
                           </button>
                           <button className="afrione-action" onClick={e => { e.stopPropagation(); setConfirmDeletePhoto(null) }}
-                            style={{background:'none',border:'none',color:'rgba(255,255,255,0.8)',fontSize:'11px',cursor:'pointer'}}>
+                            style={{background:'none',border:'none',color:'rgba(255,255,255,0.8)',fontSize: '12px',cursor:'pointer'}}>
                             Annuler
                           </button>
                         </div>
                       )}
-                      <div style={{position:'absolute',inset:0,background:'linear-gradient(transparent 40%,rgba(61,72,82,0.75))',display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'8px',pointerEvents: confirmDeletePhoto === p.url ? 'none' : 'auto'}}>
+                      <div style={{position:'absolute',inset:0,background:'linear-gradient(transparent 40%,rgba(31,26,23,0.75))',display:'flex',flexDirection:'column',justifyContent:'space-between',padding:'8px',pointerEvents: confirmDeletePhoto === p.url ? 'none' : 'auto'}}>
                         {p.source === 'manual' && (
                           <button className="afrione-action afrione-action--icon"
                             onClick={e => { e.stopPropagation(); removePortfolioPhoto(p.url) }}
@@ -1382,11 +1377,11 @@ export default function ArtisanDashboardPage() {
                           </button>
                         )}
                         {p.source === 'auto' && (
-                          <span style={{alignSelf:'flex-end',fontSize:'10px',color:'white',background:'rgba(43,107,62,0.85)',padding:'2px 8px',borderRadius:'4px',fontWeight:600}}>Mission</span>
+                          <span style={{alignSelf:'flex-end',fontSize: '12px',color:'white',background:'rgba(31,107,58,0.85)',padding:'2px 8px',borderRadius:'4px',fontWeight:600}}>Mission</span>
                         )}
                         <div>
-                          <div style={{fontSize:'11px',color:'#FFFFFF',fontWeight:600}}>{p.category}</div>
-                          {p.date && <div style={{fontSize:'10px',color:'rgba(255,255,255,0.75)'}}>{new Date(p.date).toLocaleDateString('fr-FR')}</div>}
+                          <div style={{fontSize: '12px',color:'#FFFFFF',fontWeight:600}}>{p.category}</div>
+                          {p.date && <div style={{fontSize: '12px',color:'rgba(255,255,255,0.75)'}}>{new Date(p.date).toLocaleDateString('fr-FR')}</div>}
                         </div>
                       </div>
                     </div>
@@ -1394,7 +1389,7 @@ export default function ArtisanDashboardPage() {
                   {/* Zone d'ajout rapide */}
                   <div
                     onClick={() => portfolioInputRef.current?.click()}
-                    style={{aspectRatio:'1',borderRadius:'12px',border:'2px dashed var(--ui-border)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'8px',cursor:'pointer',background:'var(--ui-canvas)',transition:'all 0.2s'}}
+                    style={{aspectRatio:'1',borderRadius:'var(--r-control)',border:'2px dashed var(--ui-border)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'8px',cursor:'pointer',background:'var(--ui-canvas)',transition:'all 0.2s'}}
                   >
                     <Plus size={24} style={{color:'var(--ui-border)'}} />
                     <span style={{fontSize:'12px',color:'var(--ui-muted)'}}>Ajouter</span>
@@ -1404,7 +1399,7 @@ export default function ArtisanDashboardPage() {
             </div>
 
             {/* Info box */}
-            <div style={{padding:'16px',background:'rgba(232,93,38,0.05)',border:'1px solid rgba(232,93,38,0.15)',borderRadius:'12px',fontSize:'13px',color:'var(--ui-muted)',lineHeight:'1.6'}}>
+            <div style={{padding:'16px',background:'rgba(232,93,38,0.05)',border:'1px solid rgba(232,93,38,0.15)',borderRadius:'var(--r-control)',fontSize:'13px',color:'var(--ui-muted)',lineHeight:'1.6'}}>
               <UiLightbulb className="ui-glyph" aria-hidden="true" /> <strong style={{color:'var(--ui-ink)'}}>Comment fonctionne votre portfolio ?</strong><br/>
               Les photos "AVANT / APRÈS" que vous prenez à la fin de chaque mission sont automatiquement ajoutées ici.<br/>
               Vous pouvez aussi uploader des photos de missions passées pour enrichir votre profil dès aujourd'hui.
@@ -1416,26 +1411,26 @@ export default function ArtisanDashboardPage() {
         {tab === 'wallet' && (
           <div style={{display:'flex',flexDirection:'column',gap:'16px'}}>
             <div className="acard" style={{padding:'32px',textAlign:'center'}}>
-              <div style={{fontSize:'13px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)',marginBottom:'8px',textTransform:'uppercase',letterSpacing:'0.1em'}}>Solde disponible</div>
+              <div style={{fontSize:'13px',color:'var(--ui-muted)',fontFamily: 'var(--font-body)',marginBottom:'8px',textTransform: 'none',letterSpacing: '0'}}>Solde disponible</div>
               <div className="font-display" style={{fontSize:'52px',fontWeight:700,color:'var(--ui-ink)',marginBottom:'4px'}}>
                 {(wallet?.balance_available || 0).toLocaleString()}
               </div>
               <div style={{color:'var(--ui-muted)',marginBottom:'24px',fontFamily: 'var(--font-body)',fontSize:'14px'}}>FCFA</div>
-              <p style={{margin:'0 auto',maxWidth:'38ch',padding:'12px 14px',borderRadius:'14px',background:'#fff1e8',color:'#7a2e0e',fontSize:'13.5px',lineHeight:1.5}}>
+              <p style={{margin:'0 auto',maxWidth:'38ch',padding:'12px 14px',borderRadius:'var(--r-card)',background: 'var(--accent-tint)',color: 'var(--accent-ink)',fontSize:'13.5px',lineHeight:1.5}}>
                 Le retrait de votre solde n’est pas encore disponible dans l’application. Écrivez-nous depuis la page d’aide pour demander un virement.
               </p>
-              <div style={{marginTop:'12px'}}><Link href="/aide" style={{color:'#9a3412',fontWeight:700,fontSize:'14px'}}>Ouvrir l’aide</Link></div>
+              <div style={{marginTop:'12px'}}><Link href="/aide" style={{color: 'var(--accent-ink)',fontWeight:700,fontSize:'14px'}}>Ouvrir l’aide</Link></div>
             </div>
             <div style={{display:'grid',gridTemplateColumns:'1fr 1fr 1fr',gap:'12px'}}>
               {[
-                { label: 'En escrow', value: wallet?.balance_escrow || 0, color: '#C9A84C' },
-                { label: 'Total gagné', value: wallet?.total_earned || 0, color: '#2B6B3E' },
+                { label: 'En escrow', value: wallet?.balance_escrow || 0, color: 'var(--wait)' },
+                { label: 'Total gagné', value: wallet?.total_earned || 0, color: 'var(--ok)' },
                 { label: 'Missions', value: completedMissions.length, color: 'gradient', suffix: '' },
               ].map(item => (
-                <div key={item.label} style={{background:'#FFFFFF',boxShadow:NEU_SHADOW,borderRadius:'20px',padding:'16px',textAlign:'center'}}>
-                  <div style={{fontSize:'11px',color:'var(--ui-muted)',marginBottom:'6px'}}>{item.label}</div>
+                <div key={item.label} style={{background:'#FFFFFF',boxShadow:NEU_SHADOW,borderRadius:'var(--r-card)',padding:'16px',textAlign:'center'}}>
+                  <div style={{fontSize: '12px',color:'var(--ui-muted)',marginBottom:'6px'}}>{item.label}</div>
                   <div className={`font-display${item.color === 'gradient' ? ' afrione-gradient-text' : ''}`} style={{fontSize:'20px',fontWeight:700,color:item.color === 'gradient' ? undefined : item.color}}>{item.value.toLocaleString()}</div>
-                  {'suffix' in item ? null : <div style={{fontSize:'10px',color:'var(--ui-muted)'}}>FCFA</div>}
+                  {'suffix' in item ? null : <div style={{fontSize: '12px',color:'var(--ui-muted)'}}>FCFA</div>}
                 </div>
               ))}
             </div>
@@ -1454,17 +1449,17 @@ export default function ArtisanDashboardPage() {
                 <div>
                   {completedMissions.slice(0, 10).map((m: any, i: number) => (
                     <div key={m.id} style={{display:'flex',alignItems:'center',gap:'12px',padding:'14px 20px',borderBottom: i < Math.min(completedMissions.length, 10) - 1 ? '1px solid var(--ui-canvas)' : 'none'}}>
-                      <div style={{width:'36px',height:'36px',background:'rgba(43,107,62,0.1)',borderRadius:'10px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontSize:'16px'}}><UiCircle className="ui-glyph" aria-hidden="true" /></div>
+                      <div style={{width:'36px',height:'36px',background:'rgba(31,107,58,0.1)',borderRadius:'var(--r-control)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,fontSize:'16px'}}><UiCircle className="ui-glyph" aria-hidden="true" /></div>
                       <div style={{flex:1,minWidth:0}}>
                         <div style={{fontWeight:600,fontSize:'13px',color:'var(--ui-ink)'}}>{m.category || 'Intervention'}</div>
-                        <div style={{fontSize:'11px',color:'var(--ui-muted)',marginTop:'2px'}}>
+                        <div style={{fontSize: '12px',color:'var(--ui-muted)',marginTop:'2px'}}>
                           {m.completed_at ? new Date(m.completed_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—'}
                         </div>
                       </div>
                       {m.total_price > 0 && (
                         <div style={{textAlign:'right',flexShrink:0}}>
-                          <div style={{fontWeight:700,fontSize:'14px',color:'#2B6B3E',fontFamily: 'var(--font-body)'}}>+{m.total_price.toLocaleString()}</div>
-                          <div style={{fontSize:'10px',color:'var(--ui-muted)'}}>FCFA</div>
+                          <div style={{fontWeight:700,fontSize:'14px',color: 'var(--ok)',fontFamily: 'var(--font-body)'}}>+{m.total_price.toLocaleString()}</div>
+                          <div style={{fontSize: '12px',color:'var(--ui-muted)'}}>FCFA</div>
                         </div>
                       )}
                     </div>

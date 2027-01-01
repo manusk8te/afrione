@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Zap, Clock, Users, ArrowRight, Shield, ChevronRight, CheckCircle } from 'lucide-react'
 import SuppliesNotice from '@/components/pricing/SuppliesNotice'
 import Navbar from '@/components/layout/Navbar'
+import PageHeader from '@/components/layout/PageHeader'
 import { supabase } from '@/lib/supabase'
 import JekoCheckoutButton from '@/components/payment/JekoCheckoutButton'
 import { openJekoCheckout } from '@/lib/open-jeko-checkout'
@@ -16,7 +17,7 @@ const NEU_SMALL  = 'var(--ui-shadow-soft)'
 
 const syne = { fontFamily: "'Satoshi', sans-serif" }  as const
 const body = { fontFamily: "'Inter', sans-serif" }    as const
-const mono = { fontFamily: "'Tahoma', sans-serif" }   as const
+const mono = { fontFamily: 'var(--font-body)' }   as const
 
 function ModeSelectContent() {
   const router       = useRouter()
@@ -91,44 +92,31 @@ function ModeSelectContent() {
 
       <style>{`@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}} @keyframes pulse{0%,100%{opacity:0.4}50%{opacity:1}}`}</style>
 
-      <div style={{ maxWidth: '640px', margin: '0 auto', padding: '96px 16px 64px' }}>
+      <PageHeader underNav width="form" title="Comment voulez-vous procéder ?" subtitle={[category, displayPrice].filter(Boolean).join(', ')} />
+      <div style={{ maxWidth: '704px', margin: '0 auto', padding: '32px 16px 64px' }}>
         {quoteError && <p role="alert">{quoteError}</p>}
-        {quote&&<section style={{padding:16,border:'1px solid #CBD5E1',borderRadius:12,marginBottom:16}}><p>Prestation : {quote.service_total?.toLocaleString('fr-FR')??'à confirmer'} FCFA · Fournitures supplémentaires confirmées : {quote.materials_total.toLocaleString('fr-FR')} FCFA</p>{quote.needs_quote&&<Link href={`/diagnostic?mission=${missionId}`}>Préciser le devis et les fournitures avant paiement</Link>}</section>}
+        {quote&&<section style={{padding:16,border:'1px solid #d5cdc5',borderRadius:'var(--r-control)',marginBottom:16}}><p>Prestation : {quote.service_total?.toLocaleString('fr-FR')??'à confirmer'} FCFA · Fournitures supplémentaires confirmées : {quote.materials_total.toLocaleString('fr-FR')} FCFA</p>{quote.needs_quote&&<Link href={`/diagnostic?mission=${missionId}`}>Préciser le devis et les fournitures avant paiement</Link>}</section>}
 
         {quote && <SuppliesNotice sources={quote.sources} />}
-
-        {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(232,93,38,0.08)', border: '1px solid rgba(232,93,38,0.2)', borderRadius: '20px', padding: '5px 14px', marginBottom: '16px' }}>
-            <Zap size={11} color="#E85D26" />
-            <span style={{ ...mono, fontSize: '10px', color: '#E85D26', letterSpacing: '0.1em' }}>CHOISIR MON MODE</span>
-          </div>
-          <h1 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(26px, 5vw, 38px)', color: 'var(--ui-ink)', marginBottom: '8px', lineHeight: 1.1 }}>
-            Comment tu veux procéder ?
-          </h1>
-          <p style={{ ...body, fontSize: '15px', color: 'var(--ui-muted)', lineHeight: 1.6 }}>
-            {category} · {displayPrice}
-          </p>
-        </div>
 
         {assigned && missionId ? (
           <section className="card" style={{ padding: 20 }}>
             {payable ? <JekoCheckoutButton missionId={missionId} /> : <p>Le paiement Jèko est disponible après confirmation du devis.</p>}
-            <p><Link href={`/warroom/${encodeURIComponent(missionId)}#paiement-jeko`}>Retour à la mission</Link></p>
+            <p><Link className="link-inline" href={`/warroom/${encodeURIComponent(missionId)}#paiement-jeko`}>Retour à la mission</Link></p>
           </section>
         ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
 
           {/* ── Résumé IA diagnostic ──────────────────────────────────────── */}
           {summary && (
-            <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1px solid rgba(232,93,38,0.25)', padding: '18px 20px', boxShadow: NEU_SMALL }}>
+            <div style={{ background: '#FFFFFF', borderRadius: 'var(--r-card)', border: '1px solid rgba(232,93,38,0.25)', padding: '18px 20px', boxShadow: NEU_SMALL }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-                <div style={{ width: '28px', height: '28px', borderRadius: '8px', background: 'linear-gradient(135deg,#E85D26,#ff7043)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: '28px', height: '28px', borderRadius: 'var(--r-control)', background: 'linear-gradient(135deg,#cf450d,#cf450d)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Zap size={13} color="white" />
                 </div>
                 <div>
-                  <div style={{ fontSize: '9px', fontWeight: 700, color: '#E85D26', letterSpacing: '0.1em', fontFamily: 'var(--font-body)' }}>ANALYSE IA</div>
-                  <div style={{ fontSize: '10px', color: '#8B95A5' }}>Résumé de votre situation</div>
+                  <div style={{ fontSize: '12px', fontWeight: 700, color: 'var(--accent)', letterSpacing: '0', fontFamily: 'var(--font-body)' }}>Analyse IA</div>
+                  <div style={{ fontSize: '12px', color: 'var(--ui-muted)' }}>Résumé de votre situation</div>
                 </div>
               </div>
               <p style={{ fontSize: '14px', color: 'var(--ui-ink)', lineHeight: 1.65, margin: 0 }}>{summary}</p>
@@ -141,7 +129,7 @@ function ModeSelectContent() {
             disabled={!!loading||!price||!workflow?.jeko_checkout_enabled}
             style={{
               width: '100%', textAlign: 'left', border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
-              background: 'white', borderRadius: '24px', padding: '28px',
+              background: 'white', borderRadius: 'var(--r-card)', padding: '28px',
               boxShadow: loading === 'urgent' ? NEU_SHADOW : NEU_SHADOW,
               transition: 'box-shadow 0.25s, transform 0.25s',
               opacity: loading && loading !== 'urgent' ? 0.5 : 1,
@@ -152,7 +140,7 @@ function ModeSelectContent() {
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
 
               {/* Icône */}
-              <div style={{ flexShrink: 0, width: '56px', height: '56px', borderRadius: '16px', background: 'linear-gradient(135deg, #E85D26, #ff7043)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 20px rgba(232,93,38,0.35)' }}>
+              <div style={{ flexShrink: 0, width: '56px', height: '56px', borderRadius: 'var(--r-card)', background: 'var(--accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 20px rgba(232,93,38,0.35)' }}>
                 {loading === 'urgent'
                   ? <div style={{ width: '22px', height: '22px', border: '2.5px solid rgba(255,255,255,0.4)', borderTop: '2.5px solid white', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
                   : <Zap size={24} color="white" />
@@ -161,16 +149,16 @@ function ModeSelectContent() {
 
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <span style={{ ...syne, fontWeight: 800, fontSize: '20px', color: 'var(--ui-ink)' }}>Mode Urgent</span>
+                  <span style={{ ...syne, fontWeight: 700, fontSize: '20px', color: 'var(--ui-ink)' }}>Mode Urgent</span>
                 </div>
                 <p style={{ ...body, fontSize: '14px', color: 'var(--ui-muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
-                  Les artisans disponibles les plus pertinents reçoivent ta demande. Le premier qui accepte est affecté à ton intervention.
+                  Les artisans disponibles les plus pertinents reçoivent votre demande. Le premier qui accepte prend l’intervention.
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
                   {[
-                    { text: 'Choisis ton moyen de paiement sur Jèko' },
-                    { text: 'Suis l’artisan sur AfriOne dès qu’il accepte' },
+                    { text: 'Choisissez votre moyen de paiement sur Jèko' },
+                    { text: 'Suivez l’artisan sur AfriOne dès qu’il accepte' },
                   ].map(({ text }) => (
                     <div key={text} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <CheckCircle size={14} aria-hidden="true" />
@@ -181,12 +169,12 @@ function ModeSelectContent() {
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '16px', borderTop: '1px solid var(--ui-border)' }}>
                   <div>
-                    <div style={{ ...mono, fontSize: '22px', fontWeight: 700, color: '#E85D26' }}>
+                    <div style={{ ...mono, fontSize: '22px', fontWeight: 700, color: 'var(--accent)' }}>
                       {displayPrice}
                     </div>
-                    <div style={{ ...mono, fontSize: '10px', color: '#8B95A5', marginTop: '2px' }}>Montant à payer</div>
+                    <div style={{ ...mono, fontSize: '12px', color: 'var(--ui-muted)', marginTop: '2px' }}>Montant à payer</div>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'linear-gradient(135deg, #E85D26, #ff7043)', borderRadius: '12px', padding: '10px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--accent)', borderRadius: 'var(--r-control)', padding: '10px 16px' }}>
                     <span style={{ ...syne, fontWeight: 700, fontSize: '14px', color: 'white' }}>{workflow?.jeko_checkout_enabled ? 'Payer avec Jèko' : 'Paiement en cours d’activation'}</span>
                     <ArrowRight size={16} color="white" />
                   </div>
@@ -201,7 +189,7 @@ function ModeSelectContent() {
             disabled={!!loading}
             style={{
               width: '100%', textAlign: 'left', border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
-              background: 'white', borderRadius: '24px', padding: '28px',
+              background: 'white', borderRadius: 'var(--r-card)', padding: '28px',
               boxShadow: NEU_SHADOW,
               transition: 'box-shadow 0.25s, transform 0.25s',
               opacity: loading && loading !== 'standard' ? 0.5 : 1,
@@ -211,7 +199,7 @@ function ModeSelectContent() {
           >
             <div style={{ display: 'flex', alignItems: 'flex-start', gap: '16px' }}>
 
-              <div style={{ flexShrink: 0, width: '56px', height: '56px', borderRadius: '16px', background: 'linear-gradient(135deg, #2B6B3E, #38a169)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 20px rgba(43,107,62,0.25)' }}>
+              <div style={{ flexShrink: 0, width: '56px', height: '56px', borderRadius: 'var(--r-card)', background: 'var(--ok)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 20px rgba(31,107,58,0.25)' }}>
                 {loading === 'standard'
                   ? <div style={{ width: '22px', height: '22px', border: '2.5px solid rgba(255,255,255,0.4)', borderTop: '2.5px solid white', borderRadius: '50%', animation: 'spin 1s linear infinite' }} />
                   : <Users size={24} color="white" />
@@ -220,10 +208,10 @@ function ModeSelectContent() {
 
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <span style={{ ...syne, fontWeight: 800, fontSize: '20px', color: 'var(--ui-ink)' }}>Mode Standard</span>
+                  <span style={{ ...syne, fontWeight: 700, fontSize: '20px', color: 'var(--ui-ink)' }}>Mode Standard</span>
                 </div>
                 <p style={{ ...body, fontSize: '14px', color: 'var(--ui-muted)', lineHeight: 1.6, margin: '0 0 16px' }}>
-                  Consulte les artisans disponibles du métier demandé et échange sur ton besoin avant de convenir d’un devis.
+                  Consultez les artisans disponibles et échangez sur votre besoin avant de convenir d’un devis.
                 </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
@@ -240,10 +228,10 @@ function ModeSelectContent() {
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '16px', borderTop: '1px solid var(--ui-border)' }}>
-                  <div style={{ ...body, fontSize: '13px', color: '#8B95A5' }}>
+                  <div style={{ ...body, fontSize: '13px', color: 'var(--ui-muted)' }}>
                     Prix négocié avec l'artisan
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#2B6B3E', borderRadius: '12px', padding: '10px 16px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'var(--ok)', borderRadius: 'var(--r-control)', padding: '10px 16px' }}>
                     <span style={{ ...syne, fontWeight: 700, fontSize: '14px', color: 'white' }}>Choisir</span>
                     <ChevronRight size={16} color="white" />
                   </div>
@@ -255,17 +243,17 @@ function ModeSelectContent() {
           {/* ── Séparateur ──────────────────────────────────────────────────── */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '4px 0' }}>
             <div style={{ flex: 1, height: '1px', background: 'var(--ui-border)' }} />
-            <span style={{ ...mono, fontSize: '10px', color: '#8B95A5', letterSpacing: '0.08em' }}>OU</span>
+            <span style={{ ...mono, fontSize: '12px', color: 'var(--ui-muted)', letterSpacing: '0' }}>OU</span>
             <div style={{ flex: 1, height: '1px', background: 'var(--ui-border)' }} />
           </div>
 
           {/* ── Mode Libre ─────────────────────────────────────────────────── */}
           <Link href="/artisans"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '14px', background: 'white', borderRadius: '16px', textDecoration: 'none', boxShadow: NEU_SMALL, transition: 'box-shadow 0.2s' }}
+            style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', padding: '14px', background: 'white', borderRadius: 'var(--r-card)', textDecoration: 'none', boxShadow: NEU_SMALL, transition: 'box-shadow 0.2s' }}
             onMouseEnter={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SHADOW}
             onMouseLeave={e => (e.currentTarget as HTMLElement).style.boxShadow = NEU_SMALL}>
             <span style={{ ...body, fontSize: '14px', color: 'var(--ui-muted)' }}>Pas urgent ? Parcourir les artisans librement</span>
-            <ChevronRight size={14} color="#8B95A5" />
+            <ChevronRight size={14} color="#6b615a" />
           </Link>
 
           {/* ── Badge de confiance ──────────────────────────────────────────── */}
@@ -276,8 +264,8 @@ function ModeSelectContent() {
               { Icon: Zap,    text: 'Paiement sécurisé' },
             ].map(({ Icon, text }) => (
               <div key={text} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                <Icon size={11} color="#8B95A5" />
-                <span style={{ ...mono, fontSize: '10px', color: '#8B95A5' }}>{text}</span>
+                <Icon size={11} color="#6b615a" />
+                <span style={{ ...mono, fontSize: '12px', color: 'var(--ui-muted)' }}>{text}</span>
               </div>
             ))}
           </div>

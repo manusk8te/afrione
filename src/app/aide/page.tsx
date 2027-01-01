@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import Navbar from '@/components/layout/Navbar'
+import PageHeader from '@/components/layout/PageHeader'
 import Link from 'next/link'
 import { SUPPORT_EMAIL, SUPPORT_PHONE } from '@/lib/contact'
 import { ChevronDown, MessageCircle, Phone, Mail, Zap } from 'lucide-react'
@@ -33,7 +34,7 @@ function Accordion({ q, a }: { q: string; a: string }) {
         width: '100%', textAlign: 'left',
         background: '#FFFFFF',
         border: '1.5px solid var(--ui-border)',
-        borderRadius: '16px', overflow: 'hidden',
+        borderRadius: 'var(--r-card)', overflow: 'hidden',
         transition: 'all 0.2s',
         boxShadow: NEU_SMALL,
         cursor: 'pointer', padding: 0,
@@ -41,7 +42,7 @@ function Accordion({ q, a }: { q: string; a: string }) {
     >
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '20px' }}>
         <span style={{ fontFamily: "'Satoshi', sans-serif", fontWeight: 700, color: 'var(--ui-ink)', fontSize: '14px', paddingRight: '16px' }}>{q}</span>
-        <ChevronDown size={16} style={{ color: '#8B95A5', flexShrink: 0, transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
+        <ChevronDown size={16} style={{ color: 'var(--ui-muted)', flexShrink: 0, transform: open ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }} />
       </div>
       {open && (
         <div style={{ padding: '0 20px 20px', background: 'var(--ui-canvas)', fontSize: '14px', color: 'var(--ui-muted)', lineHeight: '1.7' }}>
@@ -58,29 +59,21 @@ export default function AidePage() {
   return (
     <div style={{ minHeight: '100vh', background: 'var(--ui-canvas)' }}>
       <Navbar />
-      <div style={{ paddingTop: '96px', paddingBottom: '64px', paddingLeft: '16px', paddingRight: '16px' }}>
-        <div className="page-container" style={{ maxWidth: '768px' }}>
-
-          {/* Header */}
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
-            <span className="section-label" style={{ display: 'block', marginBottom: '8px' }}>CENTRE D'AIDE</span>
-            <h1 style={{ fontFamily: "'Satoshi', sans-serif", fontSize: '36px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '12px' }}>
-              Comment pouvons-nous<br />vous aider ?
-            </h1>
-            <p style={{ color: 'var(--ui-muted)' }}>Trouvez des réponses à vos questions ci-dessous</p>
-          </div>
+      <PageHeader underNav width="narrow" title="Comment pouvons-nous vous aider ?" subtitle="Les réponses aux questions des clients et des artisans." />
+      <div style={{ padding: '32px 0 64px' }}>
+        <div className="page-container" style={{ maxWidth: '896px' }}>
 
           {/* Quick links */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', marginBottom: '48px' }}>
             {[
-              { icon: Zap, title: 'Faire un diagnostic', href: '/diagnostic', color: '#E85D26' },
-              { icon: MessageCircle, title: 'Nous écrire', href: `mailto:${SUPPORT_EMAIL}`, color: '#E85D26' },
-              ...(SUPPORT_PHONE ? [{ icon: Phone, title: `+${SUPPORT_PHONE}`, href: `tel:+${SUPPORT_PHONE}`, color: '#C9A84C' }] : []),
+              { icon: Zap, title: 'Faire un diagnostic', href: '/diagnostic', color: 'var(--accent)' },
+              { icon: MessageCircle, title: 'Nous écrire', href: `mailto:${SUPPORT_EMAIL}`, color: 'var(--accent)' },
+              ...(SUPPORT_PHONE ? [{ icon: Phone, title: `+${SUPPORT_PHONE}`, href: `tel:+${SUPPORT_PHONE}`, color: 'var(--wait)' }] : []),
             ].map(item => (
               <Link key={item.title} href={item.href}
                 style={{
                   display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', gap: '12px',
-                  padding: '24px 16px', background: '#FFFFFF', borderRadius: '16px',
+                  padding: '24px 16px', background: '#FFFFFF', borderRadius: 'var(--r-card)',
                   border: '1.5px solid var(--ui-border)',
                   boxShadow: NEU_SHADOW,
                   textDecoration: 'none',
@@ -102,14 +95,14 @@ export default function AidePage() {
           </div>
 
           {/* Tab */}
-          <div style={{ display: 'flex', background: 'var(--ui-canvas)', border: '1.5px solid var(--ui-border)', borderRadius: '16px', padding: '4px', marginBottom: '32px', boxShadow: 'var(--ui-shadow-inset)' }}>
+          <div style={{ display: 'flex', background: 'var(--ui-canvas)', border: '1.5px solid var(--ui-border)', borderRadius: 'var(--r-card)', padding: '4px', marginBottom: '32px', boxShadow: 'var(--ui-shadow-inset)' }}>
             {[
               { id: 'client' as const, label: 'Questions clients' },
               { id: 'artisan' as const, label: 'Questions artisans' },
             ].map(t => (
               <button className="afrione-action" key={t.id} onClick={() => setTab(t.id)}
                 style={{
-                  flex: 1, padding: '10px', fontSize: '14px', fontWeight: 600, borderRadius: '12px', border: 'none', cursor: 'pointer',
+                  flex: 1, padding: '10px', fontSize: '14px', fontWeight: 600, borderRadius: 'var(--r-control)', border: 'none', cursor: 'pointer',
                   transition: 'all 0.2s',
                   background: tab === t.id ? '#FFFFFF' : 'transparent',
                   color: tab === t.id ? 'var(--ui-ink)' : 'var(--ui-muted)',
@@ -127,7 +120,7 @@ export default function AidePage() {
 
           {/* Contact CTA */}
           <div style={{
-            marginTop: '48px', background: '#FFFFFF', borderRadius: '20px', padding: '32px', textAlign: 'center',
+            marginTop: '48px', background: '#FFFFFF', borderRadius: 'var(--r-card)', padding: '32px', textAlign: 'center',
             boxShadow: NEU_SHADOW, border: '1.5px solid var(--ui-border)',
           }}>
             <h2 style={{ fontFamily: "'Satoshi', sans-serif", fontSize: '22px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '8px' }}>
@@ -137,14 +130,14 @@ export default function AidePage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
               <Link href={`mailto:${SUPPORT_EMAIL}`}
                 className="afrione-gradient"
-                style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'white', padding: '12px 24px', borderRadius: '12px', fontWeight: 600, textDecoration: 'none', fontSize: '14px' }}>
+                style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'white', padding: '12px 24px', borderRadius: 'var(--r-control)', fontWeight: 600, textDecoration: 'none', fontSize: '14px' }}>
                 <Mail size={16} /> Envoyer un email
               </Link>
               {SUPPORT_PHONE && <Link className="afrione-action" href={`https://wa.me/${SUPPORT_PHONE}`} target="_blank"
                 style={{
                   display: 'flex', alignItems: 'center', gap: '8px',
                   background: '#FFFFFF', border: '1.5px solid var(--ui-border)',
-                  color: 'var(--ui-ink)', padding: '12px 24px', borderRadius: '12px', fontWeight: 600,
+                  color: 'var(--ui-ink)', padding: '12px 24px', borderRadius: 'var(--r-control)', fontWeight: 600,
                   textDecoration: 'none', fontSize: '14px',
                   boxShadow: NEU_SMALL, transition: 'box-shadow 0.15s',
                 }}>
