@@ -14,7 +14,7 @@ export default function TradeCard({ href, label, photo, position }: Props) {
     <Link href={href} className="home-trade-card" aria-label={`Voir les artisans : ${label}`}>
       <div className="home-trade-card__media">
         <img className="home-trade-card__photo" src={photo} alt="" loading="lazy" decoding="async"
-          width={623} height={623} style={{ objectPosition: position }} />
+          width={800} height={450} style={{ objectPosition: position }} />
       </div>
       <div className="home-trade-card__band">
         <span className="home-trade-card__label">{label}</span>

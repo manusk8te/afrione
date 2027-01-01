@@ -36,14 +36,14 @@ function BlurText({ text, className, style }: { text: string; className?: string
 
 /* ─── Static data ─────────────────────────────────────────────────────────── */
 const SERVICES = [
-  { Icon: Droplets,   label: 'Plomberie',     metier: 'Plomberie',     photo: '/editorial/metier-plomberie.webp', position: '50% 50%' },
-  { Icon: Zap,        label: 'Électricité',   metier: 'Électricité',   photo: '/editorial/metier-electricite.webp', position: '50% 50%' },
-  { Icon: Hammer,     label: 'Maçonnerie',    metier: 'Maçonnerie',    photo: '/editorial/metier-maconnerie.webp', position: '50% 50%' },
-  { Icon: Paintbrush, label: 'Peinture',      metier: 'Peinture',      photo: '/editorial/metier-peinture.webp', position: '50% 50%' },
-  { Icon: Ruler,      label: 'Menuiserie',    metier: 'Menuiserie',    photo: '/editorial/metier-menuiserie.webp', position: '50% 50%' },
-  { Icon: Wind,       label: 'Climatisation', metier: 'Climatisation', photo: '/editorial/metier-climatisation.webp', position: '50% 50%' },
-  { Icon: Lock,       label: 'Serrurerie',    metier: 'Serrurerie',    photo: '/editorial/metier-serrurerie.webp', position: '50% 50%' },
-  { Icon: LayoutGrid, label: 'Carrelage',     metier: 'Carrelage',     photo: '/editorial/metier-carrelage.webp', position: '50% 50%' },
+  { Icon: Droplets,   label: 'Plomberie',     metier: 'Plomberie',     photo: '/editorial/metier-plomberie-2027.webp', position: '50% 50%' },
+  { Icon: Zap,        label: 'Électricité',   metier: 'Électricité',   photo: '/editorial/metier-electricite-2027.webp', position: '50% 50%' },
+  { Icon: Hammer,     label: 'Maçonnerie',    metier: 'Maçonnerie',    photo: '/editorial/metier-maconnerie-2027.webp', position: '50% 50%' },
+  { Icon: Paintbrush, label: 'Peinture',      metier: 'Peinture',      photo: '/editorial/metier-peinture-2027.webp', position: '50% 50%' },
+  { Icon: Ruler,      label: 'Menuiserie',    metier: 'Menuiserie',    photo: '/editorial/metier-menuiserie-2027.webp', position: '50% 50%' },
+  { Icon: Wind,       label: 'Climatisation', metier: 'Climatisation', photo: '/editorial/metier-climatisation-2027.webp', position: '50% 50%' },
+  { Icon: Lock,       label: 'Serrurerie',    metier: 'Serrurerie',    photo: '/editorial/metier-serrurerie-2027.webp', position: '50% 50%' },
+  { Icon: LayoutGrid, label: 'Carrelage',     metier: 'Carrelage',     photo: '/editorial/metier-carrelage-2027.webp', position: '50% 50%' },
 ]
 
 const METIER_ICON_MAP: Record<string, React.ElementType> = {
@@ -162,8 +162,8 @@ export default function HomePage() {
 
             </motion.div>
             <figure className="home-hero-visual">
-              <img src="/editorial/accueil-diagnostic-vocal.webp" alt="Illustration du concept de diagnostic vocal AfriOne, devant une scène d’accueil à domicile" width={1439} height={810} fetchPriority="high" decoding="async" />
-              <figcaption className="home-hero-visual-caption">Illustration du parcours vocal envisagé</figcaption>
+              <img src="/editorial/accueil-diagnostic-vocal-original.webp" alt="Illustration du concept de diagnostic vocal AfriOne, avec un artisan reçu à domicile" width={1440} height={810} fetchPriority="high" decoding="async" />
+              <figcaption className="home-hero-visual-caption">Aperçu du parcours vocal envisagé</figcaption>
             </figure>
           </div>
 
@@ -217,7 +217,7 @@ export default function HomePage() {
               </motion.div>
             </div>
 
-            <motion.div variants={stagger} className="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-5">
+            <motion.div variants={stagger} className="home-service-grid">
               {SERVICES.map(({ label, metier, photo, position }) => (
                 <motion.div key={label} variants={fadeUp}>
                   <TradeCard
@@ -234,58 +234,37 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━ HOW IT WORKS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section style={{ background: W, padding: '80px 16px' }}>
+      <section className="home-how-section">
         <div className="page-container">
-          <div className="grid grid-cols-1 md:grid-cols-[1fr_1.5fr_0.85fr] gap-12 items-start">
-
-            <div>
-              <span style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em' }}>COMMENT ÇA MARCHE</span>
-              <h2 style={{ ...syne, fontWeight: 700, fontSize: 'clamp(28px, 3.5vw, 42px)', lineHeight: 1.05, color: T1, marginTop: '12px', marginBottom: '16px' }}>
-                Simple.<br />Rapide.<br />Sécurisé.
+          <div className="home-how-panel">
+            <div className="home-how-content">
+              <h2 className="home-how-title" style={{ ...syne, fontWeight: 700 }}>
+                Comment ça marche ?
               </h2>
-              <p style={{ ...body, fontSize: '14px', color: T2, lineHeight: 1.7, maxWidth: '38ch' }}>
-                De la description du problème à la validation finale, tout se passe sur AfriOne.
-                Transparent, à chaque étape.
+              <p className="home-how-intro" style={{ ...body }}>
+                De votre demande à la fin de l’intervention, suivez chaque étape sur AfriOne.
               </p>
-              <Link href="/diagnostic" className="btn-primary"
-                style={{ ...syne, marginTop: '32px', fontSize: '14px', fontWeight: 700, textDecoration: 'none', cursor: 'pointer', borderRadius: '12px' }}>
-                Essayer maintenant <ArrowRight size={15} />
+              <ol className="home-how-steps">
+                {STEPS.map((step) => {
+                  const { Icon } = step
+                  return (
+                    <li key={step.num} className="home-how-step">
+                      <span className="home-how-icon"><Icon size={20} aria-hidden="true" /></span>
+                      <div>
+                        <h3 style={{ ...syne, fontWeight: 700 }}>{step.title}</h3>
+                        <p style={{ ...body }}>{step.desc}</p>
+                      </div>
+                    </li>
+                  )
+                })}
+              </ol>
+              <Link href="/diagnostic" className="btn-primary home-how-cta">
+                Décrire mon besoin <ArrowRight size={15} aria-hidden="true" />
               </Link>
             </div>
-
-            <motion.div variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}
-              className="flex flex-col gap-4">
-              {STEPS.map((step) => {
-                const { Icon } = step
-                return (
-                  <motion.div key={step.num} variants={fadeUp}
-                    style={{ background: W, borderRadius: '24px', padding: '22px 26px', display: 'flex', gap: '20px', boxShadow: NEU_SHADOW, transition: 'box-shadow 0.3s ease-out, transform 0.3s ease-out' }}
-                    onMouseEnter={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_HOVER; el.style.transform = 'translateY(-1px)' }}
-                    onMouseLeave={e => { const el = e.currentTarget as HTMLElement; el.style.boxShadow = NEU_SHADOW; el.style.transform = '' }}>
-                    <div style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px', paddingTop: '2px' }}>
-                      <div style={{ width: '52px', height: '52px', borderRadius: '16px', boxShadow: NEU_INSET, background: W, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                        <div className="afrione-gradient" style={{ width: '38px', height: '38px', borderRadius: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                          <Icon size={19} color="white" />
-                        </div>
-                      </div>
-                      <span style={{ ...mono, fontSize: '9px', color: 'rgba(232,93,38,0.55)', letterSpacing: '0.05em' }}>{step.num}</span>
-                    </div>
-                    <div style={{ paddingTop: '4px' }}>
-                      <h3 style={{ ...syne, fontWeight: 700, fontSize: '16px', color: T1, marginBottom: '6px' }}>{step.title}</h3>
-                      <p style={{ ...body, fontSize: '13px', color: T2, lineHeight: 1.65 }}>{step.desc}</p>
-                    </div>
-                  </motion.div>
-                )
-              })}
-            </motion.div>
-
-            {/* Photo présentation */}
-            <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-60px' }}
-              className="hidden md:block"
-              style={{ borderRadius: '24px', overflow: 'hidden', position: 'sticky', top: '96px' }}>
-              <img src="/editorial/intervention.webp" alt="Un électricien échange avec son client après une intervention" width={1122} height={1402} loading="lazy" decoding="async" className="home-editorial-portrait" />
-            </motion.div>
-
+            <figure className="home-how-photo">
+              <img src="/editorial/intervention.webp" alt="Un professionnel échange avec son client à domicile" width={1122} height={1402} loading="lazy" decoding="async" />
+            </figure>
           </div>
         </div>
       </section>
