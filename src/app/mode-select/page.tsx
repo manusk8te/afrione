@@ -6,8 +6,8 @@ import { Zap, Clock, Users, ArrowRight, Shield, ChevronRight, CheckCircle } from
 import SuppliesNotice from '@/components/pricing/SuppliesNotice'
 import Navbar from '@/components/layout/Navbar'
 import { supabase } from '@/lib/supabase'
-import JekoCheckoutButton from '@/components/payment/JekoCheckoutButton'
-import { openJekoCheckout } from '@/lib/open-jeko-checkout'
+import PaymentCheckoutButton from '@/components/payment/PaymentCheckoutButton'
+import { openPaymentCheckout } from '@/lib/open-payment-checkout'
 import { clientApi } from '@/lib/client-api'
 
 const NEU_SHADOW = 'var(--ui-shadow-card)'
@@ -32,7 +32,9 @@ function ModeSelectContent() {
 
   const [loading,       setLoading]       = useState<'urgent' | 'standard' | null>(null)
   const [workflow, setWorkflow] = useState<{
-    jeko_checkout_enabled: boolean
+    payment_checkout_enabled: boolean
+    payment_provider: 'jeko' | 'fineopay'
+    payment_sandbox: boolean
     mission: { status: string; artisan_id: string | null; is_test: boolean; logic_version: number; provider_accepted_at: string | null; price_confirmed_version: number | null }
   } | null>(null)
 
@@ -63,9 +65,9 @@ function ModeSelectContent() {
       try {
         if (!missionId) throw new Error('Commencez par un diagnostic.')
         setQuoteError('')
-        window.location.assign(await openJekoCheckout(missionId, true))
+        window.location.assign(await openPaymentCheckout(missionId, true))
       } catch (error) {
-        setQuoteError(error instanceof Error ? error.message : 'Le paiement Jèko est indisponible.')
+        setQuoteError(error instanceof Error ? error.message : 'Le paiement est indisponible.')
         setLoading(null)
       }
       return
@@ -77,8 +79,8 @@ function ModeSelectContent() {
   }
 
   const assigned = workflow?.mission.artisan_id
-  const payable = workflow?.jeko_checkout_enabled && workflow.mission.status === 'negotiation'
-    && !workflow.mission.is_test && workflow.mission.logic_version >= 2
+  const payable = workflow?.payment_checkout_enabled && workflow.mission.status === 'negotiation'
+    && (!workflow.mission.is_test || workflow.payment_sandbox) && workflow.mission.logic_version >= 2
     && workflow.mission.provider_accepted_at && workflow.mission.price_confirmed_version && price
 
   const displayPrice = price
@@ -113,7 +115,7 @@ function ModeSelectContent() {
 
         {assigned && missionId ? (
           <section className="card" style={{ padding: 20 }}>
-            {payable ? <JekoCheckoutButton missionId={missionId} /> : <p>Le paiement Jèko est disponible après confirmation du devis.</p>}
+            {payable ? <PaymentCheckoutButton missionId={missionId} provider={workflow?.payment_provider} sandbox={workflow?.payment_sandbox} /> : <p>Le paiement en ligne est disponible après confirmation du devis.</p>}
             <p><Link href={`/warroom/${encodeURIComponent(missionId)}#paiement-jeko`}>Retour à la mission</Link></p>
           </section>
         ) : (
@@ -138,7 +140,7 @@ function ModeSelectContent() {
           {/* ── Mode URGENT ────────────────────────────────────────────────── */}
           <button className="afrione-action"
             onClick={() => chooseMode('urgent')}
-            disabled={!!loading||!price||!workflow?.jeko_checkout_enabled}
+            disabled={!!loading||!price||!workflow?.payment_checkout_enabled}
             style={{
               width: '100%', textAlign: 'left', border: 'none', cursor: loading ? 'not-allowed' : 'pointer',
               background: 'white', borderRadius: '24px', padding: '28px',
@@ -169,7 +171,7 @@ function ModeSelectContent() {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '16px' }}>
                   {[
-                    { text: 'Choisis ton moyen de paiement sur Jèko' },
+                    { text: 'Choisis ton moyen de paiement sur la page sécurisée' },
                     { text: 'Suis l’artisan sur AfriOne dès qu’il accepte' },
                   ].map(({ text }) => (
                     <div key={text} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -187,7 +189,7 @@ function ModeSelectContent() {
                     <div style={{ ...mono, fontSize: '10px', color: '#8B95A5', marginTop: '2px' }}>Montant à payer</div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'linear-gradient(135deg, #E85D26, #ff7043)', borderRadius: '12px', padding: '10px 16px' }}>
-                    <span style={{ ...syne, fontWeight: 700, fontSize: '14px', color: 'white' }}>{workflow?.jeko_checkout_enabled ? 'Payer avec Jèko' : 'Paiement en cours d’activation'}</span>
+                    <span style={{ ...syne, fontWeight: 700, fontSize: '14px', color: 'white' }}>{workflow?.payment_checkout_enabled ? (workflow.payment_provider === 'fineopay' ? (workflow.payment_sandbox ? 'Payer avec FineoPay (test)' : 'Payer avec FineoPay') : 'Payer avec Jèko') : 'Paiement en cours d’activation'}</span>
                     <ArrowRight size={16} color="white" />
                   </div>
                 </div>
@@ -230,7 +232,7 @@ function ModeSelectContent() {
                   {[
                     { text: 'Profils du métier, selon les disponibilités' },
                     { text: 'Discussion avant confirmation' },
-                    { text: 'Paiement sécurisé sur Jèko du devis' },
+                    { text: 'Paiement sécurisé du devis' },
                   ].map(({ text }) => (
                     <div key={text} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                       <CheckCircle size={14} aria-hidden="true" />

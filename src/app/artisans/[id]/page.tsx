@@ -565,7 +565,7 @@ export default function ArtisanProfilePage() {
                   {[
                     { icon: Clock, text: `Réponse en ${artisan.response_time_min || 30} min` },
                     { icon: ThumbsUp, text: hasCompletedMissions ? `${artisan.success_rate || 0}% de satisfaction` : 'Aucune mission évaluée' },
-                    { icon: Shield, text: 'Paiement sécurisé via Jèko' },
+                    { icon: Shield, text: 'Paiement sécurisé en ligne' },
                   ].map(item => (
                     <div key={item.text} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px', color: 'var(--ui-muted)' }}>
                       <item.icon size={14} style={{ color: '#2B6B3E', flexShrink: 0 }} /> {item.text}

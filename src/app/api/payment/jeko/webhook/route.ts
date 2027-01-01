@@ -30,7 +30,7 @@ export async function POST(req: Request) {
   if (transactionDetails.paymentLinkId) {
     if (parsed.data.status !== 'success') return new Response(null, { status: 200 })
     const { data: checkout, error } = await supabaseAdmin.from('jeko_checkouts')
-      .select('id,store_id,amount,mission_id,urgent_before_matching').eq('payment_link_id', transactionDetails.paymentLinkId).maybeSingle()
+      .select('id,store_id,amount,mission_id,urgent_before_matching').eq('provider', 'jeko').eq('payment_link_id', transactionDetails.paymentLinkId).maybeSingle()
     if (error) return new Response(null, { status: 503 })
     if (!checkout || checkout.store_id !== storeId || parsed.data.amount?.currency !== 'XOF' ||
         parsed.data.amount.amount !== checkout.amount * 100) return new Response(null, { status: 200 })
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     return new Response(null, { status: 200 })
   }
   const { data: checkout, error } = await supabaseAdmin.from('jeko_checkouts')
-    .select('id,store_id,amount,status,request_id').eq('id', transactionDetails.reference).maybeSingle()
+    .select('id,store_id,amount,status,request_id').eq('provider', 'jeko').eq('id', transactionDetails.reference).maybeSingle()
   if (error) return new Response(null, { status: 503 })
   if (!checkout || checkout.store_id !== storeId) return new Response(null, { status: 200 })
 

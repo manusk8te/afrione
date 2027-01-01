@@ -3,7 +3,7 @@ import {z} from 'zod'
 import {authenticate,resolveMissionViewer} from '@/lib/mission-auth'
 import {supabaseAdmin} from '@/lib/supabase'
 import {sendPushToUser} from '@/lib/push'
-import {jekoSettings} from '@/lib/jeko-checkout'
+import {paymentAvailability} from '@/lib/payment-provider'
 export const dynamic='force-dynamic'
 const input=z.object({mission_id:z.string().uuid().optional(),action:z.enum(['request_provider','accept_assignment','reject_assignment','pay_test','schedule','start_now','start_tracking','arrived','confirm_arrival','done','dispute','validate','cancel']),artisan_id:z.string().uuid().optional(),request_id:z.string().uuid().optional(),quartier:z.string().trim().max(100).optional(),scheduled_at:z.string().datetime({offset:true}).optional(),reason:z.string().trim().min(10).max(2000).optional(),quote_revision:z.string().regex(/^[a-f0-9]{32}$/).optional()}).strict()
 export async function GET(req:NextRequest){
@@ -17,7 +17,8 @@ export async function GET(req:NextRequest){
    })
    quoteReady = !!quote?.total
  }
- return NextResponse.json({mission:mission.data,events:events.data,jeko_checkout_enabled:!!jekoSettings() && quoteReady},{headers:{'Cache-Control':'private, no-store'}})
+ const payment = paymentAvailability(mission.data.is_test)
+ return NextResponse.json({mission:mission.data,events:events.data,payment_checkout_enabled:payment.enabled && quoteReady,payment_provider:payment.provider,payment_sandbox:payment.sandbox,jeko_checkout_enabled:payment.provider==='jeko' && payment.enabled && quoteReady},{headers:{'Cache-Control':'private, no-store'}})
 }
 export async function POST(req:NextRequest){
  const p=input.safeParse(await req.json().catch(()=>null));if(!p.success)return NextResponse.json({error:'Action ou informations invalides'},{status:400})
