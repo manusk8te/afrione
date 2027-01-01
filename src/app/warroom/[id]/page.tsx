@@ -230,15 +230,11 @@ export default function WarRoomPage() {
 
   // Notifier l'autre partie par push
   const notifyOther = useCallback((text: string, recipientId: string) => {
-    fetch('/api/push-send', {
+    if (!recipientId) return
+    clientApi('/api/push-send', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        user_id: recipientId,
-        title: 'AfriOne — Nouveau message',
-        body: text.length > 60 ? text.slice(0, 60) + '…' : text,
-        url: `https://www.afrioneapp.com/warroom/${missionId}`,
-      }),
+      body: JSON.stringify({ mission_id: missionId, text }),
     }).catch(() => {})
   }, [missionId])
 
@@ -1199,19 +1195,8 @@ export default function WarRoomPage() {
       return
     }
 
-    // Recalculer la note moyenne de l'artisan
-    const { data: allReviews } = await supabase
-      .from('sentiment_logs')
-      .select('sentiment_score')
-      .eq('artisan_id', artisanId)
-      .eq('source', 'review')
-    if (allReviews && allReviews.length > 0) {
-      const avg5 = allReviews.reduce((s: number, r: any) => s + r.sentiment_score * 5, 0) / allReviews.length
-      await supabase.from('artisan_pros').update({
-        rating_avg: Math.round(avg5 * 10) / 10,
-        rating_count: allReviews.length,
-      }).eq('id', artisanId)
-    }
+    // La note moyenne est recalculée par la base (déclencheur refresh_artisan_rating) :
+    // un client n'a pas le droit de modifier la fiche d'un artisan.
 
     setHasReviewed(true)
     toast.success('Merci pour votre avis !')

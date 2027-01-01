@@ -6,11 +6,11 @@ import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
 
 const TEST_ACCOUNTS = [
-  { label: 'Client',      emoji: <UiUserRound className="ui-glyph" aria-hidden="true" />, email: 'test.client@afrione.ci',   password: 'AfriTest2024!', redirect: '/dashboard',             isArtisan: false },
-  { label: 'Plombier',    emoji: <UiWrench className="ui-glyph" aria-hidden="true" />, email: 'test.plombier@afrione.ci', password: 'AfriTest2024!', redirect: '/artisan-space/dashboard', isArtisan: true  },
-  { label: 'Électricien', emoji: <UiZap className="ui-glyph" aria-hidden="true" />, email: 'test.elec@afrione.ci',     password: 'AfriTest2024!', redirect: '/artisan-space/dashboard', isArtisan: true  },
-  { label: 'Peintre',     emoji: <UiPaintbrush className="ui-glyph" aria-hidden="true" />, email: 'test.peintre@afrione.ci',  password: 'AfriTest2024!', redirect: '/artisan-space/dashboard', isArtisan: true  },
-  { label: 'Admin',       emoji: <UiShieldCheck className="ui-glyph" aria-hidden="true" />, email: 'test.admin@afrione.ci',    password: 'AfriTest2024!', redirect: '/admin',                  isArtisan: false },
+  { label: 'Client',      emoji: <UiUserRound className="ui-glyph" aria-hidden="true" />, email: 'test.client@afrione.ci',   redirect: '/dashboard',             isArtisan: false },
+  { label: 'Plombier',    emoji: <UiWrench className="ui-glyph" aria-hidden="true" />, email: 'test.plombier@afrione.ci', redirect: '/artisan-space/dashboard', isArtisan: true  },
+  { label: 'Électricien', emoji: <UiZap className="ui-glyph" aria-hidden="true" />, email: 'test.elec@afrione.ci',     redirect: '/artisan-space/dashboard', isArtisan: true  },
+  { label: 'Peintre',     emoji: <UiPaintbrush className="ui-glyph" aria-hidden="true" />, email: 'test.peintre@afrione.ci',  redirect: '/artisan-space/dashboard', isArtisan: true  },
+  { label: 'Admin',       emoji: <UiShieldCheck className="ui-glyph" aria-hidden="true" />, email: 'test.admin@afrione.ci',    redirect: '/admin',                  isArtisan: false },
 ] as const
 
 const ARTISAN_ACCOUNTS = TEST_ACCOUNTS.filter(a => a.isArtisan)
@@ -130,7 +130,7 @@ export default function DevPanel() {
     if (!confirmSwitch(acct.label)) return
     setBusy(acct.email)
     await supabase.auth.signOut()
-    const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: acct.password })
+    const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: window.prompt(`Mot de passe de ${acct.email}`) || '' })
     if (error) {
       alert(`Compte introuvable: ${error.message}\n→ Lance d'abord: npm run seed:auth`)
       setBusy(null)
@@ -157,7 +157,7 @@ export default function DevPanel() {
     }
 
     await supabase.auth.signOut()
-    const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: acct.password })
+    const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: window.prompt(`Mot de passe de ${acct.email}`) || '' })
     if (error) {
       alert(`Erreur: ${error.message}`)
       setBusy(null)
@@ -225,7 +225,7 @@ export default function DevPanel() {
     const acct = TEST_ACCOUNTS.find(a => a.email === artisanEmail)
     if (!acct) { setBusy(null); return }
     await supabase.auth.signOut()
-    const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: acct.password })
+    const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: window.prompt(`Mot de passe de ${acct.email}`) || '' })
     if (error) {
       alert(`Connexion artisan échouée : ${error.message}`)
       setBusy(null)

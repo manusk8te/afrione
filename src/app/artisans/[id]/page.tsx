@@ -45,7 +45,7 @@ export default function ArtisanProfilePage() {
     const load = async () => {
       const { data: artisanData } = await supabase
         .from('artisan_pros')
-        .select('*, users!artisan_pros_user_id_fkey(id, name, avatar_url, quartier, phone)')
+        .select('*, users!artisan_pros_user_id_fkey(id, name, avatar_url, quartier)')
         .eq('id', id)
         .eq('is_test', false)
         .maybeSingle()

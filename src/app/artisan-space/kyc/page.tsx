@@ -67,44 +67,31 @@ export default function KYCPage() {
         currentArtisan = data
         setArtisan(data)
       }
-      const ext = file.name.split('.').pop()
-      const path = `kyc/${currentArtisan.id}/${field}.${ext}`
-      const { error: upErr } = await supabase.storage
-        .from('kyc-documents')
-        .upload(path, file, { upsert: true })
-      if (upErr) throw upErr
-      const { data: { publicUrl } } = supabase.storage.from('kyc-documents').getPublicUrl(path)
+      const ext = file.name.split('.').pop()?.toLowerCase()
 
-      const fieldMap: Record<string, string> = {
-        cni_front: 'cni_front_url',
-        cni_back: 'cni_back_url',
-        photo: 'cni_front_url', // photo de profil → on update users aussi
-        diplome: 'diploma_urls',
-      }
-
-      if (kyc) {
-        if (field === 'diplome') {
-          const existing = kyc.diploma_urls || []
-          await supabase.from('kyc_security').update({ diploma_urls: [...existing, publicUrl] }).eq('id', kyc.id)
-          setKyc((k: any) => ({ ...k, diploma_urls: [...(k.diploma_urls || []), publicUrl] }))
-        } else {
-          await supabase.from('kyc_security').update({ [fieldMap[field]]: publicUrl }).eq('id', kyc.id)
-          setKyc((k: any) => ({ ...k, [fieldMap[field]]: publicUrl }))
-        }
-      } else {
-        const insertData: any = { artisan_id: artisan.id, status: 'pending' }
-        if (field === 'cni_front') insertData.cni_front_url = publicUrl
-        if (field === 'cni_back') insertData.cni_back_url = publicUrl
-        if (field === 'diplome') insertData.diploma_urls = [publicUrl]
-        const { data: newKyc } = await supabase.from('kyc_security').insert(insertData).select().single()
-        setKyc(newKyc)
-      }
-
-      // Si c'est la photo de profil → update users.avatar_url
+      // La photo de profil est publique ; les pièces d'identité ne le sont jamais.
       if (field === 'photo') {
-        const { data: { session } } = await supabase.auth.getSession()
-        if (session) await supabase.from('users').update({ avatar_url: publicUrl }).eq('id', session.user.id)
+        const photoPath = `avatars/${session.user.id}-${Date.now()}.${ext}`
+        const { error: photoErr } = await supabase.storage.from('avatars').upload(photoPath, file)
+        if (photoErr) throw photoErr
+        const { data: { publicUrl } } = supabase.storage.from('avatars').getPublicUrl(photoPath)
+        const { error: userErr } = await supabase.from('users').update({ avatar_url: publicUrl }).eq('id', session.user.id)
+        if (userErr) throw userErr
         setAvatarUrl(publicUrl)
+      } else {
+        // On enregistre le chemin, pas une URL : seul l'admin obtient un lien temporaire.
+        const path = `kyc/${currentArtisan.id}/${field}-${crypto.randomUUID()}.${ext}`
+        const { error: upErr } = await supabase.storage.from('kyc-documents').upload(path, file)
+        if (upErr) throw upErr
+
+        const change = field === 'diplome'
+          ? { diploma_urls: [...(kyc?.diploma_urls || []), path] }
+          : field === 'cni_front' ? { cni_front_url: path } : { cni_back_url: path }
+        const { data: saved, error: kycErr } = kyc
+          ? await supabase.from('kyc_security').update(change).eq('id', kyc.id).select().single()
+          : await supabase.from('kyc_security').insert({ artisan_id: currentArtisan.id, status: 'pending', ...change }).select().single()
+        if (kycErr) throw kycErr
+        setKyc(saved)
       }
 
       setMsg('✓ Document uploadé')
@@ -124,8 +111,14 @@ export default function KYCPage() {
     if (!kyc || !artisan) return
     setSubmitting(true)
     const sentAt = new Date().toISOString()
-    await supabase.from('kyc_security').update({ status: 'pending', submitted_at: sentAt, rejection_reason: null }).eq('id', kyc.id)
-    await supabase.from('artisan_pros').update({ kyc_status: 'pending' }).eq('id', artisan.id)
+    const { error: sendErr } = await supabase.from('kyc_security').update({ status: 'pending', submitted_at: sentAt, rejection_reason: null }).eq('id', kyc.id)
+    const { error: profileErr } = sendErr || artisan.kyc_status === 'pending' ? { error: sendErr }
+      : await supabase.from('artisan_pros').update({ kyc_status: 'pending' }).eq('id', artisan.id)
+    if (sendErr || profileErr) {
+      setSubmitting(false)
+      setMsg('Erreur: l’envoi n’a pas abouti. Réessayez.')
+      return
+    }
     setKyc((k: any) => ({ ...k, status: 'pending', submitted_at: sentAt, rejection_reason: null }))
     setArtisan((a: any) => ({ ...a, kyc_status: 'pending' }))
     setSubmitting(false)

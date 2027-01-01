@@ -19,7 +19,7 @@ import dotenv from 'dotenv'
 dotenv.config({ path: '.env.local' })
 
 const BASE = process.argv[2] || 'http://localhost:3000'
-const PWD  = 'AfriTest2024!'
+const PWD  = process.env.TEST_ACCOUNTS_PASSWORD
 
 const db = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,

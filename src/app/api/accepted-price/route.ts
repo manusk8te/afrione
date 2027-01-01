@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
 import { CATEGORY_TO_METIER } from '@/lib/pricing'
+import { resolveMissionViewer } from '@/lib/mission-auth'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,6 +13,9 @@ export async function POST(req: NextRequest) {
     // Optionnel : breakdown du pricing agent pour enrichir pricing_reference
     breakdown,
   } = body
+
+  const access = await resolveMissionViewer(req, mission_id)
+  if (!access.ok) return access.res
 
   if (!category || !final_price || final_price <= 0) {
     return NextResponse.json({ ok: false })

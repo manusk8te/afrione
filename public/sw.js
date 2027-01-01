@@ -2,8 +2,8 @@ self.addEventListener('push', function(event) {
   const data = event.data ? event.data.json() : {}
   const options = {
     body: data.body || 'Nouveau message',
-    icon: '/logo.png',
-    badge: '/logo.png',
+    icon: '/afrione-logo-official.png',
+    badge: '/afrione-logo-official.png',
     data: { url: data.url || '/' },
     tag: data.tag,
     vibrate: [200, 100, 200],

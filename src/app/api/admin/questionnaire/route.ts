@@ -1,11 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
+import { requireAdmin } from '@/lib/admin-auth'
 
 export const dynamic = 'force-dynamic'
 
 // ─── GET /api/admin/questionnaire ──────────────────────────────────────────
 // List all questionnaire submissions with artisan + user info
 export async function GET(req: NextRequest) {
+  const access = await requireAdmin(req)
+  if (!access.ok) return access.res
+
   const statusFilter = req.nextUrl.searchParams.get('status') // 'pending' | 'approved' | 'rejected' | null
 
   let query = supabaseAdmin
@@ -43,6 +47,9 @@ export async function GET(req: NextRequest) {
 // ─── POST /api/admin/questionnaire ─────────────────────────────────────────
 // action: 'approve' | 'reject'
 export async function POST(req: NextRequest) {
+  const access = await requireAdmin(req)
+  if (!access.ok) return access.res
+
   let body: any
   try {
     body = await req.json()

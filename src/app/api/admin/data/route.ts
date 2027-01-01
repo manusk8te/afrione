@@ -2,6 +2,7 @@ import { sendPushToUser } from '@/lib/push'
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
 import { requireAdmin } from '@/lib/admin-auth'
+import { signKycDocuments } from '@/lib/kyc-documents'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,7 +18,7 @@ export async function GET(req: NextRequest) {
       .select('id, metier, kyc_status, created_at, is_available, users!artisan_pros_user_id_fkey(name, email, avatar_url), kyc_security(id, submitted_at, cni_front_url, cni_back_url, diploma_urls, status, reviewed_at)')
       .order('created_at', { ascending: false })
     if (error) return NextResponse.json({ error: error.message }, { status: 500 })
-    return NextResponse.json(data)
+    return NextResponse.json(await signKycDocuments(data ?? []))
   }
 
   if (type === 'missions') {

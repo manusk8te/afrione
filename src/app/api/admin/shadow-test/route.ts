@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
+import { requireAdmin } from '@/lib/admin-auth'
 
 export const dynamic = 'force-dynamic'
 
 // GET — retourne tous les cas de test + dernier résultat pour chacun
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const access = await requireAdmin(req)
+  if (!access.ok) return access.res
+
   const { data: cases } = await supabaseAdmin
     .from('pricing_test_cases')
     .select('*')
@@ -48,10 +52,13 @@ export async function GET() {
 
 // POST { action: 'run_all' | 'run_one', test_case_id? }
 export async function POST(req: NextRequest) {
+  const access = await requireAdmin(req)
+  if (!access.ok) return access.res
+
   const body = await req.json()
   const { action, test_case_id } = body
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
+  const baseUrl = req.nextUrl.origin
 
   let cases: any[] = []
 
@@ -77,7 +84,7 @@ export async function POST(req: NextRequest) {
       try {
         const res = await fetch(`${baseUrl}/api/pricing-agent`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', Authorization: req.headers.get('authorization') || '' },
           body: JSON.stringify({
             category:       tc.category,
             description:    tc.description,

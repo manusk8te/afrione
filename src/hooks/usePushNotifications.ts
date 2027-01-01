@@ -1,5 +1,6 @@
 'use client'
 import { useCallback, useEffect, useState } from 'react'
+import { clientApi } from '@/lib/client-api'
 
 export type PushStatus = 'unsupported' | 'default' | 'granted' | 'denied'
 
@@ -13,18 +14,19 @@ export type PushStatus = 'unsupported' | 'default' | 'granted' | 'denied'
 export function usePushNotifications(userId: string | null) {
   const [status, setStatus] = useState<PushStatus>('default')
 
-  const subscribe = useCallback(async (uid: string) => {
+  const subscribe = useCallback(async () => {
     const reg = await navigator.serviceWorker.register('/sw.js')
     const existing = await reg.pushManager.getSubscription()
     const sub = existing || await reg.pushManager.subscribe({
       userVisibleOnly: true,
       applicationServerKey: process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY,
     })
-    await fetch('/api/push-subscribe', {
+    const response = await clientApi('/api/push-subscribe', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ user_id: uid, subscription: sub }),
+      body: JSON.stringify({ subscription: sub }),
     })
+    if (!response.ok) throw new Error('Abonnement aux notifications refusé')
   }, [])
 
   // Demande la permission (à appeler depuis un clic) puis souscrit
@@ -34,7 +36,7 @@ export function usePushNotifications(userId: string | null) {
       const permission = await Notification.requestPermission()
       setStatus(permission as PushStatus)
       if (permission !== 'granted') return false
-      await subscribe(userId)
+      await subscribe()
       return true
     } catch (err) {
       console.error('Push enable error:', err)
@@ -51,7 +53,7 @@ export function usePushNotifications(userId: string | null) {
     setStatus(Notification.permission as PushStatus)
     // Permission déjà accordée → (re)souscrire silencieusement
     if (Notification.permission === 'granted') {
-      subscribe(userId).catch(err => console.error('Push registration error:', err))
+      subscribe().catch(err => console.error('Push registration error:', err))
     }
   }, [userId, subscribe])
 

@@ -476,10 +476,10 @@ export default function ArtisanDashboardPage() {
     setUploadingAvatar(true)
     try {
       const ext = file.name.split('.').pop()
-      const path = `avatars/${user.id}.${ext}`
+      const path = `avatars/${user.id}-${Date.now()}.${ext}`
       const { error: upErr } = await supabase.storage
         .from('avatars')
-        .upload(path, file, { upsert: true })
+        .upload(path, file)
       if (upErr) throw upErr
       const { data: { publicUrl } } = supabase.storage.from('avatars').getPublicUrl(path)
       await supabase.from('users').update({ avatar_url: publicUrl }).eq('id', user.id)

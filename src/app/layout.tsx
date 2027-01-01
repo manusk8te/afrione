@@ -5,7 +5,10 @@ import '@/styles/pages.css'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider } from '@/contexts/AuthContext'
 import { SITE_URL } from '@/lib/site'
-import DevPanel from '@/components/dev/DevPanel'
+import dynamic from 'next/dynamic'
+
+// Outil interne : absent du code envoyé aux visiteurs en production.
+const DevPanel = process.env.NODE_ENV === 'production' ? () => null : dynamic(() => import('@/components/dev/DevPanel'))
 
 const TITLE = 'AfriOne — Trouver le bon artisan, au bon prix'
 const DESCRIPTION = 'Plombier, électricien, maçon, peintre : trouvez un artisan vérifié à Abidjan, avec un prix transparent et un paiement sécurisé.'

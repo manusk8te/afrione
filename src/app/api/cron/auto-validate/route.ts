@@ -7,6 +7,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseAdmin } from '@/lib/supabase'
 import { releaseEscrow } from '@/lib/escrow'
+import { sendPushToUser } from '@/lib/push'
 
 export const dynamic = 'force-dynamic'
 
@@ -69,30 +70,20 @@ export async function GET(req: NextRequest) {
       // Notification artisan
       const artisanUserId = (mission.artisan_pros as any)?.user_id
       if (artisanUserId) {
-        fetch(`${APP_URL}/api/push-send`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            user_id: artisanUserId,
+        await sendPushToUser(artisanUserId, {
             title:   'AfriOne — Paiement libéré automatiquement',
             body:    'Le délai de 24h est écoulé. La mission a été validée et le paiement libéré.',
             url:     `${APP_URL}/artisan-space/dashboard?tab=wallet`,
-          }),
-        }).catch(() => {})
+        })
       }
 
       // Notification client
       if (mission.client_id) {
-        fetch(`${APP_URL}/api/push-send`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            user_id: mission.client_id,
+        await sendPushToUser(mission.client_id, {
             title:   'AfriOne — Mission validée automatiquement',
             body:    'Délai de 24h dépassé. La mission a été validée et le paiement libéré à l\'artisan.',
             url:     `${APP_URL}/warroom/${mission.id}`,
-          }),
-        }).catch(() => {})
+        })
       }
 
       processed++

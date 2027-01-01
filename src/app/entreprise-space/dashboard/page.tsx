@@ -169,12 +169,12 @@ function EntrepriseDashboard() {
     setUploadingBanner(true)
     try {
       const ext = file.name.split('.').pop()
-      const path = `banners/${entreprise.id}.${ext}`
+      const path = `entreprises/${entreprise.id}-${Date.now()}.${ext}`
       const { error: upErr } = await supabase.storage
-        .from('entreprises')
-        .upload(path, file, { upsert: true })
+        .from('portfolio')
+        .upload(path, file)
       if (upErr) throw upErr
-      const { data: { publicUrl } } = supabase.storage.from('entreprises').getPublicUrl(path)
+      const { data: { publicUrl } } = supabase.storage.from('portfolio').getPublicUrl(path)
       await supabase.from('entreprises').update({ banner_url: publicUrl }).eq('id', entreprise.id)
       setEntreprise((prev: any) => ({ ...prev, banner_url: publicUrl }))
       toast.success('Bannière mise à jour ✓')

@@ -10,8 +10,6 @@ import toast from 'react-hot-toast'
 const NEU_SHADOW = 'var(--ui-shadow-card)'
 const NEU_SMALL  = 'var(--ui-shadow-soft)'
 
-const TEST_PASSWORD = 'AfriTest2024!'
-
 const TEST_ACCOUNTS = [
   { label: 'Client Test',      emoji: <UiUserRound className="ui-glyph" aria-hidden="true" />, email: 'test.client@afrione.ci',   role: 'client',  redirect: '/dashboard' },
   { label: 'Plombier Test',    emoji: <UiWrench className="ui-glyph" aria-hidden="true" />, email: 'test.plombier@afrione.ci', role: 'artisan', redirect: '/artisan-space/dashboard' },
@@ -76,7 +74,7 @@ export default function AdminComptesPage() {
   // Bascule de session vers un compte test (déconnecte l'admin courant)
   const switchTo = async (acct: typeof TEST_ACCOUNTS[number]) => {
     setSwitching(acct.email)
-    const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: TEST_PASSWORD })
+    const { error } = await supabase.auth.signInWithPassword({ email: acct.email, password: window.prompt(`Mot de passe de ${acct.email}`) || '' })
     if (error) {
       toast.error(`Connexion échouée : ${error.message} — lancez "npm run seed:auth"`)
       setSwitching(null)
@@ -138,7 +136,7 @@ export default function AdminComptesPage() {
         {/* ── Comptes de test ─────────────────────────────────────────── */}
         <div style={{ background: '#FFF', borderRadius: '20px', padding: '22px', boxShadow: NEU_SHADOW, marginBottom: '24px' }}>
           <div style={{ fontSize: '10px', fontWeight: 700, color: '#8B95A5', letterSpacing: '0.12em', marginBottom: '14px', fontFamily: 'var(--font-body)' }}>
-            COMPTES DE TEST · mot de passe : {TEST_PASSWORD}
+            COMPTES DE TEST
           </div>
 
           {loading ? (

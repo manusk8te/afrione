@@ -1,4 +1,5 @@
 'use client'
+import { clientApi } from '@/lib/client-api'
 import { useState, useEffect, useCallback } from 'react'
 import { RefreshCw, Play, PlayCircle, CheckCircle, XCircle, AlertCircle } from 'lucide-react'
 import AdminSidebar from '@/components/admin/AdminSidebar'
@@ -80,7 +81,7 @@ export default function ShadowTestPage() {
 
   const load = useCallback(async () => {
     setLoading(true)
-    const res = await fetch('/api/admin/shadow-test')
+    const res = await clientApi('/api/admin/shadow-test')
     const data = await res.json()
     setCases(Array.isArray(data) ? data : [])
     setLoading(false)
@@ -91,7 +92,7 @@ export default function ShadowTestPage() {
   const runTest = async (id?: string) => {
     setRunning(id || 'all')
     try {
-      await fetch('/api/admin/shadow-test', {
+      await clientApi('/api/admin/shadow-test', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(id ? { action: 'run_one', test_case_id: id } : { action: 'run_all' }),
