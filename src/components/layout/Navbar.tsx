@@ -13,7 +13,7 @@ const NEU_SM = 'var(--ui-shadow-soft)'
 const NEU_MD = 'var(--ui-shadow-card)'
 
 export default function Navbar() {
-  const isMobile = useIsMobile(1100)
+  const isMobile = useIsMobile()
   const { user, userRole, userName, hasArtisanProfile, artisanId, loading, signOut } = useAuth()
   const [scrolled,     setScrolled]     = useState(false)
   const [menuOpen,     setMenuOpen]     = useState(false)
@@ -68,8 +68,9 @@ export default function Navbar() {
     return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
-  // Use a consistent, legible navigation surface on every page.
-  const onOrange = false
+  const isHome = pathname === '/'
+  /* Hero is orange — white text when not scrolled on homepage */
+  const onOrange = isHome && !scrolled
 
   // Zone sous la barre d'état (iPhone) : Safari la colore avec theme-color
   // ou, à défaut, avec le fond de la page (beige). On l'aligne sur la navbar :
@@ -100,13 +101,11 @@ export default function Navbar() {
 
   const links = [
     { href: '/artisans',  label: 'Services'       },
-    { href: '/diagnostic', label: 'Décrire un besoin' },
-    ...(user ? [{ href: '/dashboard', label: 'Missions' }, { href: '/messages', label: 'Messages' }] : []),
-    { href: '/aide', label: 'Aide' },
+    { href: '/diagnostic', label: 'Diagnostic IA' },
   ]
 
   /* shared pill button — white neumorphic on scrolled, glass on orange */
-  const pillStyle = (active?: boolean): React.CSSProperties => !onOrange
+  const pillStyle = (active?: boolean): React.CSSProperties => scrolled
     ? { display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '10px', textDecoration: 'none', fontSize: '14px', fontWeight: 600, cursor: 'pointer', border: 'none', background: active ? '#FFF3EE' : '#FFFFFF', boxShadow: NEU_SM, color: active ? '#E85D26' : 'var(--ui-ink)', transition: 'box-shadow 0.2s' }
     : { display: 'flex', alignItems: 'center', gap: '6px', padding: '8px 16px', borderRadius: '10px', textDecoration: 'none', fontSize: '14px', fontWeight: 600, cursor: 'pointer', border: '1px solid rgba(255,255,255,0.3)', background: 'rgba(255,255,255,0.15)', backdropFilter: 'blur(10px)', color: 'white', transition: 'background 0.2s' }
 
@@ -128,9 +127,9 @@ export default function Navbar() {
 
           {/* Nav links */}
           {!isMobile && (
-            <div className="ux-desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
               {links.map(l => (
-                <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} style={{
+                <Link key={l.href} href={l.href} style={{
                   fontSize: '14px', fontWeight: 500, padding: '8px 16px', borderRadius: '8px',
                   textDecoration: 'none', transition: 'color 0.2s',
                   color: pathname === l.href
@@ -145,7 +144,7 @@ export default function Navbar() {
 
           {/* Right side */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            {!isMobile && !user && !isArtisan && !loading && (
+            {!isMobile && !isArtisan && !loading && (
               <Link className="afrione-action" href={user ? '/artisan-space/register' : '/auth?tab=signup&role=artisan&redirect=%2Fartisan-space%2Fregister'} style={pillStyle()}>
                 <Wrench size={14} /> Devenir artisan
               </Link>
@@ -193,19 +192,19 @@ export default function Navbar() {
                   <div style={{ position: 'relative' }}>
                     <button className="afrione-action" onClick={() => setDropdownOpen(!dropdownOpen)} style={{
                       display: 'flex', alignItems: 'center', gap: '8px',
-                      background: '#FFFFFF',
+                      background: scrolled ? '#FFFFFF' : 'rgba(255,255,255,0.15)',
                       backdropFilter: !scrolled ? 'blur(10px)' : 'none',
                       color: onOrange ? 'white' : 'var(--ui-ink)',
-                      border: '1px solid var(--ui-border)',
+                      border: scrolled ? 'none' : '1px solid rgba(255,255,255,0.3)',
                       boxShadow: scrolled ? NEU_SM : 'none',
                       borderRadius: '10px', padding: '8px 14px',
                       cursor: 'pointer', fontSize: '14px', fontWeight: 600,
                       transition: 'all 0.2s',
                     }}>
-                      <div style={{ width: '26px', height: '26px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, flexShrink: 0, background: '#FFF3EE', color: '#b94316' }}>
+                      <div style={{ width: '26px', height: '26px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, flexShrink: 0, background: scrolled ? '#FFF3EE' : 'rgba(255,255,255,0.25)', color: scrolled ? '#E85D26' : 'white' }}>
                         {userName ? userName[0].toUpperCase() : '?'}
                       </div>
-                      <span className="ux-navbar-name">{userName}</span>
+                      {userName}
                     </button>
 
                     {dropdownOpen && (
@@ -219,7 +218,6 @@ export default function Navbar() {
                         </div>
                         {[
                           { href: '/dashboard',                  label: 'Espace Client',    show: true,             color: 'var(--ui-ink)' },
-                          { href: '/dashboard?tab=profil', label: 'Mon profil', show: true, color: 'var(--ui-ink)' },
                           { href: '/diagnostics',                label: 'Mes diagnostics',  show: true,             color: 'var(--ui-ink)' },
                           { href: '/entreprise-space/dashboard',  label: 'Espace Entreprise', show: isEntrepriseAdmin, color: '#E85D26' },
                           { href: '/admin',                       label: 'Panel Admin',      show: userRole==='admin', color: '#C9A84C' },
@@ -250,13 +248,14 @@ export default function Navbar() {
                   <Link className="afrione-action" href="/auth" style={pillStyle()}>
                     Connexion
                   </Link>
-
+                  <Link href="/diagnostic" className="btn-primary" style={{ padding: '8px 16px', fontSize: '14px' }}>
+                    Décrire mon besoin
+                  </Link>
                 </>
               )
             )}
 
             {/* Hamburger */}
-            {isMobile && !loading && !user && <Link href="/auth" className="ux-text-link" style={{fontSize:13}}>Connexion</Link>}
             {isMobile && (
               <button className="afrione-action site-navbar-toggle" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="site-mobile-menu" onClick={() => setMenuOpen(!menuOpen)} style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '8px', display: 'flex', color: onOrange ? 'white' : 'var(--ui-ink)', transition: 'color 0.3s' }}>
                 {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -269,7 +268,7 @@ export default function Navbar() {
         {menuOpen && (
           <div id="site-mobile-menu" className="site-mobile-menu">
             {links.map(l => (
-              <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} onClick={() => setMenuOpen(false)}
+              <Link key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
                 style={{ display: 'block', padding: '12px 16px', fontSize: '14px', fontWeight: 500, color: pathname === l.href ? '#E85D26' : 'var(--ui-ink)', textDecoration: 'none', borderRadius: '8px', transition: 'background 0.15s' }}
                 onMouseEnter={e => (e.currentTarget.style.background = 'var(--ui-canvas)')}
                 onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}>

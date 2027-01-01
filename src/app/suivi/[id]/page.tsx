@@ -188,7 +188,7 @@ export default function MissionLivePage() {
   useEffect(() => {
     const init = async () => {
       const { data: { session } } = await supabase.auth.getSession()
-      if (!session) { router.push('/auth'); return }
+      if (!session) { router.push('/auth?redirect=' + encodeURIComponent(window.location.pathname + window.location.search)); return }
       setUser(session.user)
 
       const { data: ud } = await supabase.from('users').select('role').eq('id', session.user.id).single()

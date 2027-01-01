@@ -85,6 +85,9 @@ export default function DiagnosticPage() {
   const [result, setResult]           = useState<DiagResult | null>(null)
   const [userId, setUserId]           = useState<string | null>(null)
   const [quartier, setQuartier]       = useState('')
+  const [guest, setGuest] = useState(false)
+  const [guestFlow, setGuestFlow] = useState(false)
+  const [preferredArtisan, setPreferredArtisan] = useState<string | null>(null)
   const [restored, setRestored] = useState(false)
   const [restoreError, setRestoreError] = useState('')
   const [loading, setLoading]         = useState(false)
@@ -102,9 +105,20 @@ export default function DiagnosticPage() {
   const bottomRef     = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const rawArtisan = params.get('artisan')
+    const artisan = rawArtisan && /^[0-9a-f-]{36}$/i.test(rawArtisan) ? rawArtisan : null
+    setPreferredArtisan(artisan)
+    setGuestFlow(params.get('guest') === '1')
     supabase.auth.getSession().then(({ data: { session } }) => {
       if (!session) {
-        router.push(`/auth?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`)
+        if (params.has('mission')) {
+          router.replace(`/auth?redirect=${encodeURIComponent(window.location.pathname + window.location.search)}`)
+          return
+        }
+        try { setText(sessionStorage.getItem('afrione:guest-diagnostic:' + (artisan ?? 'direct')) || '') } catch {}
+        setGuest(true)
+        setRestored(true)
         return
       }
       setUserId(session.user.id)
@@ -126,7 +140,7 @@ export default function DiagnosticPage() {
   // ── Upload photo → Supabase storage ──
   const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || [])
-    if (!files.length) return
+    if (!userId || !files.length) return
     setUploading(true)
     for (const file of files) {
       const ext = file.name.split('.').pop() || 'jpg'
@@ -142,13 +156,17 @@ export default function DiagnosticPage() {
     setUploading(false)
   }
 
-  const [preferredArtisan, setPreferredArtisan] = useState<string | null>(null)
-  useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('artisan')
-    if (id && /^[0-9a-f-]{36}$/i.test(id)) setPreferredArtisan(id)
-  }, [])
+  const draftKey = userId ? `afrione:diagnostic:${userId}:${preferredArtisan ?? 'direct'}${guestFlow ? ':guest' : ''}` : null
 
-  const draftKey = userId ? `afrione:diagnostic:${userId}:${preferredArtisan ?? 'direct'}` : null
+  function signInForDiagnostic() {
+    try { sessionStorage.setItem('afrione:guest-diagnostic:' + (preferredArtisan ?? 'direct'), text) } catch {
+      toast.error('Impossible de conserver le brouillon. Copiez votre description avant de continuer.')
+      return
+    }
+    const params = new URLSearchParams(window.location.search)
+    params.set('guest', '1')
+    router.push('/auth?redirect=' + encodeURIComponent('/diagnostic?' + params.toString()))
+  }
 
   useEffect(() => {
     if (!draftKey) return
@@ -159,21 +177,17 @@ export default function DiagnosticPage() {
       currentQ: typeof currentQ; currentAnswer: string; showPrecise: boolean; preciseText: string; refineText: string;
     } | null = null
     try { draft = JSON.parse(sessionStorage.getItem(draftKey) || 'null') } catch {}
-    // A description submitted from the home page starts a fresh draft.
-    // Previously saved missions stay in the dashboard and are never deleted.
-    if (params.get('from') === 'home' && !params.has('mission') && !preferredArtisan) {
-      let incoming = ''
-      try { incoming = sessionStorage.getItem('afrione:diagnostic-draft')?.trim() || '' } catch {}
-      if (incoming) {
-        setText(incoming.slice(0,500))
-        setPhotos([]); setQA([]); setCurrentQ(null); setCurrentAnswer('')
-        setShowPrecise(false); setPreciseText(''); setRefineText('')
-        setResult(null); setStep('input'); setRestored(true)
-        try { sessionStorage.removeItem('afrione:diagnostic-draft') } catch {}
-        params.delete('from')
-        window.history.replaceState(null, '', '/diagnostic' + (params.size ? '?' + params : ''))
-        return
-      }
+    if (guestFlow && !params.has('mission')) {
+      const guestKey = 'afrione:guest-diagnostic:' + (preferredArtisan ?? 'direct')
+      try {
+        const description = sessionStorage.getItem(guestKey)
+        if (description !== null) {
+          setText(description)
+          sessionStorage.removeItem(guestKey)
+          setRestored(true)
+          return
+        }
+      } catch {}
     }
     const id = params.get('mission') || draft?.missionId
 
@@ -237,6 +251,7 @@ export default function DiagnosticPage() {
   // ── Étape 1 → 2 : lance le diagnostic, reçoit 1ère question ──
   const startDiagnostic = async () => {
     if (text.trim().length < 10) return
+    if (!userId) { signInForDiagnostic(); return }
     setLoading(true)
     try {
       const res = await clientApi('/api/diagnostic', {
@@ -520,10 +535,11 @@ export default function DiagnosticPage() {
 
       <div className={'mobile-diagnostic-content' + (step === 'confirming' ? ' diagnostic-result-content' : '')} style={{ maxWidth: '680px', margin: '0 auto', padding: '32px 16px 64px', position: 'relative' }}>
 
-        {step !== 'confirming' && <Link href="/diagnostics" style={{ display: 'block', marginBottom: 16, color: '#963716' }}>Mes diagnostics</Link>}
+        {!guest && step !== 'confirming' && <Link href="/diagnostics" style={{ display: 'block', marginBottom: 16, color: '#963716' }}>Mes diagnostics</Link>}
         {step === 'input' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
 
+            {guest && <p style={{fontSize:13,color:'var(--ui-muted)',margin:0}}>Décrivez votre besoin sans compte. Votre texte sera conservé dans cet onglet pour continuer après connexion.</p>}
             {/* Description */}
             <div style={{ background: '#FFFFFF', borderRadius: '20px', border: '1.5px solid var(--ui-border)', overflow: 'hidden', boxShadow: NEU_SHADOW }}>
               <label htmlFor="diagnostic-description" className="diagnostic-field-label">Quel est votre besoin ?</label>
@@ -542,7 +558,7 @@ export default function DiagnosticPage() {
             {/* Photos */}
             <input ref={photoInputRef} type="file" accept="image/*" multiple style={{ display: 'none' }} onChange={handlePhotoUpload} />
             {photos.length === 0 ? (
-              <button className="afrione-action" onClick={() => photoInputRef.current?.click()} disabled={uploading} style={{
+              <button className="afrione-action" onClick={() => userId ? photoInputRef.current?.click() : signInForDiagnostic()} disabled={uploading} style={{
                 width: '100%', padding: '18px', border: '2px dashed var(--ui-border)', borderRadius: '16px',
                 background: '#FFFFFF', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '10px', color: '#8B95A5',
                 boxShadow: NEU_SMALL,
@@ -553,7 +569,7 @@ export default function DiagnosticPage() {
                 }
                 <div style={{ textAlign: 'left' }}>
                   <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--ui-muted)' }}>{uploading ? 'Upload en cours…' : 'Ajouter des photos'}</div>
-                  <div style={{ fontSize: '11px', color: '#8B95A5', marginTop: '2px' }}>L'IA peut analyser les photos du problème</div>
+                  <div style={{ fontSize: '11px', color: '#8B95A5', marginTop: '2px' }}>{guest ? 'Connectez-vous pour ajouter des photos' : "L'IA peut analyser les photos du problème"}</div>
                 </div>
               </button>
             ) : (
@@ -596,7 +612,7 @@ export default function DiagnosticPage() {
             }}>
               {loading
                 ? <><div style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.3)', borderTop: '2px solid white', borderRadius: '50%', animation: 'spin 1s linear infinite' }} /> Analyse en cours…</>
-                : <><Zap size={18} /> Analyser avec l'IA</>
+                : <><Zap size={18} /> {guest ? 'Se connecter pour analyser' : "Analyser avec l’IA"}</>
               }
             </button>
           </div>

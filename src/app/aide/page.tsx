@@ -6,17 +6,17 @@ import { ChevronDown, MessageCircle, Phone, Mail, Zap } from 'lucide-react'
 
 const FAQS = {
   client: [
-    { q: 'Comment demander une intervention ?', a: 'Choisissez un artisan ou décrivez votre besoin. Vous pouvez ensuite discuter des travaux, consulter le devis et suivre la mission dans votre espace.' },
-    { q: 'Comment fonctionne le paiement ?', a: 'Une fois le devis confirmé, vérifiez les moyens de paiement proposés dans la mission. Le statut de paiement vous indique si le règlement a été confirmé.' },
-    { q: 'Que faire si je ne suis pas satisfait ?', a: 'Ouvrez la mission et utilisez l’action permettant de signaler un problème si elle est disponible. Consultez le statut du litige depuis votre espace.' },
-    { q: 'Comment choisir un artisan ?', a: 'Comparez les métiers, zones d’intervention, disponibilités et avis affichés sur les profils avant de choisir.' },
-    { q: 'Puis-je annuler une mission ?', a: 'Consultez les actions disponibles dans votre mission. Les modalités dépendent de son statut et du devis accepté.' },
+    { q: 'Comment fonctionne le diagnostic IA ?', a: 'Décrivez votre problème en texte libre. Notre IA (GPT-4o) analyse votre demande, identifie la catégorie de service, estime le prix en se basant sur les tarifs de référence du marché d\'Abidjan (Adjamé, Treichville), et prépare un briefing pour les artisans.' },
+    { q: 'Comment est sécurisé mon paiement ?', a: 'Votre paiement via Wave est placé en séquestre sur le compte AfriOne. L\'artisan ne reçoit pas encore l\'argent. Les fonds ne sont libérés que lorsque vous validez la photo de fin de chantier et confirmez que vous êtes satisfait.' },
+    { q: 'Que faire si je ne suis pas satisfait ?', a: 'Si la prestation n\'est pas conforme, vous pouvez ouvrir un litige directement depuis votre dashboard. Notre équipe analyse la situation avec l\'aide de l\'IA et rend une décision dans les 48h. Remboursement partiel ou total possible.' },
+    { q: 'Comment choisir entre les 3 artisans proposés ?', a: 'Notre algorithme sélectionne les 3 artisans les plus pertinents selon : distance depuis votre quartier, note moyenne, taux de ponctualité, nombre de missions réussies dans votre catégorie de besoin, et disponibilité temps réel.' },
+    { q: 'Puis-je annuler une mission ?', a: 'Vous pouvez annuler une mission avant que l\'artisan n\'ait accepté, sans frais. Après acceptation mais avant démarrage, une pénalité de 10% s\'applique. Une fois la mission commencée, le paiement est engagé.' },
   ],
   artisan: [
-    { q: 'Comment m’inscrire comme artisan ?', a: 'Cliquez sur Devenir artisan, complétez votre profil et transmettez les documents requis pour vérifier votre dossier.' },
-    { q: 'Comment connaître le montant que je recevrai ?', a: 'Consultez le détail du devis et les montants affichés dans votre espace professionnel avant de confirmer.' },
-    { q: 'Quand est-ce que je reçois mon argent ?', a: 'Consultez l’état des paiements dans votre espace professionnel. Les délais et moyens de retrait dépendent du prestataire de paiement.' },
-    { q: 'Comment améliorer mon profil ?', a: 'Ajoutez vos compétences, des exemples de travaux et des informations à jour sur vos disponibilités.' },
+    { q: 'Comment m\'inscrire comme artisan ?', a: 'Cliquez sur "Devenir artisan", renseignez votre profil (nom, métier, quartier, tarif), puis envoyez vos documents KYC (CNI recto/verso, diplôme si disponible). Votre dossier est vérifié en 24-48h.' },
+    { q: 'Comment sont calculées mes commissions ?', a: 'AfriOne prend 12% du montant total de chaque mission. Vous gardez 88%. Sur une mission à 25 000 FCFA, vous recevez 22 000 FCFA. Le paiement est fait directement sur votre compte Wave.' },
+    { q: 'Quand est-ce que je reçois mon argent ?', a: 'Les fonds sont libérés dès que le client valide la photo de fin de chantier. En général dans les 30 minutes après la fin de la mission. Retrait vers Wave disponible immédiatement, 24h/24.' },
+    { q: 'Mon score baisse, que faire ?', a: 'Votre score est calculé sur : ponctualité, qualité du travail (notes clients), taux de réussite des missions, et rapidité de réponse aux demandes. Pour l\'améliorer : soyez ponctuel, soignez la qualité, répondez rapidement aux missions.' },
   ],
 }
 
@@ -27,7 +27,7 @@ function Accordion({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false)
   return (
     <button className="afrione-action"
-      aria-expanded={open} onClick={() => setOpen(o => !o)}
+      onClick={() => setOpen(o => !o)}
       style={{
         width: '100%', textAlign: 'left',
         background: '#FFFFFF',
@@ -73,8 +73,7 @@ export default function AidePage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px', marginBottom: '48px' }}>
             {[
               { icon: Zap, title: 'Faire un diagnostic', href: '/diagnostic', color: '#E85D26' },
-              { icon: MessageCircle, title: 'Mes conversations', href: '/messages', color: '#E85D26' },
-              { icon: Phone, title: 'Mes missions', href: '/dashboard', color: '#C9A84C' },
+              { icon: MessageCircle, title: 'Nous écrire', href: 'mailto:support@afrione.ci', color: '#E85D26' },
             ].map(item => (
               <Link key={item.title} href={item.href}
                 style={{
@@ -132,8 +131,15 @@ export default function AidePage() {
             <h2 style={{ fontFamily: "'Satoshi', sans-serif", fontSize: '22px', fontWeight: 700, color: 'var(--ui-ink)', marginBottom: '8px' }}>
               Vous n'avez pas trouvé votre réponse ?
             </h2>
-            <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginBottom: '18px' }}>Pour une intervention en cours, ouvrez la mission concernée. Les coordonnées du support restent à configurer.</p>
-            <Link href="/dashboard" className="ux-primary">Retrouver ma mission</Link>
+            <p style={{ color: 'var(--ui-muted)', fontSize: '14px', marginBottom: '24px' }}>Utilisez le formulaire de contact par email.</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
+              <Link href="mailto:support@afrione.ci"
+                className="afrione-gradient"
+                style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'white', padding: '12px 24px', borderRadius: '12px', fontWeight: 600, textDecoration: 'none', fontSize: '14px' }}>
+                <Mail size={16} /> Envoyer un email
+              </Link>
+
+            </div>
           </div>
         </div>
       </div>

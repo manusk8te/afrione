@@ -185,7 +185,7 @@ function AuthContent() {
         password,
         options: {
           data: { full_name: `${firstName} ${lastName}`.trim() },
-          emailRedirectTo: authEmailUrl('/auth') + (role === 'artisan' ? '?redirect=%2Fartisan-space%2Fregister' : ''),
+          emailRedirectTo: authEmailUrl('/auth') + '?redirect=' + encodeURIComponent(role === 'artisan' ? '/artisan-space/register' : redirectTo),
         },
       })
       if (error) throw error

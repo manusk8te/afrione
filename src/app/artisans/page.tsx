@@ -53,6 +53,7 @@ function ArtisansDirectory() {
 
   useEffect(() => {
     const fetchArtisans = async () => {
+      const { data: { session } } = await supabase.auth.getSession()
       const [directory, demos] = await Promise.all([
         supabase
           .from('artisan_pros')
@@ -60,7 +61,7 @@ function ArtisansDirectory() {
           .eq('kyc_status', 'approved')
           .eq('is_test', false)
           .order('rating_avg', { ascending: false }),
-        supabase.rpc('list_demo_artisans'),
+        session?.user.app_metadata.afrione_test === true ? supabase.rpc('list_demo_artisans') : Promise.resolve({ data: [] }),
       ])
 
       if (directory.error) setLoadError(true)

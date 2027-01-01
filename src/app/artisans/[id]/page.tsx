@@ -9,6 +9,7 @@ import Navbar from '@/components/layout/Navbar'
 import { ArrowLeft, Star, CheckCircle, MapPin, Clock, Shield, Phone, MessageCircle, Zap, ThumbsUp, ChevronRight, Camera, Briefcase, X, ChevronLeft } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import toast from 'react-hot-toast'
+import { OPEN_STATUSES } from '@/lib/mission-roles'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import * as Dialog from '@radix-ui/react-dialog'
 
@@ -32,6 +33,7 @@ export default function ArtisanProfilePage() {
   const [activeTab, setActiveTab] = useState<'avis'|'certifs'>('avis')
   const [currentUserId, setCurrentUserId] = useState<string | null>(null)
   const [bookingQuartier, setBookingQuartier] = useState('')
+  const [savedQuartier, setSavedQuartier] = useState('')
   const [testMissionId, setTestMissionId] = useState<string | null>(null)
   const [existingMission, setExistingMission] = useState<any>(null)
   const [reserving, setReserving] = useState(false)
@@ -48,12 +50,13 @@ export default function ArtisanProfilePage() {
         .eq('is_test', false)
         .maybeSingle()
       if (!artisanData) {
-        const { data } = await supabase.rpc('list_demo_artisans', { profile_id: id })
+        const { data: { session } } = await supabase.auth.getSession()
+        const { data } = session?.user.app_metadata.afrione_test === true
+          ? await supabase.rpc('list_demo_artisans', { profile_id: id }) : { data: null }
         const demo = data?.[0]
         setArtisan(demo ?? null)
         setUser(demo?.users ?? null)
         setTestMissionId(null)
-        const { data: { session } } = await supabase.auth.getSession()
         if (demo && session?.user.app_metadata.afrione_test === true) {
           setCurrentUserId(session.user.id)
           const { data: mission } = await supabase.from('missions').select('id, quartier')
@@ -93,12 +96,13 @@ export default function ArtisanProfilePage() {
         setCurrentUserId(session.user.id)
         const {data: customer} = await supabase.from('users').select('quartier').eq('id',session.user.id).maybeSingle()
         setBookingQuartier(customer?.quartier ?? '')
+        setSavedQuartier(customer?.quartier ?? '')
         const { data: existingM } = await supabase
           .from('missions')
           .select('id, status')
           .eq('client_id', session.user.id)
           .eq('artisan_id', id)
-          .in('status', ['negotiation', 'en_cours', 'payment', 'matching','scheduled','en_route','pending_validation','dispatching','disputed'])
+          .in('status', OPEN_STATUSES)
           .order('created_at',{ascending:false}).limit(1).maybeSingle()
         if (existingM) setExistingMission(existingM)
       }
@@ -198,7 +202,7 @@ export default function ArtisanProfilePage() {
             <p style={{ margin: '12px 0', color: 'var(--ui-muted)', lineHeight: 1.5 }}>{artisan.metier} · {user?.quartier || 'Abidjan'}</p>
             <Dialog.Description id="booking-review-description" style={{ margin: '0 0 20px', color: 'var(--ui-ink)', lineHeight: 1.5 }}>Une demande sera créée et la conversation s’ouvrira. Vous pourrez préciser les travaux avec l’artisan avant de confirmer le devis.</Dialog.Description>
             {!artisan.is_test && <Link href={`/diagnostic?artisan=${id}`} style={{ display: 'block', marginBottom: '12px', textAlign: 'center', padding: '13px', border: '1px solid var(--ui-border)', borderRadius: '12px', color: 'var(--ui-ink)', textDecoration: 'none', fontWeight: 600 }}>Décrire mon besoin avec l’IA</Link>}
-            {currentUserId && !artisan.is_test && <div className="ux-booking-location"><label htmlFor="booking-quartier">Où aura lieu l’intervention ?</label><select id="booking-quartier" className="afrione-field" value={bookingQuartier} onChange={e=>setBookingQuartier(e.target.value)} required><option value="">Choisir ma commune</option>{Array.from(new Set([...QUARTIERS,...(bookingQuartier?[bookingQuartier]:[])])).map(q=><option key={q} value={q}>{q}</option>)}</select></div>}
+            {currentUserId && !artisan.is_test && <div style={{marginBottom:14}}><label htmlFor="booking-quartier" style={{display:"block",fontWeight:700,fontSize:14,marginBottom:7}}>Où aura lieu l’intervention ?</label><select id="booking-quartier" className="afrione-field" style={{width:"100%",minHeight:48,padding:"10px 12px",border:"1px solid var(--ui-border)",borderRadius:10,background:"white",fontSize:16}} value={bookingQuartier} onChange={e=>setBookingQuartier(e.target.value)} required><option value="">Choisir ma commune</option>{Array.from(new Set([...QUARTIERS,...(savedQuartier?[savedQuartier]:[])])).map(q=><option key={q} value={q}>{q}</option>)}</select></div>}
             <button type="button" onClick={() => void handleReserver()} disabled={reserving || (!!currentUserId && !artisan.is_test && !bookingQuartier.trim())} className="btn-primary" style={{ width: '100%', padding: '14px', borderRadius: '12px', fontWeight: 700, cursor: 'pointer' }}>{reserving ? 'Création de la demande…' : !currentUserId ? 'Se connecter pour continuer' : 'Confirmer et ouvrir la discussion'}</button>
           </Dialog.Content>
         </Dialog.Portal>
@@ -342,7 +346,7 @@ export default function ArtisanProfilePage() {
                 { value: artisan.mission_count || missions.length, label: 'Missions' },
                 { value: `${artisan.years_experience || 0}ans`, label: 'Expérience' },
                 { value: hasCompletedMissions ? `${artisan.success_rate || 0}%` : '—', label: 'Satisfaction' },
-                { value: `${artisan.response_time_min || 30}min`, label: 'Réponse' },
+                { value: `${artisan.response_time_min ?? '—'}min`, label: 'Réponse' },
               ].map(s => (
                 <div key={s.label} style={{
                   textAlign: 'center', padding: '12px', background: 'var(--ui-canvas)', borderRadius: '12px',
@@ -572,7 +576,7 @@ export default function ArtisanProfilePage() {
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
                   {[
-                    { icon: Clock, text: `Réponse en ${artisan.response_time_min || 30} min` },
+                    { icon: Clock, text: `Réponse en ${artisan.response_time_min ?? '—'} min` },
                     { icon: ThumbsUp, text: hasCompletedMissions ? `${artisan.success_rate || 0}% de satisfaction` : 'Aucune mission évaluée' },
                     { icon: Shield, text: 'Paiement sécurisé via Jèko' },
                   ].map(item => (
@@ -582,7 +586,7 @@ export default function ArtisanProfilePage() {
                   ))}
                 </div>
                 {!(currentUserId && currentUserId === artisan.user_id) && <>
-                {(!artisan.is_test || (testMissionId && artisan.is_available)) && <Dialog.Trigger asChild><button id="contact-artisan-trigger" onClick={() => { if (existingMission) router.push(`/warroom/${existingMission.id}`) }} disabled={reserving} className={(reserving ? '' : 'btn-primary') + ' afrione-action'} style={{
+                {(!artisan.is_test || (testMissionId && artisan.is_available)) && <Dialog.Trigger asChild><button id="contact-artisan-trigger" onClick={() => { if (existingMission) router.push(`/warroom/${existingMission.id}`) }} disabled={reserving || (!artisan.is_available && !existingMission)} className={(reserving ? '' : 'btn-primary') + ' afrione-action'} style={{
                   width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
                   padding: '14px', background: reserving ? 'var(--ui-border)' : undefined, color: reserving ? 'var(--ui-muted)' : 'white',
                   border: 'none', borderRadius: '12px', fontSize: '15px', fontWeight: 700, cursor: 'pointer', marginBottom: '12px'
@@ -591,22 +595,13 @@ export default function ArtisanProfilePage() {
                     ? <><div style={{ width: '16px', height: '16px', border: '2px solid rgba(255,255,255,0.3)', borderTop: '2px solid white', borderRadius: '50%', animation: 'spin 1s linear infinite' }} /> En cours...</>
                     : existingMission
                     ? <><MessageCircle size={16} /> Continuer la conversation</>
-                    : <><Zap size={16} /> Contacter cet artisan</>
+                    : <><Zap size={16} /> {artisan.is_available ? 'Contacter cet artisan' : 'Artisan indisponible'}</>
                   }
                 </button></Dialog.Trigger>}
                 {!artisan.is_test && !existingMission && (
                   <Link href={`/diagnostic?artisan=${id}`} className="btn-outline" style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '13px' }}>
                     Faire un diagnostic d'abord <ChevronRight size={14} />
                   </Link>
-                )}
-                {!artisan.is_test && (
-                <div style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1.5px solid var(--ui-border)', display: 'flex', gap: '8px' }}>
-                  <button onClick={() => existingMission ? router.push(`/warroom/${existingMission.id}`) : setShowBookingReview(true)}
-                    className={(existingMission ? 'afrione-gradient-text' : '') + ' afrione-action'}
-                    style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px', fontSize: '12px', color: existingMission ? undefined : 'var(--ui-muted)', background: 'var(--ui-canvas)', border: '1.5px solid var(--ui-border)', cursor: 'pointer', padding: '8px', borderRadius: '8px', fontWeight: existingMission ? 600 : 400, boxShadow: NEU_SMALL }}>
-                    <MessageCircle size={14} /> {existingMission ? 'Ouvrir le chat' : 'Message'}
-                  </button>
-                </div>
                 )}
                 </>}
               </div>

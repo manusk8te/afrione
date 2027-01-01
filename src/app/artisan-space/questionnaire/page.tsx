@@ -81,7 +81,7 @@ export default function ArtisanQuestionnairePage() {
   useEffect(() => {
     const init = async () => {
       const { data: { session } } = await supabase.auth.getSession()
-      if (!session) { router.push('/auth'); return }
+      if (!session) { router.push('/auth?redirect=' + encodeURIComponent(window.location.pathname + window.location.search)); return }
       setToken(session.access_token)
       const { data: a } = await supabase.from('artisan_pros').select('id, metier, years_experience, tarif_min, quartiers').eq('user_id', session.user.id).maybeSingle()
       if (!a) { router.push('/artisan-space/register'); return }

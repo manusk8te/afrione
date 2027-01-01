@@ -23,6 +23,7 @@ export async function POST(req:NextRequest){
  const p=input.safeParse(await req.json().catch(()=>null));if(!p.success)return NextResponse.json({error:'Action ou informations invalides'},{status:400})
  const identity=await authenticate(req);if(!identity)return NextResponse.json({error:'Non authentifié'},{status:401})
  const b=p.data;if(!b.mission_id&&b.action!=='request_provider')return NextResponse.json({error:'Mission requise'},{status:400})
+ if(b.action==='request_provider'&&!b.mission_id&&!b.quartier)return NextResponse.json({error:'Commune de l’intervention requise'},{status:400})
  if(b.action==='request_provider'&&!b.artisan_id)return NextResponse.json({error:'Prestataire requis'},{status:400})
  const {data,error}=await supabaseAdmin.rpc('mission_workflow_action',{mid:b.mission_id??null,actor:identity.userId,operation:b.action,payload:{artisan_id:b.artisan_id,request_id:b.request_id,quartier:b.quartier,scheduled_at:b.scheduled_at,reason:b.reason,quote_revision:b.quote_revision}})
  if(error)return NextResponse.json({error:error.message},{status:409})
