@@ -129,7 +129,7 @@ export default function HomePage() {
       {/* ━━━━ HERO — fond orange animé ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
       <section className="afrione-gradient home-hero" style={{ display: 'flex', flexDirection: 'column' }}>
         <div className="flex-1 flex flex-col page-container">
-          <div className="home-hero-content home-hero-split">
+          <div className="home-hero-content home-hero-centered">
             <motion.div variants={stagger} initial="hidden" animate="show" className="home-hero-copy">
 
               {/* Badge */}
@@ -140,7 +140,7 @@ export default function HomePage() {
               </motion.div>
 
               {/* Headline */}
-              <h1 className="home-hero-title home-hero-split-title" style={{ ...syne, fontWeight: 700, color: 'white' }}>
+              <h1 className="home-hero-title home-hero-centered-title" style={{ ...syne, fontWeight: 700, color: 'white' }}>
                 Trouvez le bon artisan au bon prix
               </h1>
 
@@ -161,10 +161,6 @@ export default function HomePage() {
               </motion.div>
 
             </motion.div>
-            <figure className="home-hero-visual">
-              <img src="/editorial/accueil-diagnostic-vocal-original.webp" alt="Illustration du concept de diagnostic vocal AfriOne, avec un artisan reçu à domicile" width={1440} height={810} fetchPriority="high" decoding="async" />
-              <figcaption className="home-hero-visual-caption">Aperçu du parcours vocal envisagé</figcaption>
-            </figure>
           </div>
 
           {/* Bottom strip — trust + service chips */}
@@ -271,8 +267,12 @@ export default function HomePage() {
       </section>
 
       {/* ━━━━ TOP ARTISANS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */}
-      <section style={{ background: W2, padding: '80px 16px' }}>
+      <section className="home-featured-section" style={{ background: W2 }}>
         <div className="page-container">
+          <figure className="home-featured-visual">
+            <img src="/editorial/accueil-diagnostic-vocal-original.webp" alt="Illustration du concept de diagnostic vocal AfriOne, avec un artisan reçu à domicile" width={1440} height={810} loading="lazy" decoding="async" />
+            <figcaption>Aperçu du parcours vocal envisagé</figcaption>
+          </figure>
           <div className="flex items-end justify-between mb-10">
             <div>
               <span style={{ ...mono, fontSize: '11px', color: T3, textTransform: 'uppercase', letterSpacing: '0.1em' }}>ARTISANS EN VEDETTE</span>

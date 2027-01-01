@@ -387,3 +387,24 @@
   .home-how-step-grid { grid-template-columns: minmax(0, 1fr); }
   .home-how-step-grid .home-how-step { flex-direction: row; padding: 14px; }
 }
+
+/* Centered, compact welcome; standalone editorial photograph near featured artisans. */
+.afrione-home .home-hero-centered {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(110px, 11vw, 138px) 0 34px;
+}
+.home-hero-centered .home-hero-copy { align-items: center; text-align: center; }
+.afrione-home .home-hero-centered-title {
+  max-width: 16ch; font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.02; letter-spacing: -.04em; margin: 0 0 20px;
+}
+.home-hero-centered .home-hero-actions { justify-content: center; }
+.home-featured-section { padding: clamp(28px, 5vw, 64px) 0; }
+.home-featured-visual { margin: 0 auto clamp(28px, 4vw, 48px); max-width: 940px; width: 100%; }
+.home-featured-visual img { width: 100%; height: auto; display: block; object-fit: contain; border-radius: 0; border: 0; box-shadow: none; }
+.home-featured-visual figcaption { margin-top: 8px; text-align: right; font-size: 11px; line-height: 1.4; color: var(--ui-muted); }
+@media (max-width: 640px) {
+  .afrione-home .home-hero-centered { padding: calc(84px + env(safe-area-inset-top)) 0 20px; }
+  .home-featured-visual { margin-bottom: 26px; }
+  .home-featured-visual figcaption { text-align: center; }
+}
